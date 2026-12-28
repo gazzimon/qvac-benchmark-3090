@@ -1,0 +1,704 @@
+{"engine": "vllm", "phase": "embed-corpus", "t0": 1797923307.4367907, "t1": 1797923357.0296881}
+{"engine": "vllm", "phase": "embed-throughput-0", "t0": 1797923357.0652304, "t1": 1797923371.775595}
+{"engine": "vllm", "phase": "embed-throughput-1", "t0": 1797923371.7758086, "t1": 1797923386.4302082}
+{"engine": "vllm", "phase": "embed-throughput-2", "t0": 1797923386.430492, "t1": 1797923401.133296}
+{"engine": "vllm", "phase": "embed-latency-0", "t0": 1797923401.133523, "t1": 1797923402.5746946}
+{"engine": "vllm", "phase": "embed-latency-1", "t0": 1797923402.5881681, "t1": 1797923404.0654037}
+{"engine": "vllm", "phase": "embed-latency-2", "t0": 1797923404.0658033, "t1": 1797923405.5560431}
+{"engine": "vllm-es", "phase": "rerank-quality", "t0": 1797923453.9669554, "t1": 1797923520.4678485}
+{"engine": "vllm-es", "phase": "rerank-latency-16-0", "t0": 1797923520.4682326, "t1": 1797923523.8673193}
+{"engine": "vllm-es", "phase": "rerank-latency-16-1", "t0": 1797923523.8749008, "t1": 1797923527.047005}
+{"engine": "vllm-es", "phase": "rerank-latency-16-2", "t0": 1797923527.0474336, "t1": 1797923530.2661512}
+{"engine": "vllm-es", "phase": "rerank-latency-20-0", "t0": 1797923530.2666662, "t1": 1797923533.7867792}
+{"engine": "vllm-es", "phase": "rerank-latency-20-1", "t0": 1797923533.7871892, "t1": 1797923537.301836}
+{"engine": "vllm-es", "phase": "rerank-latency-20-2", "t0": 1797923537.302687, "t1": 1797923540.8809252}
+{"engine": "vllm-es", "phase": "rerank-latency-50-0", "t0": 1797923540.881802, "t1": 1797923548.6084187}
+{"engine": "vllm-es", "phase": "rerank-latency-50-1", "t0": 1797923548.6091902, "t1": 1797923556.2091565}
+{"engine": "vllm-es", "phase": "rerank-latency-50-2", "t0": 1797923556.2095506, "t1": 1797923563.8743808}
+{"engine": "vllm-en", "phase": "rerank-quality", "t0": 1797923566.891474, "t1": 1797923632.0375762}
+{"engine": "vllm-en", "phase": "rerank-latency-16-0", "t0": 1797923632.037954, "t1": 1797923635.297279}
+{"engine": "vllm-en", "phase": "rerank-latency-16-1", "t0": 1797923635.3068686, "t1": 1797923638.49859}
+{"engine": "vllm-en", "phase": "rerank-latency-16-2", "t0": 1797923638.4990032, "t1": 1797923641.7545733}
+{"engine": "vllm-en", "phase": "rerank-latency-20-0", "t0": 1797923641.754986, "t1": 1797923645.3307836}
+{"engine": "vllm-en", "phase": "rerank-latency-20-1", "t0": 1797923645.3313396, "t1": 1797923648.8312397}
+{"engine": "vllm-en", "phase": "rerank-latency-20-2", "t0": 1797923648.8316574, "t1": 1797923652.3817794}
+{"engine": "vllm-en", "phase": "rerank-latency-50-0", "t0": 1797923652.382191, "t1": 1797923659.9811802}
+{"engine": "vllm-en", "phase": "rerank-latency-50-1", "t0": 1797923659.9820373, "t1": 1797923667.5217342}
+{"engine": "vllm-en", "phase": "rerank-latency-50-2", "t0": 1797923667.5225685, "t1": 1797923675.0902388}
+{"engine": "vllm", "phase": "conc-1-0", "t0": 1797923718.3027267, "t1": 1797923727.1786587, "clients": 1}
+{"engine": "vllm", "phase": "conc-1-1", "t0": 1797923727.1793063, "t1": 1797923736.0171456, "clients": 1}
+{"engine": "vllm", "phase": "conc-1-2", "t0": 1797923736.0177848, "t1": 1797923744.8982987, "clients": 1}
+{"engine": "vllm", "phase": "conc-4-0", "t0": 1797923744.8991065, "t1": 1797923749.058816, "clients": 4}
+{"engine": "vllm", "phase": "conc-4-1", "t0": 1797923749.0594125, "t1": 1797923753.2701447, "clients": 4}
+{"engine": "vllm", "phase": "conc-4-2", "t0": 1797923753.2712514, "t1": 1797923757.453353, "clients": 4}
+{"engine": "vllm", "phase": "conc-8-0", "t0": 1797923757.4546955, "t1": 1797923761.5881274, "clients": 8}
+{"engine": "vllm", "phase": "conc-8-1", "t0": 1797923761.5894926, "t1": 1797923765.7799895, "clients": 8}
+{"engine": "vllm", "phase": "conc-8-2", "t0": 1797923765.7806165, "t1": 1797923770.0337815, "clients": 8}
+{"engine": "vllm", "phase": "conc-16-0", "t0": 1797923770.03439, "t1": 1797923774.1873558, "clients": 16}
+{"engine": "vllm", "phase": "conc-16-1", "t0": 1797923774.1879537, "t1": 1797923778.315222, "clients": 16}
+{"engine": "vllm", "phase": "conc-16-2", "t0": 1797923778.3158486, "t1": 1797923782.4966192, "clients": 16}
+{"engine": "vllm", "phase": "conc-32-0", "t0": 1797923782.4979544, "t1": 1797923790.8283007, "clients": 32}
+{"engine": "vllm", "phase": "conc-32-1", "t0": 1797923790.8290105, "t1": 1797923799.054437, "clients": 32}
+{"engine": "vllm", "phase": "conc-32-2", "t0": 1797923799.0559022, "t1": 1797923807.3071642, "clients": 32}
+{"engine": "sglang", "phase": "embed-corpus", "t0": 1797924807.422189, "t1": 1797924847.9274776}
+{"engine": "sglang", "phase": "embed-throughput-0", "t0": 1797924847.9405656, "t1": 1797924859.5052361}
+{"engine": "sglang", "phase": "embed-throughput-1", "t0": 1797924859.5054665, "t1": 1797924870.800398}
+{"engine": "sglang", "phase": "embed-throughput-2", "t0": 1797924870.8007045, "t1": 1797924882.063426}
+{"engine": "sglang", "phase": "embed-latency-0", "t0": 1797924882.0637455, "t1": 1797924883.1866949}
+{"engine": "sglang", "phase": "embed-latency-1", "t0": 1797924883.193887, "t1": 1797924884.3690963}
+{"engine": "sglang", "phase": "embed-latency-2", "t0": 1797924884.3696022, "t1": 1797924885.6108842}
+{"engine": "sglang", "phase": "embed-corpus", "t0": 1797925717.9279587, "t1": 1797925756.1173217}
+{"engine": "sglang", "phase": "embed-throughput-0", "t0": 1797925761.1304166, "t1": 1797925772.2114723}
+{"engine": "sglang", "phase": "embed-throughput-1", "t0": 1797925777.2128398, "t1": 1797925788.192746}
+{"engine": "sglang", "phase": "embed-throughput-2", "t0": 1797925793.1941829, "t1": 1797925804.0577996}
+{"engine": "sglang", "phase": "embed-latency-0", "t0": 1797925809.0591679, "t1": 1797925810.1026087}
+{"engine": "sglang", "phase": "embed-latency-1", "t0": 1797925810.1097915, "t1": 1797925811.1884499}
+{"engine": "sglang", "phase": "embed-latency-2", "t0": 1797925811.188898, "t1": 1797925812.3561}
+{"engine": "sglang-es", "phase": "rerank-quality", "t0": 1797925814.0156577, "t1": 1797925825.0831757}
+{"engine": "sglang-es", "phase": "rerank-quality", "t0": 1797925835.0874248, "t1": 1797925846.2264843}
+{"engine": "sglang-es", "phase": "rerank-quality", "t0": 1797925851.227481, "t1": 1797925862.3510573}
+{"engine": "sglang-es", "phase": "rerank-quality", "t0": 1797925867.351811, "t1": 1797925878.6276598}
+{"engine": "sglang-es", "phase": "rerank-quality", "t0": 1797925883.6290443, "t1": 1797925894.8456652}
+{"engine": "sglang-es", "phase": "rerank-quality", "t0": 1797925904.8488967, "t1": 1797925916.0112314}
+{"engine": "sglang-es", "phase": "rerank-quality", "t0": 1797925926.016209, "t1": 1797925937.1616135}
+{"engine": "sglang-es", "phase": "rerank-quality", "t0": 1797925947.1637273, "t1": 1797925958.056236}
+{"engine": "sglang-es", "phase": "rerank-quality", "t0": 1797925963.057361, "t1": 1797925973.938008}
+{"engine": "sglang-es", "phase": "rerank-quality", "t0": 1797925978.9388819, "t1": 1797925981.6227887}
+{"engine": "sglang-es", "phase": "rerank-latency-16-0", "t0": 1797925981.623191, "t1": 1797925985.0553033}
+{"engine": "sglang-es", "phase": "rerank-latency-16-1", "t0": 1797925990.0653043, "t1": 1797925993.5256715}
+{"engine": "sglang-es", "phase": "rerank-latency-16-2", "t0": 1797925998.5277684, "t1": 1797926001.9923253}
+{"engine": "sglang-es", "phase": "rerank-latency-20-0", "t0": 1797926001.9927895, "t1": 1797926006.725775}
+{"engine": "sglang-es", "phase": "rerank-latency-20-1", "t0": 1797926011.7276137, "t1": 1797926016.432217}
+{"engine": "sglang-es", "phase": "rerank-latency-20-2", "t0": 1797926016.4326959, "t1": 1797926021.2334604}
+{"engine": "sglang-es", "phase": "rerank-latency-50-0", "t0": 1797926026.2341387, "t1": 1797926036.633839}
+{"engine": "sglang-es", "phase": "rerank-latency-50-1", "t0": 1797926041.6351829, "t1": 1797926052.072304}
+{"engine": "sglang-es", "phase": "rerank-latency-50-2", "t0": 1797926062.0775383, "t1": 1797926072.5132957}
+{"engine": "sglang", "phase": "conc-1-0", "t0": 1797926084.6861556, "t1": 1797926094.0796304, "clients": 1}
+{"engine": "sglang", "phase": "conc-1-1", "t0": 1797926104.0860462, "t1": 1797926113.6653266, "clients": 1}
+{"engine": "sglang", "phase": "conc-1-2", "t0": 1797926123.669795, "t1": 1797926133.1261728, "clients": 1}
+{"engine": "sglang", "phase": "conc-4-0", "t0": 1797926138.1283395, "t1": 1797926144.3276167, "clients": 4}
+{"engine": "sglang", "phase": "conc-4-1", "t0": 1797926154.3345864, "t1": 1797926160.4453187, "clients": 4}
+{"engine": "sglang", "phase": "conc-4-2", "t0": 1797926170.4524558, "t1": 1797926176.5763574, "clients": 4}
+{"engine": "sglang", "phase": "conc-8-0", "t0": 1797926181.5786793, "t1": 1797926187.830034, "clients": 8}
+{"engine": "sglang", "phase": "conc-8-1", "t0": 1797926192.8313646, "t1": 1797926199.0530624, "clients": 8}
+{"engine": "sglang", "phase": "conc-8-2", "t0": 1797926209.0602164, "t1": 1797926215.0670478, "clients": 8}
+{"engine": "sglang", "phase": "conc-16-0", "t0": 1797926225.0728164, "t1": 1797926231.2435, "clients": 16}
+{"engine": "sglang", "phase": "conc-16-1", "t0": 1797926241.248628, "t1": 1797926247.3525846, "clients": 16}
+{"engine": "sglang", "phase": "conc-16-2", "t0": 1797926257.3576436, "t1": 1797926263.578689, "clients": 16}
+{"engine": "sglang", "phase": "conc-32-0", "t0": 1797926268.579771, "t1": 1797926280.427149, "clients": 32}
+{"engine": "sglang", "phase": "conc-32-1", "t0": 1797926290.4318945, "t1": 1797926302.7156477, "clients": 32}
+{"engine": "sglang", "phase": "conc-32-2", "t0": 1797926312.7235215, "t1": 1797926325.0812335, "clients": 32}
+{"engine": "vllm", "phase": "idle", "t0": 1797926531.7774596, "t1": 1797926551.784702}
+{"engine": "vllm", "phase": "conc-8-power", "t0": 1797926551.7851646, "t1": 1797926612.1700106, "clients": 8}
+{"engine": "sglang", "phase": "idle", "t0": 1797927202.5227375, "t1": 1797927222.5429568}
+{"engine": "sglang", "phase": "conc-8-power", "t0": 1797927222.543568, "t1": 1797927283.1632314, "clients": 8}
+{"engine": "fabric-q8", "phase": "embed-corpus", "t0": 1797950380.1111436, "t1": 1797950425.624347}
+{"engine": "fabric-q8", "phase": "embed-throughput-0", "t0": 1797950450.6493964, "t1": 1797950463.7871187}
+{"engine": "fabric-q8", "phase": "embed-throughput-1", "t0": 1797950468.787933, "t1": 1797950481.8182046}
+{"engine": "fabric-q8", "phase": "embed-throughput-2", "t0": 1797950481.818515, "t1": 1797950494.8888214}
+{"engine": "fabric-q8", "phase": "embed-latency-0", "t0": 1797950499.8898606, "t1": 1797950500.3375266}
+{"engine": "fabric-q8", "phase": "embed-latency-1", "t0": 1797950500.34452, "t1": 1797950500.7912033}
+{"engine": "fabric-q8", "phase": "embed-latency-2", "t0": 1797950500.7916389, "t1": 1797950501.2401924}
+{"engine": "fabric-q8-en", "phase": "rerank-quality", "t0": 1797950503.025861, "t1": 1797950515.307981}
+{"engine": "fabric-q8-en", "phase": "rerank-quality", "t0": 1797950673.9043467, "t1": 1797950686.1788268}
+{"engine": "fabric-q8-en", "phase": "rerank-quality", "t0": 1797950691.1820593, "t1": 1797950703.496882}
+{"engine": "fabric-q8-en", "phase": "rerank-quality", "t0": 1797950708.4990833, "t1": 1797950720.9560177}
+{"engine": "fabric-q8-en", "phase": "rerank-quality", "t0": 1797950725.9595308, "t1": 1797950738.7836297}
+{"engine": "fabric-q8-en", "phase": "rerank-quality", "t0": 1797950748.7898088, "t1": 1797950761.441238}
+{"engine": "fabric-q8-en", "phase": "rerank-quality", "t0": 1797950766.443444, "t1": 1797950778.6790085}
+{"engine": "fabric-q8-en", "phase": "rerank-quality", "t0": 1797950783.6808896, "t1": 1797950795.949174}
+{"engine": "fabric-q8-en", "phase": "rerank-quality", "t0": 1797950805.952339, "t1": 1797950817.4427845}
+{"engine": "fabric-q8-en", "phase": "rerank-quality", "t0": 1797950822.4448292, "t1": 1797950833.0490844}
+{"engine": "fabric-q8-en", "phase": "rerank-quality", "t0": 1797950838.0497546, "t1": 1797950840.616339}
+{"engine": "fabric-q8-en", "phase": "rerank-latency-16-0", "t0": 1797950840.6167502, "t1": 1797950844.7288644}
+{"engine": "fabric-q8-en", "phase": "rerank-latency-16-1", "t0": 1797950849.7375114, "t1": 1797950853.808858}
+{"engine": "fabric-q8-en", "phase": "rerank-latency-16-2", "t0": 1797950858.8112078, "t1": 1797950862.9149122}
+{"engine": "fabric-q8-en", "phase": "rerank-latency-20-0", "t0": 1797950867.9182901, "t1": 1797950873.0450284}
+{"engine": "fabric-q8-en", "phase": "rerank-latency-20-1", "t0": 1797950878.0471563, "t1": 1797950883.1629963}
+{"engine": "fabric-q8-en", "phase": "rerank-latency-20-2", "t0": 1797950888.1660492, "t1": 1797950893.3141308}
+{"engine": "fabric-q8-en", "phase": "rerank-latency-50-0", "t0": 1797950898.3154318, "t1": 1797950911.1154258}
+{"engine": "fabric-q8-en", "phase": "rerank-latency-50-1", "t0": 1797950916.1186187, "t1": 1797950928.9438267}
+{"engine": "fabric-q8-en", "phase": "rerank-latency-50-2", "t0": 1797950933.947185, "t1": 1797950946.8950663}
+{"engine": "fabric-f16", "phase": "embed-corpus", "t0": 1797950959.0000021, "t1": 1797950995.9304044}
+{"engine": "fabric-f16", "phase": "embed-throughput-0", "t0": 1797951000.9421608, "t1": 1797951013.3747864}
+{"engine": "fabric-f16", "phase": "embed-throughput-1", "t0": 1797951023.383015, "t1": 1797951035.799105}
+{"engine": "fabric-f16", "phase": "embed-throughput-2", "t0": 1797951040.8012044, "t1": 1797951053.1721878}
+{"engine": "fabric-f16", "phase": "embed-latency-0", "t0": 1797951058.1748264, "t1": 1797951058.5836298}
+{"engine": "fabric-f16", "phase": "embed-latency-1", "t0": 1797951058.5918822, "t1": 1797951059.0110939}
+{"engine": "fabric-f16", "phase": "embed-latency-2", "t0": 1797951059.011543, "t1": 1797951059.4077375}
+{"engine": "fabric-q8-es", "phase": "rerank-quality", "t0": 1797951142.8320732, "t1": 1797951156.4556053}
+{"engine": "fabric-q8-es", "phase": "rerank-quality", "t0": 1797951166.4627192, "t1": 1797951180.0816514}
+{"engine": "fabric-q8-es", "phase": "rerank-quality", "t0": 1797951185.0819948, "t1": 1797951198.923456}
+{"engine": "fabric-q8-es", "phase": "rerank-quality", "t0": 1797951203.9241734, "t1": 1797951218.135108}
+{"engine": "fabric-q8-es", "phase": "rerank-quality", "t0": 1797951223.1384466, "t1": 1797951237.1727672}
+{"engine": "fabric-q8-es", "phase": "rerank-quality", "t0": 1797951247.1786463, "t1": 1797951260.9220114}
+{"engine": "fabric-q8-es", "phase": "rerank-quality", "t0": 1797951265.9254425, "t1": 1797951279.7712862}
+{"engine": "fabric-q8-es", "phase": "rerank-quality", "t0": 1797951284.7720008, "t1": 1797951297.5810964}
+{"engine": "fabric-q8-es", "phase": "rerank-quality", "t0": 1797951302.5844135, "t1": 1797951315.0052135}
+{"engine": "fabric-q8-es", "phase": "rerank-quality", "t0": 1797951320.0078602, "t1": 1797951322.9771326}
+{"engine": "fabric-q8-es", "phase": "rerank-latency-16-0", "t0": 1797951322.9775655, "t1": 1797951327.2090523}
+{"engine": "fabric-q8-es", "phase": "rerank-latency-16-1", "t0": 1797951332.2193997, "t1": 1797951336.4288292}
+{"engine": "fabric-q8-es", "phase": "rerank-latency-16-2", "t0": 1797951341.4319093, "t1": 1797951345.7022004}
+{"engine": "fabric-q8-es", "phase": "rerank-latency-20-0", "t0": 1797951350.703958, "t1": 1797951355.9959219}
+{"engine": "fabric-q8-es", "phase": "rerank-latency-20-1", "t0": 1797951360.9985838, "t1": 1797951366.2404828}
+{"engine": "fabric-q8-es", "phase": "rerank-latency-20-2", "t0": 1797951371.2424402, "t1": 1797951376.5577297}
+{"engine": "fabric-q8-es", "phase": "rerank-latency-50-0", "t0": 1797951376.5581567, "t1": 1797951389.8288817}
+{"engine": "fabric-q8-es", "phase": "rerank-latency-50-1", "t0": 1797951399.8372986, "t1": 1797951413.096672}
+{"engine": "fabric-q8-es", "phase": "rerank-latency-50-2", "t0": 1797951418.0996726, "t1": 1797951431.472863}
+{"engine": "fabric-np4", "phase": "conc-1-0", "t0": 1797951446.088856, "t1": 1797951455.7776306, "clients": 1}
+{"engine": "fabric-np4", "phase": "conc-1-1", "t0": 1797951465.7823198, "t1": 1797951475.441328, "clients": 1}
+{"engine": "fabric-np4", "phase": "conc-1-2", "t0": 1797951475.4419641, "t1": 1797951485.150454, "clients": 1}
+{"engine": "fabric-np4", "phase": "conc-4-0", "t0": 1797951495.1582391, "t1": 1797951503.8494828, "clients": 4}
+{"engine": "fabric-np4", "phase": "conc-4-1", "t0": 1797951508.8526728, "t1": 1797951517.539243, "clients": 4}
+{"engine": "fabric-np4", "phase": "conc-4-2", "t0": 1797951522.543517, "t1": 1797951531.1343505, "clients": 4}
+{"engine": "fabric-np4", "phase": "conc-8-0", "t0": 1797951541.1414187, "t1": 1797951549.75847, "clients": 8}
+{"engine": "fabric-np4", "phase": "conc-8-1", "t0": 1797951554.7617075, "t1": 1797951563.3527563, "clients": 8}
+{"engine": "fabric-np4", "phase": "conc-8-2", "t0": 1797951568.3554971, "t1": 1797951577.053956, "clients": 8}
+{"engine": "fabric-np4", "phase": "conc-16-0", "t0": 1797951587.0592766, "t1": 1797951595.6813989, "clients": 16}
+{"engine": "fabric-np4", "phase": "conc-16-1", "t0": 1797951600.6846445, "t1": 1797951609.2860987, "clients": 16}
+{"engine": "fabric-np4", "phase": "conc-16-2", "t0": 1797951614.289036, "t1": 1797951622.9633377, "clients": 16}
+{"engine": "fabric-np4", "phase": "conc-32-0", "t0": 1797951632.9734788, "t1": 1797951650.4917233, "clients": 32}
+{"engine": "fabric-np4", "phase": "conc-32-1", "t0": 1797951655.495115, "t1": 1797951672.86301, "clients": 32}
+{"engine": "fabric-np4", "phase": "conc-32-2", "t0": 1797951682.8719358, "t1": 1797951700.2508223, "clients": 32}
+{"engine": "fabric-np4", "phase": "idle", "t0": 1797951706.3329577, "t1": 1797951726.3444126}
+{"engine": "fabric-np4", "phase": "conc-8-power", "t0": 1797951726.3450086, "t1": 1797951787.3101943, "clients": 8}
+{"engine": "fabric-np16", "phase": "conc-1-0", "t0": 1797951811.31888, "t1": 1797951820.7170057, "clients": 1}
+{"engine": "fabric-np16", "phase": "conc-1-1", "t0": 1797951825.7192712, "t1": 1797951835.0281487, "clients": 1}
+{"engine": "fabric-np16", "phase": "conc-1-2", "t0": 1797951840.0315754, "t1": 1797951849.4666522, "clients": 1}
+{"engine": "fabric-np16", "phase": "conc-4-0", "t0": 1797951854.4692795, "t1": 1797951862.522357, "clients": 4}
+{"engine": "fabric-np16", "phase": "conc-4-1", "t0": 1797951867.524594, "t1": 1797951875.6266155, "clients": 4}
+{"engine": "fabric-np16", "phase": "conc-4-2", "t0": 1797951880.6295443, "t1": 1797951888.55369, "clients": 4}
+{"engine": "fabric-np16", "phase": "conc-8-0", "t0": 1797951893.5563855, "t1": 1797951901.5814366, "clients": 8}
+{"engine": "fabric-np16", "phase": "conc-8-1", "t0": 1797951911.5903623, "t1": 1797951919.5681827, "clients": 8}
+{"engine": "fabric-np16", "phase": "conc-8-2", "t0": 1797951924.571791, "t1": 1797951932.7682877, "clients": 8}
+{"engine": "fabric-np16", "phase": "conc-16-0", "t0": 1797951942.775793, "t1": 1797951950.8387723, "clients": 16}
+{"engine": "fabric-np16", "phase": "conc-16-1", "t0": 1797951955.8431988, "t1": 1797951963.7892354, "clients": 16}
+{"engine": "fabric-np16", "phase": "conc-16-2", "t0": 1797951973.7975514, "t1": 1797951981.8479238, "clients": 16}
+{"engine": "fabric-np16", "phase": "conc-32-0", "t0": 1797951986.8517313, "t1": 1797952003.0144143, "clients": 32}
+{"engine": "fabric-np16", "phase": "conc-32-1", "t0": 1797952013.0204272, "t1": 1797952029.0941927, "clients": 32}
+{"engine": "fabric-np16", "phase": "conc-32-2", "t0": 1797952039.1005785, "t1": 1797952055.2438455, "clients": 32}
+{"engine": "fabric-np16", "phase": "idle", "t0": 1797952061.2516756, "t1": 1797952081.262719}
+{"engine": "fabric-np16", "phase": "conc-8-power", "t0": 1797952081.2630692, "t1": 1797952141.717984, "clients": 8}
+{"engine": "fabric-np1", "phase": "conc-1-0", "t0": 1797952171.8648136, "t1": 1797952187.1051679, "clients": 1}
+{"engine": "fabric-np1", "phase": "conc-1-1", "t0": 1797952197.1095078, "t1": 1797952212.3570266, "clients": 1}
+{"engine": "fabric-np1", "phase": "conc-1-2", "t0": 1797952222.3656807, "t1": 1797952237.6998203, "clients": 1}
+{"engine": "fabric-np1", "phase": "conc-4-0", "t0": 1797952247.7032459, "t1": 1797952261.9865515, "clients": 4}
+{"engine": "fabric-np1", "phase": "conc-4-1", "t0": 1797952271.9946265, "t1": 1797952286.2926538, "clients": 4}
+{"engine": "fabric-np1", "phase": "conc-4-2", "t0": 1797952291.2956285, "t1": 1797952305.542081, "clients": 4}
+{"engine": "fabric-np1", "phase": "conc-8-0", "t0": 1797952310.546033, "t1": 1797952324.8529534, "clients": 8}
+{"engine": "fabric-np1", "phase": "conc-8-1", "t0": 1797952329.856736, "t1": 1797952344.1113567, "clients": 8}
+{"engine": "fabric-np1", "phase": "conc-8-2", "t0": 1797952354.1176622, "t1": 1797952368.5031452, "clients": 8}
+{"engine": "fabric-np1", "phase": "conc-16-0", "t0": 1797952378.5118892, "t1": 1797952392.8609617, "clients": 16}
+{"engine": "fabric-np1", "phase": "conc-16-1", "t0": 1797952397.8637457, "t1": 1797952412.0929136, "clients": 16}
+{"engine": "fabric-np1", "phase": "conc-16-2", "t0": 1797952417.0957444, "t1": 1797952431.4918582, "clients": 16}
+{"engine": "fabric-np1", "phase": "conc-32-0", "t0": 1797952436.494759, "t1": 1797952465.3186698, "clients": 32}
+{"engine": "fabric-np1", "phase": "conc-32-1", "t0": 1797952475.3254578, "t1": 1797952504.0060172, "clients": 32}
+{"engine": "fabric-np1", "phase": "conc-32-2", "t0": 1797952509.0086622, "t1": 1797952537.8009171, "clients": 32}
+{"engine": "fabric-np1", "phase": "idle", "t0": 1797952543.87493, "t1": 1797952563.8943658}
+{"engine": "fabric-np1", "phase": "conc-8-power", "t0": 1797952563.8946862, "t1": 1797952625.587984, "clients": 8}
+{"engine": "fabric-f16-es", "phase": "rerank-quality", "t0": 1798294177.6366282, "t1": 1798294190.3275354}
+{"engine": "fabric-f16-es", "phase": "rerank-quality", "t0": 1798294195.330648, "t1": 1798294208.1252759}
+{"engine": "fabric-f16-es", "phase": "rerank-quality", "t0": 1798294213.1273427, "t1": 1798294226.112712}
+{"engine": "fabric-f16-es", "phase": "rerank-quality", "t0": 1798294231.1158957, "t1": 1798294244.3909068}
+{"engine": "fabric-f16-es", "phase": "rerank-quality", "t0": 1798294249.392499, "t1": 1798294262.5110164}
+{"engine": "fabric-f16-es", "phase": "rerank-quality", "t0": 1798294267.514037, "t1": 1798294280.4089284}
+{"engine": "fabric-f16-es", "phase": "rerank-quality", "t0": 1798294290.4145234, "t1": 1798294303.215932}
+{"engine": "fabric-f16-es", "phase": "rerank-quality", "t0": 1798294308.2178156, "t1": 1798294320.2026775}
+{"engine": "fabric-f16-es", "phase": "rerank-quality", "t0": 1798294330.2101114, "t1": 1798294341.761678}
+{"engine": "fabric-f16-es", "phase": "rerank-quality", "t0": 1798294351.7661204, "t1": 1798294354.5403035}
+{"engine": "fabric-f16-es", "phase": "rerank-latency-16-0", "t0": 1798294359.542846, "t1": 1798294363.7873793}
+{"engine": "fabric-f16-es", "phase": "rerank-latency-16-1", "t0": 1798294368.807111, "t1": 1798294372.9672117}
+{"engine": "fabric-f16-es", "phase": "rerank-latency-16-2", "t0": 1798294377.9700863, "t1": 1798294382.2128844}
+{"engine": "fabric-f16-es", "phase": "rerank-latency-20-0", "t0": 1798294382.2133331, "t1": 1798294387.5462914}
+{"engine": "fabric-f16-es", "phase": "rerank-latency-20-1", "t0": 1798294397.5543296, "t1": 1798294402.849106}
+{"engine": "fabric-f16-es", "phase": "rerank-latency-20-2", "t0": 1798294402.8500602, "t1": 1798294408.1834798}
+{"engine": "fabric-f16-es", "phase": "rerank-latency-50-0", "t0": 1798294418.1875691, "t1": 1798294431.3800814}
+{"engine": "fabric-f16-es", "phase": "rerank-latency-50-1", "t0": 1798294441.3864048, "t1": 1798294454.5377123}
+{"engine": "fabric-f16-es", "phase": "rerank-latency-50-2", "t0": 1798294459.5415041, "t1": 1798294472.9155705}
+{"engine": "fabric-rrf16-np4", "phase": "conc-1-0", "t0": 1798294492.501756, "t1": 1798294502.1291687, "clients": 1}
+{"engine": "fabric-rrf16-np4", "phase": "conc-1-1", "t0": 1798294512.1365695, "t1": 1798294521.7395515, "clients": 1}
+{"engine": "fabric-rrf16-np4", "phase": "conc-1-2", "t0": 1798294526.7407672, "t1": 1798294536.3581011, "clients": 1}
+{"engine": "fabric-rrf16-np4", "phase": "conc-4-0", "t0": 1798294541.3591514, "t1": 1798294549.9770916, "clients": 4}
+{"engine": "fabric-rrf16-np4", "phase": "conc-4-1", "t0": 1798294559.984143, "t1": 1798294568.6453774, "clients": 4}
+{"engine": "fabric-rrf16-np4", "phase": "conc-4-2", "t0": 1798294578.6515238, "t1": 1798294587.2053049, "clients": 4}
+{"engine": "fabric-rrf16-np4", "phase": "conc-8-0", "t0": 1798294592.2089813, "t1": 1798294600.8232794, "clients": 8}
+{"engine": "fabric-rrf16-np4", "phase": "conc-8-1", "t0": 1798294610.8317003, "t1": 1798294619.39868, "clients": 8}
+{"engine": "fabric-rrf16-np4", "phase": "conc-8-2", "t0": 1798294629.4067607, "t1": 1798294638.1090279, "clients": 8}
+{"engine": "fabric-rrf16-np4", "phase": "conc-16-0", "t0": 1798294648.1169426, "t1": 1798294656.7616532, "clients": 16}
+{"engine": "fabric-rrf16-np4", "phase": "conc-16-1", "t0": 1798294666.7697425, "t1": 1798294675.3568997, "clients": 16}
+{"engine": "fabric-rrf16-np4", "phase": "conc-16-2", "t0": 1798294685.3637412, "t1": 1798294694.0331612, "clients": 16}
+{"engine": "fabric-rrf16-np4", "phase": "conc-32-0", "t0": 1798294704.0388982, "t1": 1798294721.4905236, "clients": 32}
+{"engine": "fabric-rrf16-np4", "phase": "conc-32-1", "t0": 1798294731.5000799, "t1": 1798294748.8162475, "clients": 32}
+{"engine": "fabric-rrf16-np4", "phase": "conc-32-2", "t0": 1798294758.8247838, "t1": 1798294776.196318, "clients": 32}
+{"engine": "fabric-rrf16-np4", "phase": "idle", "t0": 1798294787.229138, "t1": 1798294807.2294626}
+{"engine": "fabric-bge-m3", "phase": "rerank-quality", "t0": 1798301215.0830116, "t1": 1798301221.2933748}
+{"engine": "fabric-bge-m3", "phase": "rerank-quality", "t0": 1798301236.3064787, "t1": 1798301242.5686696}
+{"engine": "fabric-bge-m3", "phase": "rerank-quality", "t0": 1798301252.576491, "t1": 1798301258.9585311}
+{"engine": "fabric-bge-m3", "phase": "rerank-quality", "t0": 1798301268.966987, "t1": 1798301275.5122132}
+{"engine": "fabric-bge-m3", "phase": "rerank-quality", "t0": 1798301285.518867, "t1": 1798301291.9580247}
+{"engine": "fabric-bge-m3", "phase": "rerank-quality", "t0": 1798301301.9653924, "t1": 1798301308.3178735}
+{"engine": "fabric-bge-m3", "phase": "rerank-quality", "t0": 1798301318.3258119, "t1": 1798301324.5389442}
+{"engine": "fabric-bge-m3", "phase": "rerank-quality", "t0": 1798301339.5517287, "t1": 1798301345.1755044}
+{"engine": "fabric-bge-m3", "phase": "rerank-quality", "t0": 1798301365.1897287, "t1": 1798301370.5957506}
+{"engine": "fabric-bge-m3", "phase": "rerank-quality", "t0": 1798301385.607827, "t1": 1798301386.8688595}
+{"engine": "fabric-bge-m3", "phase": "rerank-latency-16-0", "t0": 1798301386.8690598, "t1": 1798301389.5089214}
+{"engine": "fabric-bge-m3", "phase": "rerank-latency-16-1", "t0": 1798301389.5167267, "t1": 1798301392.108453}
+{"engine": "fabric-bge-m3", "phase": "rerank-latency-16-2", "t0": 1798301402.1177728, "t1": 1798301404.7518847}
+{"engine": "fabric-bge-m3", "phase": "rerank-latency-20-0", "t0": 1798301404.7523396, "t1": 1798301408.0875983}
+{"engine": "fabric-bge-m3", "phase": "rerank-latency-20-1", "t0": 1798301428.102722, "t1": 1798301431.5258675}
+{"engine": "fabric-bge-m3", "phase": "rerank-latency-20-2", "t0": 1798301431.5263803, "t1": 1798301434.8901129}
+{"engine": "fabric-bge-m3", "phase": "rerank-latency-50-0", "t0": 1798301484.9272816, "t1": 1798301493.2986655}
+{"engine": "fabric-bge-m3", "phase": "rerank-quality", "t0": 1798303618.5744126, "t1": 1798303624.789331}
+{"engine": "fabric-bge-m3", "phase": "rerank-quality", "t0": 1798303629.7987254, "t1": 1798303636.0597188}
+{"engine": "fabric-bge-m3", "phase": "rerank-quality", "t0": 1798303636.0599222, "t1": 1798303642.453399}
+{"engine": "fabric-bge-m3", "phase": "rerank-quality", "t0": 1798303647.455764, "t1": 1798303653.9962583}
+{"engine": "fabric-bge-m3", "phase": "rerank-quality", "t0": 1798303653.9964461, "t1": 1798303660.4112647}
+{"engine": "fabric-bge-m3", "phase": "rerank-quality", "t0": 1798303665.4149876, "t1": 1798303671.7586377}
+{"engine": "fabric-bge-m3", "phase": "rerank-quality", "t0": 1798303676.760895, "t1": 1798303682.949111}
+{"engine": "fabric-bge-m3", "phase": "rerank-quality", "t0": 1798303687.9517927, "t1": 1798303693.5630085}
+{"engine": "fabric-bge-m3", "phase": "rerank-quality", "t0": 1798303698.5658803, "t1": 1798303703.8886056}
+{"engine": "fabric-bge-m3", "phase": "rerank-quality", "t0": 1798303703.8888197, "t1": 1798303705.156215}
+{"engine": "fabric-bge-m3", "phase": "rerank-latency-16-0", "t0": 1798303705.1563988, "t1": 1798303707.8144789}
+{"engine": "fabric-bge-m3", "phase": "rerank-latency-16-1", "t0": 1798303712.8348396, "t1": 1798303715.4396167}
+{"engine": "fabric-bge-m3", "phase": "rerank-latency-16-2", "t0": 1798303715.4400718, "t1": 1798303718.0979168}
+{"engine": "fabric-bge-m3", "phase": "rerank-latency-20-0", "t0": 1798303723.100931, "t1": 1798303726.4313447}
+{"engine": "fabric-bge-m3", "phase": "rerank-latency-20-1", "t0": 1798303726.4318185, "t1": 1798303729.7763205}
+{"engine": "fabric-bge-m3", "phase": "rerank-latency-20-2", "t0": 1798303734.7777367, "t1": 1798303738.163511}
+{"engine": "fabric-bge-m3", "phase": "rerank-latency-50-0", "t0": 1798303743.1668603, "t1": 1798303751.3944068}
+{"engine": "fabric-bge-m3", "phase": "rerank-latency-50-1", "t0": 1798303761.398231, "t1": 1798303769.626382}
+{"engine": "fabric-bge-m3", "phase": "rerank-latency-50-2", "t0": 1798303774.6281753, "t1": 1798303782.990903}
+{"engine": "fabric-bge-np4", "phase": "conc-1-0", "t0": 1798303799.6218584, "t1": 1798303805.811972, "clients": 1}
+{"engine": "fabric-bge-np4", "phase": "conc-1-1", "t0": 1798303805.812704, "t1": 1798303812.004434, "clients": 1}
+{"engine": "fabric-bge-np4", "phase": "conc-1-2", "t0": 1798303822.0074677, "t1": 1798303828.229247, "clients": 1}
+{"engine": "fabric-bge-np4", "phase": "conc-4-0", "t0": 1798303838.2367513, "t1": 1798303843.914566, "clients": 4}
+{"engine": "fabric-bge-np4", "phase": "conc-4-1", "t0": 1798303848.9170125, "t1": 1798303854.6014795, "clients": 4}
+{"engine": "fabric-bge-np4", "phase": "conc-4-2", "t0": 1798303859.6055763, "t1": 1798303865.1635041, "clients": 4}
+{"engine": "fabric-bge-np4", "phase": "conc-8-0", "t0": 1798303870.1667807, "t1": 1798303875.8000188, "clients": 8}
+{"engine": "fabric-bge-np4", "phase": "conc-8-1", "t0": 1798303880.8027787, "t1": 1798303886.4226716, "clients": 8}
+{"engine": "fabric-bge-np4", "phase": "conc-8-2", "t0": 1798303896.4299028, "t1": 1798303902.149178, "clients": 8}
+{"engine": "fabric-bge-np4", "phase": "conc-16-0", "t0": 1798303907.1526277, "t1": 1798303912.8265102, "clients": 16}
+{"engine": "fabric-bge-np4", "phase": "conc-16-1", "t0": 1798303922.8340428, "t1": 1798303928.4068222, "clients": 16}
+{"engine": "fabric-bge-np4", "phase": "conc-16-2", "t0": 1798303938.4102633, "t1": 1798303944.124348, "clients": 16}
+{"engine": "fabric-bge-np4", "phase": "conc-32-0", "t0": 1798303954.1327662, "t1": 1798303965.4806216, "clients": 32}
+{"engine": "fabric-bge-np4", "phase": "conc-32-1", "t0": 1798303980.4927459, "t1": 1798303991.6849482, "clients": 32}
+{"engine": "fabric-bge-np4", "phase": "conc-32-2", "t0": 1798303996.688343, "t1": 1798304007.9999993, "clients": 32}
+{"engine": "fabric-4b-es", "phase": "rerank-quality", "t0": 1798304027.6246483, "t1": 1798304076.4046755}
+{"engine": "fabric-4b-es", "phase": "rerank-quality", "t0": 1798304086.4143941, "t1": 1798304135.1134279}
+{"engine": "fabric-4b-es", "phase": "rerank-quality", "t0": 1798304145.1212494, "t1": 1798304194.136854}
+{"engine": "fabric-4b-es", "phase": "rerank-quality", "t0": 1798304199.1401024, "t1": 1798304249.4118621}
+{"engine": "fabric-4b-es", "phase": "rerank-quality", "t0": 1798304259.4173317, "t1": 1798304309.1287825}
+{"engine": "fabric-4b-es", "phase": "rerank-quality", "t0": 1798304319.1358507, "t1": 1798304368.0929892}
+{"engine": "fabric-4b-es", "phase": "rerank-quality", "t0": 1798304373.094581, "t1": 1798304421.7637594}
+{"engine": "fabric-4b-es", "phase": "rerank-quality", "t0": 1798304431.7716537, "t1": 1798304477.6516178}
+{"engine": "fabric-4b-es", "phase": "rerank-quality", "t0": 1798304487.6582844, "t1": 1798304532.1125095}
+{"engine": "fabric-4b-es", "phase": "rerank-quality", "t0": 1798304542.1197126, "t1": 1798304552.8449254}
+{"engine": "fabric-4b-es", "phase": "rerank-latency-16-0", "t0": 1798304557.8471744, "t1": 1798304573.9182475}
+{"engine": "fabric-4b-es", "phase": "rerank-latency-16-1", "t0": 1798304583.9368289, "t1": 1798304599.815929}
+{"engine": "fabric-4b-es", "phase": "rerank-latency-16-2", "t0": 1798304609.8214273, "t1": 1798304626.0319717}
+{"engine": "fabric-4b-es", "phase": "rerank-latency-20-0", "t0": 1798304631.033889, "t1": 1798304651.3380613}
+{"engine": "fabric-4b-es", "phase": "rerank-latency-20-1", "t0": 1798304656.340914, "t1": 1798304676.5837681}
+{"engine": "fabric-4b-es", "phase": "rerank-latency-20-2", "t0": 1798304681.586881, "t1": 1798304702.0692132}
+{"engine": "fabric-4b-es", "phase": "rerank-latency-50-0", "t0": 1798304707.0726612, "t1": 1798304757.8467727}
+{"engine": "fabric-4b-es", "phase": "rerank-latency-50-1", "t0": 1798304762.8489995, "t1": 1798304813.4585695}
+{"engine": "fabric-4b-es", "phase": "rerank-latency-50-2", "t0": 1798304823.4633265, "t1": 1798304874.8006697}
+{"engine": "fabric-8b-es", "phase": "rerank-quality", "t0": 1798304891.9169734, "t1": 1798304970.4141042}
+{"engine": "fabric-8b-es", "phase": "rerank-quality", "t0": 1798304980.4207618, "t1": 1798305058.9236987}
+{"engine": "fabric-8b-es", "phase": "rerank-quality", "t0": 1798305063.926055, "t1": 1798305143.228586}
+{"engine": "fabric-8b-es", "phase": "rerank-quality", "t0": 1798305153.2318976, "t1": 1798305234.194474}
+{"engine": "fabric-8b-es", "phase": "rerank-quality", "t0": 1798305244.1990614, "t1": 1798305324.5117202}
+{"engine": "fabric-8b-es", "phase": "rerank-quality", "t0": 1798305334.5171344, "t1": 1798305413.666291}
+{"engine": "fabric-8b-es", "phase": "rerank-quality", "t0": 1798305418.6683593, "t1": 1798305497.498283}
+{"engine": "fabric-8b-es", "phase": "rerank-quality", "t0": 1798305507.504679, "t1": 1798305581.3966928}
+{"engine": "fabric-8b-es", "phase": "rerank-quality", "t0": 1798305586.3981287, "t1": 1798305658.492316}
+{"engine": "fabric-8b-es", "phase": "rerank-quality", "t0": 1798305663.4936996, "t1": 1798305680.8159728}
+{"engine": "fabric-8b-es", "phase": "rerank-latency-16-0", "t0": 1798305690.820627, "t1": 1798305716.434635}
+{"engine": "fabric-8b-es", "phase": "rerank-latency-16-1", "t0": 1798305726.451286, "t1": 1798305751.794635}
+{"engine": "fabric-8b-es", "phase": "rerank-latency-16-2", "t0": 1798305761.8048284, "t1": 1798305787.693725}
+{"engine": "fabric-8b-es", "phase": "rerank-latency-20-0", "t0": 1798305797.7021697, "t1": 1798305830.1125925}
+{"engine": "fabric-8b-es", "phase": "rerank-latency-20-1", "t0": 1798305835.1147847, "t1": 1798305867.5465047}
+{"engine": "fabric-8b-es", "phase": "rerank-latency-20-2", "t0": 1798305872.5489945, "t1": 1798305905.3199441}
+{"engine": "fabric-8b-es", "phase": "rerank-latency-50-0", "t0": 1798305915.3269129, "t1": 1798305996.4317195}
+{"engine": "fabric-8b-es", "phase": "rerank-latency-50-1", "t0": 1798306006.4373748, "t1": 1798306087.367881}
+{"engine": "fabric-8b-es", "phase": "rerank-latency-50-2", "t0": 1798306097.3749127, "t1": 1798306179.6329732}
+{"engine": "fabric-4b-np4", "phase": "conc-1-0", "t0": 1798308332.4359727, "t1": 1798308367.4904242, "clients": 1}
+{"engine": "fabric-4b-np4", "phase": "conc-1-1", "t0": 1798308372.4941108, "t1": 1798308407.2152915, "clients": 1}
+{"engine": "fabric-4b-np4", "phase": "conc-1-2", "t0": 1798308412.2179387, "t1": 1798308447.1494782, "clients": 1}
+{"engine": "fabric-4b-np4", "phase": "conc-2-0", "t0": 1798308452.1524277, "t1": 1798308486.0434766, "clients": 2}
+{"engine": "fabric-4b-np4", "phase": "conc-2-1", "t0": 1798308496.0507786, "t1": 1798308529.9265864, "clients": 2}
+{"engine": "fabric-4b-np4", "phase": "conc-2-2", "t0": 1798308534.9286604, "t1": 1798308568.1270125, "clients": 2}
+{"engine": "fabric-4b-np4", "phase": "conc-4-0", "t0": 1798308578.1346242, "t1": 1798308612.183918, "clients": 4}
+{"engine": "fabric-4b-np4", "phase": "conc-4-1", "t0": 1798308622.1879432, "t1": 1798308656.404803, "clients": 4}
+{"engine": "fabric-4b-np4", "phase": "conc-4-2", "t0": 1798308661.4069993, "t1": 1798308695.2240915, "clients": 4}
+{"engine": "fabric-4b-np4", "phase": "conc-8-0", "t0": 1798308705.231926, "t1": 1798308739.2224016, "clients": 8}
+{"engine": "fabric-4b-np4", "phase": "conc-8-1", "t0": 1798308749.2283595, "t1": 1798308783.0204647, "clients": 8}
+{"engine": "fabric-4b-np4", "phase": "conc-8-2", "t0": 1798308788.0229065, "t1": 1798308822.5245528, "clients": 8}
+{"engine": "vllm-4b-es", "phase": "rerank-quality", "t0": 1798333648.1343842, "t1": 1798333674.2870958}
+{"engine": "vllm-4b-es", "phase": "rerank-quality", "t0": 1798333674.2877443, "t1": 1798333700.0307448}
+{"engine": "vllm-4b-es", "phase": "rerank-quality", "t0": 1798333700.031153, "t1": 1798333726.8297503}
+{"engine": "vllm-4b-es", "phase": "rerank-quality", "t0": 1798333726.829947, "t1": 1798333753.806889}
+{"engine": "vllm-4b-es", "phase": "rerank-quality", "t0": 1798333753.8072815, "t1": 1798333780.2870705}
+{"engine": "vllm-4b-es", "phase": "rerank-quality", "t0": 1798333780.2872844, "t1": 1798333806.5014513}
+{"engine": "vllm-4b-es", "phase": "rerank-quality", "t0": 1798333811.5030167, "t1": 1798333837.9589806}
+{"engine": "vllm-4b-es", "phase": "rerank-quality", "t0": 1798333842.9617245, "t1": 1798333867.460096}
+{"engine": "vllm-4b-es", "phase": "rerank-quality", "t0": 1798333872.4615254, "t1": 1798333896.9676256}
+{"engine": "vllm-4b-es", "phase": "rerank-quality", "t0": 1798333906.972513, "t1": 1798333912.8432279}
+{"engine": "vllm-4b-es", "phase": "rerank-latency-16-0", "t0": 1798333912.8436618, "t1": 1798333924.267437}
+{"engine": "vllm-4b-es", "phase": "rerank-latency-16-1", "t0": 1798333929.2801208, "t1": 1798333940.1819222}
+{"engine": "vllm-4b-es", "phase": "rerank-latency-16-2", "t0": 1798333945.1827767, "t1": 1798333956.3996704}
+{"engine": "vllm-4b-es", "phase": "rerank-latency-20-0", "t0": 1798333956.400157, "t1": 1798333970.6176531}
+{"engine": "vllm-4b-es", "phase": "rerank-latency-20-1", "t0": 1798333975.6204627, "t1": 1798333989.652271}
+{"engine": "vllm-4b-es", "phase": "rerank-latency-20-2", "t0": 1798333989.6532328, "t1": 1798334003.7897637}
+{"engine": "vllm-4b-es", "phase": "rerank-latency-50-0", "t0": 1798334013.7932723, "t1": 1798334046.7744565}
+{"engine": "vllm-4b-es", "phase": "rerank-latency-50-1", "t0": 1798334051.7764204, "t1": 1798334084.665976}
+{"engine": "vllm-4b-es", "phase": "rerank-latency-50-2", "t0": 1798334089.6683185, "t1": 1798334122.946117}
+{"engine": "vllm-4b", "phase": "conc-1-0", "t0": 1798334152.9658499, "t1": 1798334179.0199137, "clients": 1}
+{"engine": "vllm-4b", "phase": "conc-1-1", "t0": 1798334184.023416, "t1": 1798334209.425583, "clients": 1}
+{"engine": "vllm-4b", "phase": "conc-1-2", "t0": 1798334214.4274025, "t1": 1798334240.2996771, "clients": 1}
+{"engine": "vllm-4b", "phase": "conc-2-0", "t0": 1798334245.3031974, "t1": 1798334267.295057, "clients": 2}
+{"engine": "vllm-4b", "phase": "conc-2-1", "t0": 1798334277.3035252, "t1": 1798334299.309507, "clients": 2}
+{"engine": "vllm-4b", "phase": "conc-2-2", "t0": 1798334304.3118482, "t1": 1798334326.243391, "clients": 2}
+{"engine": "vllm-4b", "phase": "conc-4-0", "t0": 1798334331.2460613, "t1": 1798334352.7784917, "clients": 4}
+{"engine": "vllm-4b", "phase": "conc-4-1", "t0": 1798334357.7802904, "t1": 1798334379.521097, "clients": 4}
+{"engine": "vllm-4b", "phase": "conc-4-2", "t0": 1798334384.522942, "t1": 1798334405.9935026, "clients": 4}
+{"engine": "vllm-4b", "phase": "conc-8-0", "t0": 1798334410.9964442, "t1": 1798334432.1719935, "clients": 8}
+{"engine": "vllm-4b", "phase": "conc-8-1", "t0": 1798334432.1726527, "t1": 1798334453.738351, "clients": 8}
+{"engine": "vllm-4b", "phase": "conc-8-2", "t0": 1798334458.7394838, "t1": 1798334480.4113595, "clients": 8}
+{"engine": "vllm-4b", "phase": "idle", "t0": 1798334486.456714, "t1": 1798334506.4767303}
+{"engine": "vllm-4b", "phase": "conc-8-power", "t0": 1798334506.4773414, "t1": 1798334568.7436433, "clients": 8}
+{"engine": "sglang-4b-es", "phase": "rerank-quality", "t0": 1798334700.5466068, "t1": 1798334731.3434353}
+{"engine": "sglang-4b-es", "phase": "rerank-quality", "t0": 1798334736.346018, "t1": 1798334767.1228173}
+{"engine": "sglang-4b-es", "phase": "rerank-quality", "t0": 1798334772.1251917, "t1": 1798334803.215471}
+{"engine": "sglang-4b-es", "phase": "rerank-quality", "t0": 1798334808.2167406, "t1": 1798334840.080825}
+{"engine": "sglang-4b-es", "phase": "rerank-quality", "t0": 1798334850.088688, "t1": 1798334881.223407}
+{"engine": "sglang-4b-es", "phase": "rerank-quality", "t0": 1798334891.229837, "t1": 1798334922.2705936}
+{"engine": "sglang-4b-es", "phase": "rerank-quality", "t0": 1798334932.2740965, "t1": 1798334963.2537289}
+{"engine": "sglang-4b-es", "phase": "rerank-quality", "t0": 1798334973.25973, "t1": 1798335002.2594342}
+{"engine": "sglang-4b-es", "phase": "rerank-quality", "t0": 1798335012.2658587, "t1": 1798335041.0768092}
+{"engine": "sglang-4b-es", "phase": "rerank-quality", "t0": 1798335046.0784361, "t1": 1798335052.8922143}
+{"engine": "sglang-4b-es", "phase": "rerank-latency-16-0", "t0": 1798335057.8938305, "t1": 1798335071.0416803}
+{"engine": "sglang-4b-es", "phase": "rerank-latency-16-1", "t0": 1798335076.0540514, "t1": 1798335088.8564236}
+{"engine": "sglang-4b-es", "phase": "rerank-latency-16-2", "t0": 1798335098.8603833, "t1": 1798335112.0540652}
+{"engine": "sglang-4b-es", "phase": "rerank-latency-20-0", "t0": 1798335117.0581071, "t1": 1798335133.483195}
+{"engine": "sglang-4b-es", "phase": "rerank-latency-20-1", "t0": 1798335138.486837, "t1": 1798335154.875889}
+{"engine": "sglang-4b-es", "phase": "rerank-latency-20-2", "t0": 1798335164.8849752, "t1": 1798335181.3192246}
+{"engine": "sglang-4b-es", "phase": "rerank-latency-50-0", "t0": 1798335191.3272307, "t1": 1798335228.6722496}
+{"engine": "sglang-4b-es", "phase": "rerank-latency-50-1", "t0": 1798335233.6735365, "t1": 1798335270.786498}
+{"engine": "sglang-4b-es", "phase": "rerank-latency-50-2", "t0": 1798335275.7894466, "t1": 1798335313.6652546}
+{"engine": "sglang-4b", "phase": "conc-1-0", "t0": 1798335345.837981, "t1": 1798335375.1710658, "clients": 1}
+{"engine": "sglang-4b", "phase": "conc-1-1", "t0": 1798335385.1768143, "t1": 1798335414.536898, "clients": 1}
+{"engine": "sglang-4b", "phase": "conc-1-2", "t0": 1798335424.5456805, "t1": 1798335454.2283766, "clients": 1}
+{"engine": "sglang-4b", "phase": "conc-2-0", "t0": 1798335459.231136, "t1": 1798335485.505711, "clients": 2}
+{"engine": "sglang-4b", "phase": "conc-2-1", "t0": 1798335495.5144453, "t1": 1798335521.6174333, "clients": 2}
+{"engine": "sglang-4b", "phase": "conc-2-2", "t0": 1798335531.622856, "t1": 1798335557.189816, "clients": 2}
+{"engine": "sglang-4b", "phase": "conc-4-0", "t0": 1798335567.1969738, "t1": 1798335593.7710636, "clients": 4}
+{"engine": "sglang-4b", "phase": "conc-4-1", "t0": 1798335598.7749958, "t1": 1798335625.5238137, "clients": 4}
+{"engine": "sglang-4b", "phase": "conc-4-2", "t0": 1798335630.526802, "t1": 1798335656.821593, "clients": 4}
+{"engine": "sglang-4b", "phase": "conc-8-0", "t0": 1798335666.8300629, "t1": 1798335693.3454523, "clients": 8}
+{"engine": "sglang-4b", "phase": "conc-8-1", "t0": 1798335703.3528733, "t1": 1798335729.8194535, "clients": 8}
+{"engine": "sglang-4b", "phase": "conc-8-2", "t0": 1798335739.827359, "t1": 1798335766.4904695, "clients": 8}
+{"engine": "sglang-4b", "phase": "idle", "t0": 1798335772.4936898, "t1": 1798335792.511855}
+{"engine": "sglang-4b", "phase": "conc-8-power", "t0": 1798335792.512456, "t1": 1798335855.3950887, "clients": 8}
+{"engine": "fabric-4b-np4", "phase": "idle", "t0": 1798335863.9206526, "t1": 1798335883.9268556}
+{"engine": "fabric-4b-np4", "phase": "conc-8-power", "t0": 1798335883.9274616, "t1": 1798335948.0029888, "clients": 8}
+{"engine": "fabric-4b-q8_0-es", "phase": "rerank-quality", "t0": 1798335967.5967925, "t1": 1798336015.0536342}
+{"engine": "fabric-4b-q8_0-es", "phase": "rerank-quality", "t0": 1798336020.0571787, "t1": 1798336067.5538304}
+{"engine": "fabric-4b-q8_0-es", "phase": "rerank-quality", "t0": 1798336072.5550792, "t1": 1798336120.397737}
+{"engine": "fabric-4b-q8_0-es", "phase": "rerank-quality", "t0": 1798336130.40658, "t1": 1798336179.2979703}
+{"engine": "fabric-4b-q8_0-es", "phase": "rerank-quality", "t0": 1798336184.3007886, "t1": 1798336232.705598}
+{"engine": "fabric-4b-q8_0-es", "phase": "rerank-quality", "t0": 1798336242.711923, "t1": 1798336290.279708}
+{"engine": "fabric-4b-q8_0-es", "phase": "rerank-quality", "t0": 1798336295.2827, "t1": 1798336342.9249377}
+{"engine": "fabric-4b-q8_0-es", "phase": "rerank-quality", "t0": 1798336347.9278252, "t1": 1798336392.9550452}
+{"engine": "fabric-4b-q8_0-es", "phase": "rerank-quality", "t0": 1798336397.9567232, "t1": 1798336441.8013303}
+{"engine": "fabric-4b-q8_0-es", "phase": "rerank-quality", "t0": 1798336446.8043783, "t1": 1798336457.423068}
+{"engine": "fabric-4b-q8_0-es", "phase": "rerank-latency-16-0", "t0": 1798336462.4258678, "t1": 1798336478.0355666}
+{"engine": "fabric-4b-q8_0-es", "phase": "rerank-latency-16-1", "t0": 1798336483.0457468, "t1": 1798336498.5213814}
+{"engine": "fabric-4b-q8_0-es", "phase": "rerank-latency-16-2", "t0": 1798336503.5238428, "t1": 1798336519.3600378}
+{"engine": "fabric-4b-q8_0-es", "phase": "rerank-latency-20-0", "t0": 1798336524.361838, "t1": 1798336544.0964203}
+{"engine": "fabric-4b-q8_0-es", "phase": "rerank-latency-20-1", "t0": 1798336549.0998805, "t1": 1798336568.7342794}
+{"engine": "fabric-4b-q8_0-es", "phase": "rerank-latency-20-2", "t0": 1798336573.7367706, "t1": 1798336593.6653814}
+{"engine": "fabric-4b-q8_0-es", "phase": "rerank-latency-50-0", "t0": 1798336603.6727266, "t1": 1798336652.9659417}
+{"engine": "fabric-4b-q8_0-es", "phase": "rerank-latency-50-1", "t0": 1798336657.9691525, "t1": 1798336707.268138}
+{"engine": "fabric-4b-q8_0-es", "phase": "rerank-latency-50-2", "t0": 1798336712.2697089, "t1": 1798336762.376361}
+{"engine": "fabric-4b-q8_0-np4", "phase": "conc-1-0", "t0": 1798336811.1549132, "t1": 1798336845.0658753, "clients": 1}
+{"engine": "fabric-4b-q8_0-np4", "phase": "conc-1-1", "t0": 1798336850.0674424, "t1": 1798336883.6944563, "clients": 1}
+{"engine": "fabric-4b-q8_0-np4", "phase": "conc-1-2", "t0": 1798336888.6966248, "t1": 1798336922.5671124, "clients": 1}
+{"engine": "fabric-4b-q8_0-np4", "phase": "conc-2-0", "t0": 1798336932.5725815, "t1": 1798336965.4514735, "clients": 2}
+{"engine": "fabric-4b-q8_0-np4", "phase": "conc-2-1", "t0": 1798336970.4537587, "t1": 1798337003.5608616, "clients": 2}
+{"engine": "fabric-4b-q8_0-np4", "phase": "conc-2-2", "t0": 1798337008.5647657, "t1": 1798337040.807122, "clients": 2}
+{"engine": "fabric-4b-q8_0-np4", "phase": "conc-4-0", "t0": 1798337045.8088171, "t1": 1798337079.1170228, "clients": 4}
+{"engine": "fabric-4b-q8_0-np4", "phase": "conc-4-1", "t0": 1798337089.1249914, "t1": 1798337122.4616754, "clients": 4}
+{"engine": "fabric-4b-q8_0-np4", "phase": "conc-4-2", "t0": 1798337127.46395, "t1": 1798337160.3768897, "clients": 4}
+{"engine": "fabric-4b-q8_0-np4", "phase": "conc-8-0", "t0": 1798337165.3802223, "t1": 1798337198.5247996, "clients": 8}
+{"engine": "fabric-4b-q8_0-np4", "phase": "conc-8-1", "t0": 1798337203.5294669, "t1": 1798337236.437571, "clients": 8}
+{"engine": "fabric-4b-q8_0-np4", "phase": "conc-8-2", "t0": 1798337241.4416742, "t1": 1798337275.0393467, "clients": 8}
+{"engine": "fabric-4b-q8_0-np4", "phase": "idle", "t0": 1798337281.009762, "t1": 1798337301.0270417}
+{"engine": "fabric-4b-q8_0-np4", "phase": "conc-8-power", "t0": 1798337301.0274673, "t1": 1798337365.1926105, "clients": 8}
+{"engine": "fabric-4b-q4_k_m-es", "phase": "rerank-quality", "t0": 1798337380.931504, "t1": 1798337432.2717347}
+{"engine": "fabric-4b-q4_k_m-es", "phase": "rerank-quality", "t0": 1798337437.2745347, "t1": 1798337488.64878}
+{"engine": "fabric-4b-q4_k_m-es", "phase": "rerank-quality", "t0": 1798337493.6517885, "t1": 1798337545.3610325}
+{"engine": "fabric-4b-q4_k_m-es", "phase": "rerank-quality", "t0": 1798337550.3626847, "t1": 1798337603.2881014}
+{"engine": "fabric-4b-q4_k_m-es", "phase": "rerank-quality", "t0": 1798337613.295872, "t1": 1798337665.6011844}
+{"engine": "fabric-4b-q4_k_m-es", "phase": "rerank-quality", "t0": 1798337670.6040328, "t1": 1798337722.1330843}
+{"engine": "fabric-4b-q4_k_m-es", "phase": "rerank-quality", "t0": 1798337727.1363127, "t1": 1798337778.798389}
+{"engine": "fabric-4b-q4_k_m-es", "phase": "rerank-quality", "t0": 1798337783.800778, "t1": 1798337832.5198543}
+{"engine": "fabric-4b-q4_k_m-es", "phase": "rerank-quality", "t0": 1798337842.5278847, "t1": 1798337889.9018655}
+{"engine": "fabric-4b-q4_k_m-es", "phase": "rerank-quality", "t0": 1798337894.9048982, "t1": 1798337906.4109209}
+{"engine": "fabric-4b-q4_k_m-es", "phase": "rerank-latency-16-0", "t0": 1798337911.413781, "t1": 1798337928.3325117}
+{"engine": "fabric-4b-q4_k_m-es", "phase": "rerank-latency-16-1", "t0": 1798337938.3500805, "t1": 1798337955.0649629}
+{"engine": "fabric-4b-q4_k_m-es", "phase": "rerank-latency-16-2", "t0": 1798337960.0667832, "t1": 1798337977.2079232}
+{"engine": "fabric-4b-q4_k_m-es", "phase": "rerank-latency-20-0", "t0": 1798337982.211953, "t1": 1798338003.6389956}
+{"engine": "fabric-4b-q4_k_m-es", "phase": "rerank-latency-20-1", "t0": 1798338008.6417265, "t1": 1798338029.9698484}
+{"engine": "fabric-4b-q4_k_m-es", "phase": "rerank-latency-20-2", "t0": 1798338039.9796207, "t1": 1798338061.5419638}
+{"engine": "fabric-4b-q4_k_m-es", "phase": "rerank-latency-50-0", "t0": 1798338066.545783, "t1": 1798338119.9549897}
+{"engine": "fabric-4b-q4_k_m-es", "phase": "rerank-latency-50-1", "t0": 1798338124.9573665, "t1": 1798338178.2503488}
+{"engine": "fabric-4b-q4_k_m-es", "phase": "rerank-latency-50-2", "t0": 1798338183.2533464, "t1": 1798338237.4445279}
+{"engine": "fabric-4b-q4_k_m-np4", "phase": "conc-1-0", "t0": 1798338288.7800202, "t1": 1798338325.4075325, "clients": 1}
+{"engine": "fabric-4b-q4_k_m-np4", "phase": "conc-1-1", "t0": 1798338330.4108362, "t1": 1798338366.786193, "clients": 1}
+{"engine": "fabric-4b-q4_k_m-np4", "phase": "conc-1-2", "t0": 1798338371.7893412, "t1": 1798338408.5054843, "clients": 1}
+{"engine": "fabric-4b-q4_k_m-np4", "phase": "conc-2-0", "t0": 1798338413.5076141, "t1": 1798338449.1296375, "clients": 2}
+{"engine": "fabric-4b-q4_k_m-np4", "phase": "conc-2-1", "t0": 1798338454.1329136, "t1": 1798338489.8674827, "clients": 2}
+{"engine": "fabric-4b-q4_k_m-np4", "phase": "conc-2-2", "t0": 1798338494.8720121, "t1": 1798338529.703304, "clients": 2}
+{"engine": "fabric-4b-q4_k_m-np4", "phase": "conc-4-0", "t0": 1798338534.7059412, "t1": 1798338570.6631172, "clients": 4}
+{"engine": "fabric-4b-q4_k_m-np4", "phase": "conc-4-1", "t0": 1798338575.6666598, "t1": 1798338611.7253315, "clients": 4}
+{"engine": "fabric-4b-q4_k_m-np4", "phase": "conc-4-2", "t0": 1798338616.7276933, "t1": 1798338652.2881796, "clients": 4}
+{"engine": "fabric-4b-q4_k_m-np4", "phase": "conc-8-0", "t0": 1798338657.29015, "t1": 1798338693.1171887, "clients": 8}
+{"engine": "fabric-4b-q4_k_m-np4", "phase": "conc-8-1", "t0": 1798338698.1209207, "t1": 1798338733.7222157, "clients": 8}
+{"engine": "fabric-4b-q4_k_m-np4", "phase": "conc-8-2", "t0": 1798338738.726559, "t1": 1798338775.0027425, "clients": 8}
+{"engine": "fabric-4b-q4_k_m-np4", "phase": "idle", "t0": 1798338781.0641246, "t1": 1798338801.083895}
+{"engine": "fabric-4b-q4_k_m-np4", "phase": "conc-8-power", "t0": 1798338801.0842528, "t1": 1798338865.2292864, "clients": 8}
+{"engine": "fabric-8b-q8_0-es", "phase": "rerank-quality", "t0": 1798338884.5519054, "t1": 1798338961.9077415}
+{"engine": "fabric-8b-q8_0-es", "phase": "rerank-quality", "t0": 1798338966.9100137, "t1": 1798339044.2745736}
+{"engine": "fabric-8b-q8_0-es", "phase": "rerank-quality", "t0": 1798339049.2757213, "t1": 1798339127.4645112}
+{"engine": "fabric-8b-q8_0-es", "phase": "rerank-quality", "t0": 1798339137.4705286, "t1": 1798339217.420893}
+{"engine": "fabric-8b-q8_0-es", "phase": "rerank-quality", "t0": 1798339222.423495, "t1": 1798339301.4530745}
+{"engine": "fabric-8b-q8_0-es", "phase": "rerank-quality", "t0": 1798339306.4559002, "t1": 1798339384.3879817}
+{"engine": "fabric-8b-q8_0-es", "phase": "rerank-quality", "t0": 1798339394.3958182, "t1": 1798339472.2470274}
+{"engine": "fabric-8b-q8_0-es", "phase": "rerank-quality", "t0": 1798339482.2537434, "t1": 1798339555.0450988}
+{"engine": "fabric-8b-q8_0-es", "phase": "rerank-quality", "t0": 1798339560.0472682, "t1": 1798339631.1838644}
+{"engine": "fabric-8b-q8_0-es", "phase": "rerank-quality", "t0": 1798339636.1853487, "t1": 1798339653.264103}
+{"engine": "fabric-8b-q8_0-es", "phase": "rerank-latency-16-0", "t0": 1798339658.2647257, "t1": 1798339684.4860854}
+{"engine": "fabric-8b-q8_0-es", "phase": "rerank-latency-16-1", "t0": 1798339689.4959152, "t1": 1798339715.473282}
+{"engine": "fabric-8b-q8_0-es", "phase": "rerank-latency-16-2", "t0": 1798339725.479878, "t1": 1798339751.8970203}
+{"engine": "fabric-8b-q8_0-es", "phase": "rerank-latency-20-0", "t0": 1798339761.9039176, "t1": 1798339794.9186099}
+{"engine": "fabric-8b-q8_0-es", "phase": "rerank-latency-20-1", "t0": 1798339799.919919, "t1": 1798339832.8346562}
+{"engine": "fabric-8b-q8_0-es", "phase": "rerank-latency-20-2", "t0": 1798339842.841716, "t1": 1798339876.1753778}
+{"engine": "fabric-8b-q8_0-es", "phase": "rerank-latency-50-0", "t0": 1798339881.1778708, "t1": 1798339963.6860685}
+{"engine": "fabric-8b-q8_0-es", "phase": "rerank-latency-50-1", "t0": 1798339973.693256, "t1": 1798340056.1233516}
+{"engine": "fabric-8b-q8_0-es", "phase": "rerank-latency-50-2", "t0": 1798340066.1317434, "t1": 1798340149.5835927}
+{"engine": "fabric-8b-q8_0-np4", "phase": "conc-1-0", "t0": 1798340215.9429593, "t1": 1798340272.3996933, "clients": 1}
+{"engine": "fabric-8b-q8_0-np4", "phase": "conc-1-1", "t0": 1798340277.4027884, "t1": 1798340333.4179492, "clients": 1}
+{"engine": "fabric-8b-q8_0-np4", "phase": "conc-1-2", "t0": 1798340338.4211316, "t1": 1798340395.0188344, "clients": 1}
+{"engine": "fabric-8b-q8_0-np4", "phase": "conc-2-0", "t0": 1798340400.0226276, "t1": 1798340455.576014, "clients": 2}
+{"engine": "fabric-8b-q8_0-np4", "phase": "conc-2-1", "t0": 1798340460.577026, "t1": 1798340516.2116232, "clients": 2}
+{"engine": "fabric-8b-q8_0-np4", "phase": "conc-2-2", "t0": 1798340521.2140124, "t1": 1798340575.7515717, "clients": 2}
+{"engine": "fabric-8b-q8_0-np4", "phase": "conc-4-0", "t0": 1798340580.7530606, "t1": 1798340636.6214743, "clients": 4}
+{"engine": "fabric-8b-q8_0-np4", "phase": "conc-4-1", "t0": 1798340641.6238964, "t1": 1798340697.8688812, "clients": 4}
+{"engine": "fabric-8b-q8_0-np4", "phase": "conc-4-2", "t0": 1798340702.8719668, "t1": 1798340758.3109038, "clients": 4}
+{"engine": "fabric-8b-q8_0-np4", "phase": "conc-8-0", "t0": 1798340763.312487, "t1": 1798340819.2102356, "clients": 8}
+{"engine": "fabric-8b-q8_0-np4", "phase": "conc-8-1", "t0": 1798340824.2141447, "t1": 1798340879.6651278, "clients": 8}
+{"engine": "fabric-8b-q8_0-np4", "phase": "conc-8-2", "t0": 1798340884.6680417, "t1": 1798340941.1077855, "clients": 8}
+{"engine": "fabric-8b-q8_0-np4", "phase": "idle", "t0": 1798340947.1506474, "t1": 1798340967.1706579}
+{"engine": "fabric-8b-q8_0-np4", "phase": "conc-8-power", "t0": 1798340967.1709805, "t1": 1798341034.1707218, "clients": 8}
+{"engine": "fabric-8b-q4_k_m-es", "phase": "rerank-quality", "t0": 1798341058.0627425, "t1": 1798341142.591708}
+{"engine": "fabric-8b-q4_k_m-es", "phase": "rerank-quality", "t0": 1798341147.594843, "t1": 1798341232.3126318}
+{"engine": "fabric-8b-q4_k_m-es", "phase": "rerank-quality", "t0": 1798341237.3151224, "t1": 1798341322.7957966}
+{"engine": "fabric-8b-q4_k_m-es", "phase": "rerank-quality", "t0": 1798341327.7988212, "t1": 1798341415.3408127}
+{"engine": "fabric-8b-q4_k_m-es", "phase": "rerank-quality", "t0": 1798341420.3424103, "t1": 1798341506.6978533}
+{"engine": "fabric-8b-q4_k_m-es", "phase": "rerank-quality", "t0": 1798341511.701087, "t1": 1798341596.7627478}
+{"engine": "fabric-8b-q4_k_m-es", "phase": "rerank-quality", "t0": 1798341601.7663388, "t1": 1798341687.0320818}
+{"engine": "fabric-8b-q4_k_m-es", "phase": "rerank-quality", "t0": 1798341692.0344238, "t1": 1798341771.6138332}
+{"engine": "fabric-8b-q4_k_m-es", "phase": "rerank-quality", "t0": 1798341781.619245, "t1": 1798341859.1378412}
+{"engine": "fabric-8b-q4_k_m-es", "phase": "rerank-quality", "t0": 1798341869.1413515, "t1": 1798341887.733268}
+{"engine": "fabric-8b-q4_k_m-es", "phase": "rerank-latency-16-0", "t0": 1798341892.7348645, "t1": 1798341921.367536}
+{"engine": "fabric-8b-q4_k_m-es", "phase": "rerank-latency-16-1", "t0": 1798341926.3830016, "t1": 1798341954.778963}
+{"engine": "fabric-8b-q4_k_m-es", "phase": "rerank-latency-16-2", "t0": 1798341964.7846603, "t1": 1798341993.6276808}
+{"engine": "fabric-8b-q4_k_m-es", "phase": "rerank-latency-20-0", "t0": 1798341998.6308634, "t1": 1798342034.7622182}
+{"engine": "fabric-8b-q4_k_m-es", "phase": "rerank-latency-20-1", "t0": 1798342039.7658818, "t1": 1798342075.7177777}
+{"engine": "fabric-8b-q4_k_m-es", "phase": "rerank-latency-20-2", "t0": 1798342080.7197878, "t1": 1798342117.1656637}
+{"engine": "fabric-8b-q4_k_m-es", "phase": "rerank-latency-50-0", "t0": 1798342122.16843, "t1": 1798342212.1746106}
+{"engine": "fabric-8b-q4_k_m-es", "phase": "rerank-latency-50-1", "t0": 1798342217.1776962, "t1": 1798342307.0759046}
+{"engine": "fabric-8b-q4_k_m-es", "phase": "rerank-latency-50-2", "t0": 1798342312.0793803, "t1": 1798342403.3055947}
+{"engine": "fabric-8b-q4_k_m-np4", "phase": "conc-1-0", "t0": 1798342474.6457999, "t1": 1798342536.33981, "clients": 1}
+{"engine": "fabric-8b-q4_k_m-np4", "phase": "conc-1-1", "t0": 1798342541.3419497, "t1": 1798342602.4352455, "clients": 1}
+{"engine": "fabric-8b-q4_k_m-np4", "phase": "conc-1-2", "t0": 1798342607.4374862, "t1": 1798342669.145259, "clients": 1}
+{"engine": "fabric-8b-q4_k_m-np4", "phase": "conc-2-0", "t0": 1798342674.1467679, "t1": 1798342734.5724592, "clients": 2}
+{"engine": "fabric-8b-q4_k_m-np4", "phase": "conc-2-1", "t0": 1798342739.5751712, "t1": 1798342800.11876, "clients": 2}
+{"engine": "fabric-8b-q4_k_m-np4", "phase": "conc-2-2", "t0": 1798342805.123417, "t1": 1798342864.5467267, "clients": 2}
+{"engine": "fabric-8b-q4_k_m-np4", "phase": "conc-4-0", "t0": 1798342874.5557303, "t1": 1798342935.421813, "clients": 4}
+{"engine": "fabric-8b-q4_k_m-np4", "phase": "conc-4-1", "t0": 1798342945.4298327, "t1": 1798343006.5945904, "clients": 4}
+{"engine": "fabric-8b-q4_k_m-np4", "phase": "conc-4-2", "t0": 1798343016.6024568, "t1": 1798343076.98329, "clients": 4}
+{"engine": "fabric-8b-q4_k_m-np4", "phase": "conc-8-0", "t0": 1798343086.9913578, "t1": 1798343147.7592754, "clients": 8}
+{"engine": "fabric-8b-q4_k_m-np4", "phase": "conc-8-1", "t0": 1798343157.7658, "t1": 1798343218.1851425, "clients": 8}
+{"engine": "fabric-8b-q4_k_m-np4", "phase": "conc-8-2", "t0": 1798343223.1864865, "t1": 1798343284.6944082, "clients": 8}
+{"engine": "fabric-8b-q4_k_m-np4", "phase": "idle", "t0": 1798343295.7971284, "t1": 1798343315.8147752}
+{"engine": "fabric-8b-q4_k_m-np4", "phase": "conc-8-power", "t0": 1798343315.815098, "t1": 1798343383.161965, "clients": 8}
+{"engine": "fabric-8b-f16-np4", "phase": "conc-1-0", "t0": 1798343450.3716865, "t1": 1798343505.4019444, "clients": 1}
+{"engine": "fabric-8b-f16-np4", "phase": "conc-1-1", "t0": 1798343510.4053774, "t1": 1798343564.9198368, "clients": 1}
+{"engine": "fabric-8b-f16-np4", "phase": "conc-1-2", "t0": 1798343574.928431, "t1": 1798343629.9219437, "clients": 1}
+{"engine": "fabric-8b-f16-np4", "phase": "conc-2-0", "t0": 1798343634.9247205, "t1": 1798343689.0402951, "clients": 2}
+{"engine": "fabric-8b-f16-np4", "phase": "conc-2-1", "t0": 1798343694.0415897, "t1": 1798343748.2808723, "clients": 2}
+{"engine": "fabric-8b-f16-np4", "phase": "conc-2-2", "t0": 1798343753.282822, "t1": 1798343806.3453727, "clients": 2}
+{"engine": "fabric-8b-f16-np4", "phase": "conc-4-0", "t0": 1798343811.3477194, "t1": 1798343865.8997262, "clients": 4}
+{"engine": "fabric-8b-f16-np4", "phase": "conc-4-1", "t0": 1798343870.9056606, "t1": 1798343925.703771, "clients": 4}
+{"engine": "fabric-8b-f16-np4", "phase": "conc-4-2", "t0": 1798343935.7139459, "t1": 1798343989.7196815, "clients": 4}
+{"engine": "fabric-8b-f16-np4", "phase": "conc-8-0", "t0": 1798343994.724494, "t1": 1798344049.175872, "clients": 8}
+{"engine": "fabric-8b-f16-np4", "phase": "conc-8-1", "t0": 1798344054.1806197, "t1": 1798344108.3702192, "clients": 8}
+{"engine": "fabric-8b-f16-np4", "phase": "conc-8-2", "t0": 1798344118.3732448, "t1": 1798344173.4535108, "clients": 8}
+{"engine": "fabric-8b-f16-np4", "phase": "idle", "t0": 1798344184.5279372, "t1": 1798344204.5477378}
+{"engine": "fabric-8b-f16-np4", "phase": "conc-8-power", "t0": 1798344204.548328, "t1": 1798344271.2867665, "clients": 8}
+{"engine": "fabric-emb4b-f16", "phase": "embed-corpus", "t0": 1798344304.113829, "t1": 1798344420.4642153}
+{"engine": "fabric-emb4b-f16", "phase": "embed-throughput-0", "t0": 1798344425.495118, "t1": 1798344469.9060428}
+{"engine": "fabric-emb4b-f16", "phase": "embed-throughput-1", "t0": 1798344474.9082477, "t1": 1798344519.3144593}
+{"engine": "fabric-emb4b-f16", "phase": "embed-throughput-2", "t0": 1798344529.321697, "t1": 1798344573.6696258}
+{"engine": "fabric-emb4b-f16", "phase": "embed-latency-0", "t0": 1798344578.6721323, "t1": 1798344579.7176878}
+{"engine": "fabric-emb4b-f16", "phase": "embed-latency-1", "t0": 1798344579.728249, "t1": 1798344580.7789063}
+{"engine": "fabric-emb4b-f16", "phase": "embed-latency-2", "t0": 1798344580.7793324, "t1": 1798344581.8603828}
+{"engine": "fabric-emb8b-f16", "phase": "embed-corpus", "t0": 1798344610.5257695, "t1": 1798344796.3758545}
+{"engine": "fabric-emb8b-f16", "phase": "embed-throughput-0", "t0": 1798344801.463888, "t1": 1798344872.486279}
+{"engine": "fabric-emb8b-f16", "phase": "embed-throughput-1", "t0": 1798344877.4897485, "t1": 1798344948.476959}
+{"engine": "fabric-emb8b-f16", "phase": "embed-throughput-2", "t0": 1798344953.479565, "t1": 1798345024.45103}
+{"engine": "fabric-emb8b-f16", "phase": "embed-latency-0", "t0": 1798345029.453822, "t1": 1798345031.0818841}
+{"engine": "fabric-emb8b-f16", "phase": "embed-latency-1", "t0": 1798345031.0888264, "t1": 1798345032.7084196}
+{"engine": "fabric-emb8b-f16", "phase": "embed-latency-2", "t0": 1798345032.7088392, "t1": 1798345034.376253}
+{"engine": "fabric-4b-es", "phase": "pipeline-rerank", "t0": 1798345096.0289357, "t1": 1798345099.25364}
+{"engine": "fabric-4b-es", "phase": "pipeline-rerank", "t0": 1798345104.2771041, "t1": 1798345107.7495022}
+{"engine": "fabric-4b-es", "phase": "pipeline-rerank", "t0": 1798345107.7687583, "t1": 1798345112.4287689}
+{"engine": "fabric-4b-es", "phase": "pipeline-rerank", "t0": 1798345117.4498715, "t1": 1798345121.2551003}
+{"engine": "fabric-4b-es", "phase": "pipeline-rerank", "t0": 1798345121.2757766, "t1": 1798345127.3042054}
+{"engine": "fabric-4b-es", "phase": "pipeline-rerank", "t0": 1798345132.3261228, "t1": 1798345135.9505966}
+{"engine": "fabric-emb4b-4b-np4", "phase": "conc-1-0", "t0": 1798345185.2237535, "t1": 1798345220.7861278, "clients": 1}
+{"engine": "fabric-emb4b-4b-np4", "phase": "conc-1-1", "t0": 1798345230.793797, "t1": 1798345265.9646094, "clients": 1}
+{"engine": "fabric-emb4b-4b-np4", "phase": "conc-1-2", "t0": 1798345275.971856, "t1": 1798345311.5119395, "clients": 1}
+{"engine": "fabric-emb4b-4b-np4", "phase": "conc-2-0", "t0": 1798345321.519964, "t1": 1798345355.9500608, "clients": 2}
+{"engine": "fabric-emb4b-4b-np4", "phase": "conc-2-1", "t0": 1798345360.9518392, "t1": 1798345395.5273929, "clients": 2}
+{"engine": "fabric-emb4b-4b-np4", "phase": "conc-2-2", "t0": 1798345400.5299904, "t1": 1798345434.3204203, "clients": 2}
+{"engine": "fabric-emb4b-4b-np4", "phase": "conc-4-0", "t0": 1798345439.323685, "t1": 1798345474.0903246, "clients": 4}
+{"engine": "fabric-emb4b-4b-np4", "phase": "conc-4-1", "t0": 1798345484.097852, "t1": 1798345518.9288456, "clients": 4}
+{"engine": "fabric-emb4b-4b-np4", "phase": "conc-4-2", "t0": 1798345528.9366906, "t1": 1798345563.261377, "clients": 4}
+{"engine": "fabric-emb4b-4b-np4", "phase": "conc-8-0", "t0": 1798345568.2633836, "t1": 1798345602.8599942, "clients": 8}
+{"engine": "fabric-emb4b-4b-np4", "phase": "conc-8-1", "t0": 1798345607.8630455, "t1": 1798345642.3304658, "clients": 8}
+{"engine": "fabric-emb4b-4b-np4", "phase": "conc-8-2", "t0": 1798345652.336489, "t1": 1798345687.3787408, "clients": 8}
+{"engine": "fabric-emb4b-4b-np4", "phase": "idle", "t0": 1798345693.4367354, "t1": 1798345713.456655}
+{"engine": "fabric-emb4b-4b-np4", "phase": "conc-8-power", "t0": 1798345713.4569983, "t1": 1798345777.7414548, "clients": 8}
+{"engine": "fabric-emb4b-q8", "phase": "embed-corpus", "t0": 1798350337.3734682, "t1": 1798350450.9241703}
+{"engine": "fabric-emb4b-q8", "phase": "embed-throughput-0", "t0": 1798350455.9591074, "t1": 1798350499.6146142}
+{"engine": "fabric-emb4b-q8", "phase": "embed-throughput-1", "t0": 1798350504.6168907, "t1": 1798350548.1399524}
+{"engine": "fabric-emb4b-q8", "phase": "embed-throughput-2", "t0": 1798350553.142255, "t1": 1798350596.6004584}
+{"engine": "fabric-emb4b-q8", "phase": "embed-latency-0", "t0": 1798350606.6048295, "t1": 1798350607.5087316}
+{"engine": "fabric-emb4b-q8", "phase": "embed-latency-1", "t0": 1798350607.5160239, "t1": 1798350608.4331577}
+{"engine": "fabric-emb4b-q8", "phase": "embed-latency-2", "t0": 1798350608.4335809, "t1": 1798350609.3769095}
+{"engine": "fabric-4b-q8_0-es", "phase": "pipeline-rerank", "t0": 1798350656.935156, "t1": 1798350660.0865383}
+{"engine": "fabric-4b-q8_0-es", "phase": "pipeline-rerank", "t0": 1798350665.1078813, "t1": 1798350667.4442194}
+{"engine": "fabric-4b-q8_0-es", "phase": "pipeline-rerank", "t0": 1798350667.4623559, "t1": 1798350669.8869147}
+{"engine": "fabric-4b-q8_0-es", "phase": "pipeline-rerank", "t0": 1798350669.907059, "t1": 1798350673.7217104}
+{"engine": "fabric-4b-q8_0-es", "phase": "pipeline-rerank", "t0": 1798350678.741833, "t1": 1798350681.454201}
+{"engine": "fabric-emb4b-q8-4b-q8-np4", "phase": "conc-1-0", "t0": 1798350725.579949, "t1": 1798350760.2715116, "clients": 1}
+{"engine": "fabric-emb4b-q8-4b-q8-np4", "phase": "conc-1-1", "t0": 1798350765.2732115, "t1": 1798350799.6036048, "clients": 1}
+{"engine": "fabric-emb4b-q8-4b-q8-np4", "phase": "conc-1-2", "t0": 1798350809.609796, "t1": 1798350844.0276845, "clients": 1}
+{"engine": "fabric-emb4b-q8-4b-q8-np4", "phase": "conc-2-0", "t0": 1798350849.0294387, "t1": 1798350882.5085902, "clients": 2}
+{"engine": "fabric-emb4b-q8-4b-q8-np4", "phase": "conc-2-1", "t0": 1798350887.510181, "t1": 1798350921.176223, "clients": 2}
+{"engine": "fabric-emb4b-q8-4b-q8-np4", "phase": "conc-2-2", "t0": 1798350931.1838105, "t1": 1798350963.9055123, "clients": 2}
+{"engine": "fabric-emb4b-q8-4b-q8-np4", "phase": "conc-4-0", "t0": 1798350968.908273, "t1": 1798351002.750331, "clients": 4}
+{"engine": "fabric-emb4b-q8-4b-q8-np4", "phase": "conc-4-1", "t0": 1798351012.7579377, "t1": 1798351046.6239848, "clients": 4}
+{"engine": "fabric-emb4b-q8-4b-q8-np4", "phase": "conc-4-2", "t0": 1798351051.6259594, "t1": 1798351085.0600085, "clients": 4}
+{"engine": "fabric-emb4b-q8-4b-q8-np4", "phase": "conc-8-0", "t0": 1798351090.061825, "t1": 1798351123.7319417, "clients": 8}
+{"engine": "fabric-emb4b-q8-4b-q8-np4", "phase": "conc-8-1", "t0": 1798351133.7416153, "t1": 1798351167.077521, "clients": 8}
+{"engine": "fabric-emb4b-q8-4b-q8-np4", "phase": "conc-8-2", "t0": 1798351172.0801995, "t1": 1798351206.1876178, "clients": 8}
+{"engine": "fabric-emb4b-q8-4b-q8-np4", "phase": "idle", "t0": 1798351212.2117455, "t1": 1798351232.2142634}
+{"engine": "fabric-emb4b-q8-4b-q8-np4", "phase": "conc-8-power", "t0": 1798351232.2148237, "t1": 1798351296.4305935, "clients": 8}
+{"engine": "vllm-emb4b", "phase": "embed-corpus", "t0": 1798404484.1658962, "t1": 1798404621.794943}
+{"engine": "vllm-emb4b", "phase": "embed-throughput-0", "t0": 1798404631.8323894, "t1": 1798404679.9694955}
+{"engine": "vllm-emb4b", "phase": "embed-throughput-1", "t0": 1798404684.97072, "t1": 1798404733.0351443}
+{"engine": "vllm-emb4b", "phase": "embed-throughput-2", "t0": 1798404738.0359435, "t1": 1798404786.0807562}
+{"engine": "vllm-emb4b", "phase": "embed-latency-0", "t0": 1798404791.08218, "t1": 1798404793.0235152}
+{"engine": "vllm-emb4b", "phase": "embed-latency-1", "t0": 1798404793.0329468, "t1": 1798404794.9844806}
+{"engine": "vllm-emb4b", "phase": "embed-latency-2", "t0": 1798404794.9849997, "t1": 1798404796.9372215}
+{"engine": "fabric-emb4b-f16-c8k", "phase": "embed-corpus", "t0": 1798404824.8302672, "t1": 1798404940.8884997}
+{"engine": "fabric-emb4b-f16-c8k", "phase": "embed-throughput-0", "t0": 1798404950.921994, "t1": 1798404995.323603}
+{"engine": "fabric-emb4b-f16-c8k", "phase": "embed-throughput-1", "t0": 1798405000.3255508, "t1": 1798405044.7142332}
+{"engine": "fabric-emb4b-f16-c8k", "phase": "embed-throughput-2", "t0": 1798405049.7157896, "t1": 1798405094.062628}
+{"engine": "fabric-emb4b-f16-c8k", "phase": "embed-latency-0", "t0": 1798405104.0671465, "t1": 1798405105.0934975}
+{"engine": "fabric-emb4b-f16-c8k", "phase": "embed-latency-1", "t0": 1798405105.1006396, "t1": 1798405106.1524448}
+{"engine": "fabric-emb4b-f16-c8k", "phase": "embed-latency-2", "t0": 1798405106.1528826, "t1": 1798405107.2272332}
+{"engine": "sglang-emb4b", "phase": "embed-corpus", "t0": 1798405188.0699823, "t1": 1798405301.5047476}
+{"engine": "sglang-emb4b", "phase": "embed-throughput-0", "t0": 1798405311.5417645, "t1": 1798405355.970031}
+{"engine": "sglang-emb4b", "phase": "embed-throughput-1", "t0": 1798405360.9731827, "t1": 1798405405.3733177}
+{"engine": "sglang-emb4b", "phase": "embed-throughput-2", "t0": 1798405410.374836, "t1": 1798405454.7804089}
+{"engine": "sglang-emb4b", "phase": "embed-latency-0", "t0": 1798405464.78888, "t1": 1798405466.113011}
+{"engine": "sglang-emb4b", "phase": "embed-latency-1", "t0": 1798405466.12245, "t1": 1798405467.483757}
+{"engine": "sglang-emb4b", "phase": "embed-latency-2", "t0": 1798405467.4841926, "t1": 1798405468.938894}
+{"engine": "vllm-06b-r2", "phase": "conc-1-0", "t0": 1798405618.0451512, "t1": 1798405627.0652165, "clients": 1}
+{"engine": "vllm-06b-r2", "phase": "conc-1-1", "t0": 1798405627.0661278, "t1": 1798405636.017951, "clients": 1}
+{"engine": "vllm-06b-r2", "phase": "conc-1-2", "t0": 1798405636.019405, "t1": 1798405644.984808, "clients": 1}
+{"engine": "vllm-06b-r2", "phase": "conc-2-0", "t0": 1798405644.985653, "t1": 1798405650.4514704, "clients": 2}
+{"engine": "vllm-06b-r2", "phase": "conc-2-1", "t0": 1798405655.4539719, "t1": 1798405660.759039, "clients": 2}
+{"engine": "vllm-06b-r2", "phase": "conc-2-2", "t0": 1798405660.7597036, "t1": 1798405666.2278955, "clients": 2}
+{"engine": "vllm-06b-r2", "phase": "conc-4-0", "t0": 1798405671.230128, "t1": 1798405675.438259, "clients": 4}
+{"engine": "vllm-06b-r2", "phase": "conc-4-1", "t0": 1798405675.4389315, "t1": 1798405679.6983683, "clients": 4}
+{"engine": "vllm-06b-r2", "phase": "conc-4-2", "t0": 1798405684.7014399, "t1": 1798405688.9137666, "clients": 4}
+{"engine": "vllm-06b-r2", "phase": "conc-8-0", "t0": 1798405688.9144037, "t1": 1798405693.0598583, "clients": 8}
+{"engine": "vllm-06b-r2", "phase": "conc-8-1", "t0": 1798405698.0630531, "t1": 1798405702.2625344, "clients": 8}
+{"engine": "vllm-06b-r2", "phase": "conc-8-2", "t0": 1798405702.2640054, "t1": 1798405706.503533, "clients": 8}
+{"engine": "vllm-06b-r2", "phase": "idle", "t0": 1798405712.5250607, "t1": 1798405732.5296528}
+{"engine": "vllm-06b-r2", "phase": "conc-8-power", "t0": 1798405732.5300317, "t1": 1798405792.9246626, "clients": 8}
+{"engine": "fabric-06b-f16-r2", "phase": "conc-1-0", "t0": 1798405820.0621321, "t1": 1798405829.6300507, "clients": 1}
+{"engine": "fabric-06b-f16-r2", "phase": "conc-1-1", "t0": 1798405834.631771, "t1": 1798405844.0986362, "clients": 1}
+{"engine": "fabric-06b-f16-r2", "phase": "conc-1-2", "t0": 1798405849.1023653, "t1": 1798405858.6335733, "clients": 1}
+{"engine": "fabric-06b-f16-r2", "phase": "conc-2-0", "t0": 1798405863.6368494, "t1": 1798405872.0828822, "clients": 2}
+{"engine": "fabric-06b-f16-r2", "phase": "conc-2-1", "t0": 1798405877.0857887, "t1": 1798405885.5912237, "clients": 2}
+{"engine": "fabric-06b-f16-r2", "phase": "conc-2-2", "t0": 1798405895.599311, "t1": 1798405903.9160476, "clients": 2}
+{"engine": "fabric-06b-f16-r2", "phase": "conc-4-0", "t0": 1798405913.9247217, "t1": 1798405922.3982244, "clients": 4}
+{"engine": "fabric-06b-f16-r2", "phase": "conc-4-1", "t0": 1798405932.4067752, "t1": 1798405940.9581199, "clients": 4}
+{"engine": "fabric-06b-f16-r2", "phase": "conc-4-2", "t0": 1798405945.962101, "t1": 1798405954.4289773, "clients": 4}
+{"engine": "fabric-06b-f16-r2", "phase": "conc-8-0", "t0": 1798405959.4329197, "t1": 1798405967.9327884, "clients": 8}
+{"engine": "fabric-06b-f16-r2", "phase": "conc-8-1", "t0": 1798405977.9409385, "t1": 1798405986.4030252, "clients": 8}
+{"engine": "fabric-06b-f16-r2", "phase": "conc-8-2", "t0": 1798405991.4070003, "t1": 1798406000.0443666, "clients": 8}
+{"engine": "fabric-06b-f16-r2", "phase": "idle", "t0": 1798406006.0598145, "t1": 1798406026.0709276}
+{"engine": "fabric-06b-f16-r2", "phase": "conc-8-power", "t0": 1798406026.0715837, "t1": 1798406086.9998176, "clients": 8}
+{"engine": "sglang-06b-r2", "phase": "conc-1-0", "t0": 1798406215.649235, "t1": 1798406224.7023454, "clients": 1}
+{"engine": "sglang-06b-r2", "phase": "conc-1-1", "t0": 1798406224.7032888, "t1": 1798406233.9416842, "clients": 1}
+{"engine": "sglang-06b-r2", "phase": "conc-1-2", "t0": 1798406238.9431221, "t1": 1798406248.2803962, "clients": 1}
+{"engine": "sglang-06b-r2", "phase": "conc-2-0", "t0": 1798406253.2835972, "t1": 1798406258.8657126, "clients": 2}
+{"engine": "sglang-06b-r2", "phase": "conc-2-1", "t0": 1798406263.8692605, "t1": 1798406269.513557, "clients": 2}
+{"engine": "sglang-06b-r2", "phase": "conc-2-2", "t0": 1798406274.517066, "t1": 1798406280.0861983, "clients": 2}
+{"engine": "sglang-06b-r2", "phase": "conc-4-0", "t0": 1798406285.0880377, "t1": 1798406291.317896, "clients": 4}
+{"engine": "sglang-06b-r2", "phase": "conc-4-1", "t0": 1798406301.3244946, "t1": 1798406307.4590158, "clients": 4}
+{"engine": "sglang-06b-r2", "phase": "conc-4-2", "t0": 1798406317.4657583, "t1": 1798406323.6121445, "clients": 4}
+{"engine": "sglang-06b-r2", "phase": "conc-8-0", "t0": 1798406323.612845, "t1": 1798406329.8490376, "clients": 8}
+{"engine": "sglang-06b-r2", "phase": "conc-8-1", "t0": 1798406339.8575282, "t1": 1798406346.0921528, "clients": 8}
+{"engine": "sglang-06b-r2", "phase": "conc-8-2", "t0": 1798406351.0936923, "t1": 1798406357.0838473, "clients": 8}
+{"engine": "sglang-06b-r2", "phase": "idle", "t0": 1798406368.1776342, "t1": 1798406388.197801}
+{"engine": "sglang-06b-r2", "phase": "idle", "t0": 1798406619.0993028, "t1": 1798406639.1052878}
+{"engine": "sglang-06b-r2", "phase": "conc-8-power", "t0": 1798406639.1056235, "t1": 1798406699.6689782, "clients": 8}
+{"engine": "fabric-4b-f16-en", "phase": "rerank-quality", "t0": 1798406727.8128831, "t1": 1798406772.1321542}
+{"engine": "fabric-4b-f16-en", "phase": "rerank-quality", "t0": 1798406777.1372137, "t1": 1798406821.6470315}
+{"engine": "fabric-4b-f16-en", "phase": "rerank-quality", "t0": 1798406831.6552987, "t1": 1798406876.4162722}
+{"engine": "fabric-4b-f16-en", "phase": "rerank-quality", "t0": 1798406886.423889, "t1": 1798406932.2798324}
+{"engine": "fabric-4b-f16-en", "phase": "rerank-quality", "t0": 1798406942.2881348, "t1": 1798406987.5010166}
+{"engine": "fabric-4b-f16-en", "phase": "rerank-quality", "t0": 1798406992.5031567, "t1": 1798407037.0373693}
+{"engine": "fabric-4b-f16-en", "phase": "rerank-quality", "t0": 1798407042.040417, "t1": 1798407086.3233025}
+{"engine": "fabric-4b-f16-en", "phase": "rerank-quality", "t0": 1798407091.3254333, "t1": 1798407133.068261}
+{"engine": "fabric-4b-f16-en", "phase": "rerank-quality", "t0": 1798407138.0711763, "t1": 1798407177.999276}
+{"engine": "fabric-4b-f16-en", "phase": "rerank-quality", "t0": 1798407183.0012417, "t1": 1798407192.7562153}
+{"engine": "fabric-4b-f16-en", "phase": "rerank-latency-16-0", "t0": 1798407202.7616396, "t1": 1798407217.8310595}
+{"engine": "fabric-4b-f16-en", "phase": "rerank-latency-16-1", "t0": 1798407227.847781, "t1": 1798407242.7477856}
+{"engine": "fabric-4b-f16-en", "phase": "rerank-latency-16-2", "t0": 1798407247.7491689, "t1": 1798407262.923382}
+{"engine": "fabric-4b-f16-en", "phase": "rerank-latency-20-0", "t0": 1798407272.9309433, "t1": 1798407291.9767783}
+{"engine": "fabric-4b-f16-en", "phase": "rerank-latency-20-1", "t0": 1798407296.9804351, "t1": 1798407315.937606}
+{"engine": "fabric-4b-f16-en", "phase": "rerank-latency-20-2", "t0": 1798407320.93998, "t1": 1798407340.221977}
+{"engine": "fabric-4b-f16-en", "phase": "rerank-latency-50-0", "t0": 1798407345.2246964, "t1": 1798407392.830632}
+{"engine": "fabric-4b-f16-en", "phase": "rerank-latency-50-1", "t0": 1798407397.834215, "t1": 1798407445.3894033}
+{"engine": "fabric-4b-f16-en", "phase": "rerank-latency-50-2", "t0": 1798407455.3981078, "t1": 1798407503.6872313}
+{"engine": "fabric-bge-r2", "phase": "conc-1-0", "t0": 1798407520.206815, "t1": 1798407526.304353, "clients": 1}
+{"engine": "fabric-bge-r2", "phase": "conc-1-1", "t0": 1798407531.3061082, "t1": 1798407537.418193, "clients": 1}
+{"engine": "fabric-bge-r2", "phase": "conc-1-2", "t0": 1798407542.4212854, "t1": 1798407548.5728543, "clients": 1}
+{"engine": "fabric-bge-r2", "phase": "conc-2-0", "t0": 1798407548.5734916, "t1": 1798407554.0571938, "clients": 2}
+{"engine": "fabric-bge-r2", "phase": "conc-2-1", "t0": 1798407559.0607207, "t1": 1798407564.509489, "clients": 2}
+{"engine": "fabric-bge-r2", "phase": "conc-2-2", "t0": 1798407569.5118337, "t1": 1798407574.8841197, "clients": 2}
+{"engine": "fabric-bge-r2", "phase": "conc-4-0", "t0": 1798407579.8868103, "t1": 1798407585.4735827, "clients": 4}
+{"engine": "fabric-bge-r2", "phase": "conc-4-1", "t0": 1798407590.4768457, "t1": 1798407596.1079326, "clients": 4}
+{"engine": "fabric-bge-r2", "phase": "conc-4-2", "t0": 1798407601.1121294, "t1": 1798407606.6197174, "clients": 4}
+{"engine": "fabric-bge-r2", "phase": "conc-8-0", "t0": 1798407611.6229653, "t1": 1798407617.208126, "clients": 8}
+{"engine": "fabric-bge-r2", "phase": "conc-8-1", "t0": 1798407622.2116618, "t1": 1798407627.7429826, "clients": 8}
+{"engine": "fabric-bge-r2", "phase": "conc-8-2", "t0": 1798407632.7482765, "t1": 1798407638.4261243, "clients": 8}
+{"engine": "fabric-bge-r2", "phase": "idle", "t0": 1798407649.462064, "t1": 1798407669.4647498}

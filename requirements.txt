@@ -1,0 +1,7 @@
+# measured with aiohttp 3.14.5 and numpy 2.5.5 (search)
+numpy
+matplotlib
+aiohttp
+websockets
+soundfile
+huggingface_hub[cli]

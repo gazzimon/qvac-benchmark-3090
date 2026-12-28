@@ -1,0 +1,2 @@
+{ "name": "whisper-server", "private": true,
+  "dependencies": { "@qvac/asr-ggml": "0.20.0", "bare-http1": "^4.0.0", "bare-process": "^4.2.2", "bare-buffer": "^3.0.0" } }

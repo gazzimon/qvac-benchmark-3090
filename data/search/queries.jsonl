@@ -1,0 +1,370 @@
+{"qid": "en-P0686", "lang": "en", "query": "The engine module switches its main relay coil to ground (control circuit), reads the switched voltage back on a sense line and keeps the relay on briefly after ignition off to save learned values.", "gold": "P0686"}
+{"qid": "en-P0053", "lang": "en", "query": "On bank 1, this monitor checks the heating element of the upstream sensor (sensor 1, before the catalytic converter) not for an open or short circuit, but for its resistance.", "gold": "P0053"}
+{"qid": "en-P02A4", "lang": "en", "query": "These codes belong to an individual-cylinder fuel correction: a diesel's cylinder balance control measures each cylinder's crankshaft acceleration and adjusts its injection quantity; on petrol engines a cylinder-selective mixture control does the same.", "gold": "P02A4"}
+{"qid": "en-P0956", "lang": "en", "query": "The manual mode signal is electrically valid but contradicts other information, for example manual mode reported while the range sensor reads P, R or N, or the mode switch never changing although the up/down requests arrive.", "gold": "P0956"}
+{"qid": "en-P0A3B", "lang": "en", "query": "reports that the hybrid generator itself has become too hot, with the temperature sensor working correctly.", "gold": "P0A3B"}
+{"qid": "en-P2588", "lang": "en", "query": "Position sensor B signal voltage below the lower limit — short to ground or open reference.", "gold": "P2588"}
+{"qid": "en-P0772", "lang": "en", "query": "What shift solenoid E does depends on the transmission.", "gold": "P0772"}
+{"qid": "en-U024A", "lang": "en", "query": "ECU lost communication with the interior lighting control module A (ambient lighting, courtesy lights).", "gold": "U024A"}
+{"qid": "en-P0030", "lang": "en", "query": "The upstream oxygen sensor on bank 1 (sensor 1, before the catalytic converter) only delivers a usable signal once its ceramic element is hot.", "gold": "P0030"}
+{"qid": "en-P0322", "lang": "en", "query": "means the speed and reference input of the ignition – today the crankshaft position sensor – delivers no signal although the engine is turning.", "gold": "P0322"}
+{"qid": "en-P2281", "lang": "en", "query": "The ECU detects unmetered air entering between the mass airflow sensor and the throttle body.", "gold": "P2281"}
+{"qid": "en-P044C", "lang": "en", "query": "Exhaust gas recirculation (EGR) routes part of the exhaust back into the intake to lower combustion temperature and NOx.", "gold": "P044C"}
+{"qid": "en-U0508", "lang": "en", "query": "A receiving module detected implausible data from moveable roof control module A (panorama/glass roof).", "gold": "U0508"}
+{"qid": "en-P0B36", "lang": "en", "query": "sets when the service disconnect detection signal stays above its upper limit.", "gold": "P0B36"}
+{"qid": "en-U0551", "lang": "en", "query": "A receiving module detected implausible data from the impact classification module.", "gold": "U0551"}
+{"qid": "en-P2277", "lang": "en", "query": "O2 sensor at bank 2 sensor 3 reports a rich reading suspiciously stable for too long.", "gold": "P2277"}
+{"qid": "en-P0638", "lang": "en", "query": "The electronic throttle motor positions the throttle plate; means the actuator does not follow its command on bank 1 (or the only throttle): target and actual angle from the two position sensors differ, or the motor needs too much duty cycle to hold the position.", "gold": "P0638"}
+{"qid": "en-P0253", "lang": "en", "query": "These codes cover the electrically controlled fuel metering actuator on a diesel injection pump – on common rail usually an inlet metering valve on the high-pressure pump that sets how much fuel is compressed.", "gold": "P0253"}
+{"qid": "en-P0B5E", "lang": "en", "query": "flags a broken measuring path on voltage sense H, the eighth cell tap channel read by the battery monitoring electronics.", "gold": "P0B5E"}
+{"qid": "en-P0C58", "lang": "en", "query": "The position sensor channel A of drive motor B reports a circuit high fault.", "gold": "P0C58"}
+{"qid": "en-P0B78", "lang": "en", "query": "With the controller doubts the reading of channel M rather than its wiring.", "gold": "P0B78"}
+{"qid": "en-P2776", "lang": "en", "query": "Voltage on the upshift switch line is below the expected window.", "gold": "P2776"}
+{"qid": "en-P2335", "lang": "en", "query": "A fault is detected on the secondary (high-voltage) side of ignition coil L.", "gold": "P2335"}
+{"qid": "en-P250B", "lang": "en", "query": "The oil level sensor is electrically intact, but the level reading is implausible — for example a constant value across drives, jumps that cannot match real oil consumption, or readings outside the design range.", "gold": "P250B"}
+{"qid": "en-P0284", "lang": "en", "query": "comes from the cylinder balance control of common-rail diesels: the engine module measures the crankshaft acceleration of each cylinder's power stroke, compares it with the average and gives a deviating cylinder more or less fuel.", "gold": "P0284"}
+{"qid": "en-P0758", "lang": "en", "query": "A shift solenoid is an electrically switched valve in the valve body.", "gold": "P0758"}
+{"qid": "en-P2613", "lang": "en", "query": "Voltage on the A/C distribution valve A control line is above the expected window.", "gold": "P2613"}
+{"qid": "en-P2658", "lang": "en", "query": "Voltage on the rocker arm actuator A control line on bank 2 is below the expected window.", "gold": "P2658"}
+{"qid": "en-P269D", "lang": "en", "query": "Voltage on the aftertreatment glow plug control line is below the expected window.", "gold": "P269D"}
+{"qid": "en-U0174", "lang": "en", "query": "ECU lost CAN/dedicated-bus communication with restraints system sensor E (airbag/seatbelt sensor).", "gold": "U0174"}
+{"qid": "en-P0977", "lang": "en", "query": "High-voltage fault in the control circuit of shift solenoid B.", "gold": "P0977"}
+{"qid": "en-P0B92", "lang": "en", "query": "stands for an implausibly low reading on sense R.", "gold": "P0B92"}
+{"qid": "en-P253B", "lang": "en", "query": "The PTO sense circuit is electrically intact, but the engagement feedback does not match the command.", "gold": "P253B"}
+{"qid": "en-U0416", "lang": "en", "query": "The Vehicle Dynamics Control Module is present on the data bus but the values it reports are implausible — out of range, frozen, or failing the checksum or rolling-count check.", "gold": "U0416"}
+{"qid": "en-P257F", "lang": "en", "query": "The hood switch input reads stuck high — short to battery voltage or open switch return.", "gold": "P257F"}
+{"qid": "en-P3445", "lang": "en", "query": "The engine control module has detected a performance fault on the cylinder 6 exhaust valve deactivation system — the actuator response does not match the commanded state.", "gold": "P3445"}
+{"qid": "en-P2848", "lang": "en", "query": "The position sensor for shift fork D indicates the neutral position when the fork is mechanically engaged in a gear, or vice versa.", "gold": "P2848"}
+{"qid": "en-P0932", "lang": "en", "query": "General electrical fault in the circuit of the sensor that reports hydraulic pressure in the gearbox, usually line pressure in an automatic or system pressure in an automated manual or dual-clutch unit.", "gold": "P0932"}
+{"qid": "en-P029B", "lang": "en", "query": "These codes belong to an individual-cylinder fuel correction: a diesel's cylinder balance control measures each cylinder's crankshaft acceleration and adjusts its injection quantity; on petrol engines a cylinder-selective mixture control does the same.", "gold": "P029B"}
+{"qid": "en-P022E", "lang": "en", "query": "The charge air cooler bypass is a flap or valve that routes compressed air around the charge air cooler, so the engine and exhaust warm up faster after a cold start; when warm it closes or opens partly to control intake air temperature.", "gold": "P022E"}
+{"qid": "en-U0544", "lang": "en", "query": "A receiving module detected implausible data from parking assist module B.", "gold": "U0544"}
+{"qid": "en-P0226", "lang": "en", "query": "Sensor C is a third throttle or pedal position sensor whose role depends on the manufacturer.", "gold": "P0226"}
+{"qid": "en-P2746", "lang": "en", "query": "The intermediate shaft speed sensor B reading is implausible against expected speed from gear ratio and input shaft speed.", "gold": "P2746"}
+{"qid": "en-C0072", "lang": "en", "query": "Brake temperature exceeded safe operating limit — risk of brake fade.", "gold": "C0072"}
+{"qid": "en-P0279", "lang": "en", "query": "means the control wire of the cylinder 7 injector – the side the engine module switches to ground – is shorted to ground.", "gold": "P0279"}
+{"qid": "en-P0303", "lang": "en", "query": "The engine module detects misfire from crankshaft speed: a cylinder that does not fire gives no acceleration impulse.", "gold": "P0303"}
+{"qid": "en-P07B1", "lang": "en", "query": "Each friction element (clutch or brake) has three functional codes: slip while commanded locked (P079A ff), performance/stuck off – it does not apply or applies too weakly – and stuck on – it does not release.", "gold": "P07B1"}
+{"qid": "en-P0B8B", "lang": "en", "query": "marks an open circuit on voltage sense Q, the seventeenth channel.", "gold": "P0B8B"}
+{"qid": "en-B00E3", "lang": "en", "query": "Fault on second-row left seat belt pretensioner C deployment circuit.", "gold": "B00E3"}
+{"qid": "en-P2666", "lang": "en", "query": "Voltage on the secondary fuel shutoff valve control line is below the expected window.", "gold": "P2666"}
+{"qid": "en-P2346", "lang": "en", "query": "The knock or combustion-vibration sensor monitors the structure-borne noise of each cylinder.", "gold": "P2346"}
+{"qid": "en-P053C", "lang": "en", "query": "The PCV heater is an electric element of a few ohms (Saab: 6–10 Ω) at the junction of the ventilation hose and the intake; it stops water in the blow-by gas from freezing and blocking the ventilation in frost.", "gold": "P053C"}
+{"qid": "en-P0088", "lang": "en", "query": "On common-rail diesel and gasoline direct-injection engines, a high-pressure pump feeds the fuel rail, a sensor measures rail pressure, and the engine control module regulates it towards a target from its maps.", "gold": "P0088"}
+{"qid": "en-P2321", "lang": "en", "query": "The primary control circuit of ignition coil H reads a voltage below the expected level — usually a short to ground on the primary driver wire or a low-resistance fault in the coil primary winding.", "gold": "P2321"}
+{"qid": "en-P285A", "lang": "en", "query": "Clutch B disengagement pressure is below the calibrated minimum.", "gold": "P285A"}
+{"qid": "en-P07A9", "lang": "en", "query": "Each friction element (clutch or brake) has three functional codes: slip while commanded locked (P079A ff), performance/stuck off – it does not apply or applies too weakly – and stuck on – it does not release.", "gold": "P07A9"}
+{"qid": "en-P0A5E", "lang": "en", "query": "means too little current flows, or is sensed, in phase U of drive motor A, the classic sign of an open phase.", "gold": "P0A5E"}
+{"qid": "en-P2097", "lang": "en", "query": "Long-term post-catalyst fuel trim on bank 1 has reached its rich limit.", "gold": "P2097"}
+{"qid": "en-P256D", "lang": "en", "query": "Idle-speed selector input reads stuck high — short to battery voltage or analog signal at maximum.", "gold": "P256D"}
+{"qid": "en-B007C", "lang": "en", "query": "Fault on second-row right seat belt pretensioner B deployment circuit.", "gold": "B007C"}
+{"qid": "en-P0A72", "lang": "en", "query": "reports a fault in the phase V current of the hybrid generator.", "gold": "P0A72"}
+{"qid": "en-P0B39", "lang": "en", "query": "sets when the control signal of motor electronics coolant pump B is lower than the controller expects, usually a short to ground on the command line or a pump input that pulls the line down.", "gold": "P0B39"}
+{"qid": "en-P0699", "lang": "en", "query": "The engine module feeds sensors from several regulated 5 V reference circuits; a short at one sensor pulls the whole circuit down, so all its sensors report at once – unplug them one by one to find the culprit.", "gold": "P0699"}
+{"qid": "en-P067B", "lang": "en", "query": "Modern diesel glow systems switch each glow plug through its own power semiconductor (in a glow plug module or the engine module), so current and faults can be measured per plug; a faulty channel is switched off.", "gold": "P067B"}
+{"qid": "en-P0B51", "lang": "en", "query": "tells that cell sense channel E reads near zero.", "gold": "P0B51"}
+{"qid": "en-P0148", "lang": "en", "query": "is an early, rather unspecific OBD II code: the control module finds that the fuel delivered does not match what was requested.", "gold": "P0148"}
+{"qid": "en-P2649", "lang": "en", "query": "Voltage on the rocker arm actuator A control line on bank 1 is above the expected window.", "gold": "P2649"}
+{"qid": "en-P0A5B", "lang": "en", "query": "indicates that the signal of the generator current sensor stays below its valid range, as caused by a signal line shorted to ground, a lost sensor supply or a failed sensing element.", "gold": "P0A5B"}
+{"qid": "en-P0580", "lang": "en", "query": "Cruise control buttons form a resistor ladder on one or two signal lines, each button giving its own voltage window.", "gold": "P0580"}
+{"qid": "en-P20F7", "lang": "en", "query": "The DEF injection valve at bank 2 unit 1 does not close when commanded — DEF flows continuously into the SCR.", "gold": "P20F7"}
+{"qid": "en-P02F1", "lang": "en", "query": "reports an electrically implausible response of the cylinder 4 injector – not an open or short circuit (those are P0204, P0270 and P0271), but a current or voltage pattern outside the expected range.", "gold": "P02F1"}
+{"qid": "en-P254A", "lang": "en", "query": "The PTO speed-selector switch 1 input is open.", "gold": "P254A"}
+{"qid": "en-P0BB9", "lang": "en", "query": "With the controller says that sense Z does not track the pack: the value is within limits, but it stays still or moves the wrong way while the other cells change.", "gold": "P0BB9"}
+{"qid": "en-P0418", "lang": "en", "query": "After a cold start the secondary air (AIR) pump blows fresh air behind the exhaust valves so that unburnt fuel burns off and the catalyst heats up faster; a shut-off valve opens the path and stops exhaust from flowing back.", "gold": "P0418"}
+{"qid": "en-P0587", "lang": "en", "query": "Older engines without electronic throttle use a vacuum cruise servo on the throttle cable: a vacuum valve (closed when unpowered) opens the throttle with intake vacuum, a vent valve (open when unpowered) holds or releases it, and a dump valve fed through the brake switch vents it when braking.", "gold": "P0587"}
+{"qid": "en-P0677", "lang": "en", "query": "Modern diesel glow systems switch each glow plug through its own power semiconductor (in a glow plug module or the engine module), so current and faults can be measured per plug.", "gold": "P0677"}
+{"qid": "en-P2663", "lang": "en", "query": "Voltage on the rocker arm actuator B control line on bank 2 is below the expected window.", "gold": "P2663"}
+{"qid": "en-P0244", "lang": "en", "query": "The wastegate lets exhaust bypass the turbine to limit boost; actuator A is either a pulse-width-modulated solenoid on a pneumatic wastegate can or an electric actuator with a position sensor.", "gold": "P0244"}
+{"qid": "en-U0102", "lang": "en", "query": "The Transfer Case Control Module has stopped transmitting on the vehicle data bus, so other control units no longer receive its messages.", "gold": "U0102"}
+{"qid": "en-P062F", "lang": "en", "query": "Learned values, adaptations, counters and configuration are saved to non-volatile memory (EEPROM or flash-emulated NVM) when the module shuts down.", "gold": "P062F"}
+{"qid": "en-P2455", "lang": "en", "query": "Voltage on the DPF pressure sensor line exceeds the upper threshold.", "gold": "P2455"}
+{"qid": "en-P0579", "lang": "en", "query": "Cruise control buttons are almost always a resistor ladder on one or two signal lines, each button giving its own voltage; the module reading it (GM and Saab from about 2010: the body module; FCA: steering column module or PCM) sends the button state to the engine module over CAN.", "gold": "P0579"}
+{"qid": "en-P2282", "lang": "en", "query": "The ECU detects unmetered air entering downstream of the throttle body.", "gold": "P2282"}
+{"qid": "en-P2834", "lang": "en", "query": "Voltage on shift fork A position sensor signal line is above the expected window.", "gold": "P2834"}
+{"qid": "en-P0A5C", "lang": "en", "query": "means the generator current sensor output lies above its valid range, typically from an open sensor ground, a short to the sensor supply or a saturated sensor.", "gold": "P0A5C"}
+{"qid": "en-P0449", "lang": "en", "query": "The evaporative emission (EVAP) system stores fuel vapour from the tank in a charcoal canister; a purge valve lets the engine draw it off, and a vent valve opens the canister to fresh air.", "gold": "P0449"}
+{"qid": "en-P0B20", "lang": "en", "query": "sets when pack voltage measurement D falls below its plausible minimum.", "gold": "P0B20"}
+{"qid": "en-P246C", "lang": "en", "query": "this fault: the control module has detected this fault condition.", "gold": "P246C"}
+{"qid": "en-P2704", "lang": "en", "query": "The time required to apply friction element E is outside the expected window.", "gold": "P2704"}
+{"qid": "en-P2804", "lang": "en", "query": "The range sensor B signal drops out intermittently.", "gold": "P2804"}
+{"qid": "en-P0213", "lang": "en", "query": "A cold start injector is an additional injector in the intake manifold that sprays extra fuel for a few seconds while a cold engine is cranked.", "gold": "P0213"}
+{"qid": "en-P254E", "lang": "en", "query": "The PTO speed selector signal jumps or drops out — usually a worn rotary contact or vibration on the work attachment.", "gold": "P254E"}
+{"qid": "en-P0B94", "lang": "en", "query": "No manufacturer documents publicly.", "gold": "P0B94"}
+{"qid": "en-P20D5", "lang": "en", "query": "this fault: the control module has detected this fault condition.", "gold": "P20D5"}
+{"qid": "en-P0401", "lang": "en", "query": "Exhaust gas recirculation (EGR) routes part of the exhaust back into the intake to lower combustion temperature and NOx.", "gold": "P0401"}
+{"qid": "en-P041F", "lang": "en", "query": "After a cold start the secondary air pump blows fresh air into the exhaust; switching valve A is the electrically driven valve that opens this path.", "gold": "P041F"}
+{"qid": "en-U0033", "lang": "en", "query": "The communication bus A low-side line (CAN-L) is open — broken wire, unplugged connector, or terminator missing.", "gold": "U0033"}
+{"qid": "en-P207F", "lang": "en", "query": "The ECU has concluded that the AdBlue/DEF in the tank does not meet specification.", "gold": "P207F"}
+{"qid": "en-P2144", "lang": "en", "query": "EGR vent solenoid drive line stuck low — short to ground.", "gold": "P2144"}
+{"qid": "en-P2163", "lang": "en", "query": "Throttle/pedal position sensor A does not reach the calibrated maximum-stop value during the wide-open self-test.", "gold": "P2163"}
+{"qid": "en-P02E2", "lang": "en", "query": "The diesel intake air flow valve A is the throttle flap ahead of the intake manifold of a diesel engine: it creates the vacuum needed for high EGR rates, lowers airflow to heat the particulate filter and catalyst during regeneration and closes at switch-off against run-on shaking.", "gold": "P02E2"}
+{"qid": "en-P051E", "lang": "en", "query": "The crankcase pressure sensor measures pressure in the crankcase ventilation (PCV) against atmosphere; Ford's EcoBoost engines use it for the disconnection check P04DB, which needs a sound sensor.", "gold": "P051E"}
+{"qid": "en-P025A", "lang": "en", "query": "On demand-controlled fuel systems the engine module does not drive the pump itself but sends a pump control module the desired pump output on a separate control line, usually as a duty cycle; the module reports back on a monitor line or via CAN.", "gold": "P025A"}
+{"qid": "en-P029E", "lang": "en", "query": "These codes belong to an individual-cylinder fuel correction: a diesel's cylinder balance control measures each cylinder's crankshaft acceleration and adjusts its injection quantity; on petrol engines a cylinder-selective mixture control does the same.", "gold": "P029E"}
+{"qid": "en-P0983", "lang": "en", "query": "High-voltage fault in the control circuit of shift solenoid D.", "gold": "P0983"}
+{"qid": "en-P004C", "lang": "en", "query": "\"Boost control B\" is the electrically driven actuator the engine control module uses to set boost pressure: depending on the engine a pulse-width modulated solenoid or vacuum converter at the wastegate, the control valve of variable turbine vanes, or an electric actuator with position feedback.", "gold": "P004C"}
+{"qid": "en-P0659", "lang": "en", "query": "Actuator supply A is a high-side switch feeding several actuators together; its use differs by maker (Ford transmission solenoids, GM shared high-side driver, GM Europe 2.0 CDTI internal 5 V supply).", "gold": "P0659"}
+{"qid": "en-P042F", "lang": "en", "query": "Exhaust gas recirculation (EGR) routes part of the exhaust back into the intake to lower combustion temperature and NOx.", "gold": "P042F"}
+{"qid": "en-U0438", "lang": "en", "query": "The Park Brake Control Module is present on the data bus but the values it reports are implausible — out of range, frozen, or failing the checksum or rolling-count check.", "gold": "U0438"}
+{"qid": "en-P02D7", "lang": "en", "query": "The engine module learns a small-quantity correction for each injector: on overrun it gives one injector a tiny test injection (GM about 1.5 mm³), measures the resulting crankshaft acceleration and corrects the injector's activation time per rail pressure step.", "gold": "P02D7"}
+{"qid": "en-P0A51", "lang": "en", "query": "reports a fault in the circuit of the current sensor that measures the phase current of drive motor A.", "gold": "P0A51"}
+{"qid": "en-C003A", "lang": "en", "query": "Generic fault on this fault.", "gold": "C003A"}
+{"qid": "en-P20F3", "lang": "en", "query": "this fault: the control module has detected this fault condition.", "gold": "P20F3"}
+{"qid": "en-P044E", "lang": "en", "query": "Exhaust gas recirculation (EGR) routes part of the exhaust back into the intake to lower combustion temperature and NOx.", "gold": "P044E"}
+{"qid": "en-P0174", "lang": "en", "query": "With closed-loop control the engine module corrects the injected fuel using the oxygen sensor: short-term fuel trim reacts within fractions of a second, long-term trim stores a learned base correction per load and speed range.", "gold": "P0174"}
+{"qid": "en-U0103", "lang": "en", "query": "The Gear Shift Module has stopped transmitting on the vehicle data bus, so other control units no longer receive its messages.", "gold": "U0103"}
+{"qid": "en-P0083", "lang": "en", "query": "A solenoid valve on the cylinder head controls oil flow for the variable valve control on the intake side of bank 2.", "gold": "P0083"}
+{"qid": "en-P0901", "lang": "en", "query": "Set when the clutch A actuator circuit is electrically present but does not behave as expected, for instance when the measured current or response deviates too far from the target.", "gold": "P0901"}
+{"qid": "en-P0A03", "lang": "en", "query": "The sensor signal voltage is above its valid window, which for an NTC thermistor reads as an impossibly cold coolant temperature.", "gold": "P0A03"}
+{"qid": "en-P0BF1", "lang": "en", "query": "On hybrids with two electric machines, the inverter of drive motor B carries its own set of phase current sensors, which the motor control processor uses for torque control and to protect the power switches.", "gold": "P0BF1"}
+{"qid": "en-P070D", "lang": "en", "query": "Fluid level sensors in the transmission sump report the oil level to the transmission module as a voltage; an Allison patent converts it to millimetres and only accepts readings with the vehicle at rest, warm fluid, low input speed and a tilt correction.", "gold": "P070D"}
+{"qid": "en-P2451", "lang": "en", "query": "The EVAP switching valve - which directs vapor flow between purge and leak-detection paths - is stuck in the closed position.", "gold": "P2451"}
+{"qid": "en-P215C", "lang": "en", "query": "Transmission output-shaft speed does not match ABS wheel speed within tolerance — typically transmission slip, driveline fault, or one sensor drift.", "gold": "P215C"}
+{"qid": "en-P0526", "lang": "en", "query": "Engine-driven fans with an electronically controlled viscous clutch (GM petrol SUVs and pick-ups 2004–2006, GM Duramax, Ford 6.7 L Power Stroke) have a Hall sensor reporting fan speed; the fan checks P0483, P0494 and P0495 need it.", "gold": "P0526"}
+{"qid": "en-P04AA", "lang": "en", "query": "An exhaust pressure control valve is an electrically driven flap in the exhaust with a position sensor or end-position switch, usually inside the actuator.", "gold": "P04AA"}
+{"qid": "en-P0790", "lang": "en", "query": "is the circuit fault of the normal/performance (sport or power program) selector of an automatic transmission – the older single code that preceded the mode switch codes P071A ff; the early J2012 list still called it 'circuit malfunction'.", "gold": "P0790"}
+{"qid": "en-P0A50", "lang": "en", "query": "says the generator speed derived from its resolver has exceeded the permitted maximum.", "gold": "P0A50"}
+{"qid": "en-P0B35", "lang": "en", "query": "sets when the service disconnect detection signal stays below its lower limit.", "gold": "P0B35"}
+{"qid": "en-P00AE", "lang": "en", "query": "Intake air temperature sensor 1 for bank 2 measures the intake air temperature in the second intake path, typically near the air filter or in the air flow meter of that bank, on engines with two separate intake paths.", "gold": "P00AE"}
+{"qid": "en-P0BB3", "lang": "en", "query": "reports that the sense lead of channel Y, the twenty-fifth cell group, is no longer properly connected.", "gold": "P0BB3"}
+{"qid": "en-P0A54", "lang": "en", "query": "signals that the current sensor output of drive motor A sits above its valid range, as caused by an open ground, a short to the sensor supply or an internal sensor fault that saturates the output.", "gold": "P0A54"}
+{"qid": "en-P2191", "lang": "en", "query": "Bank 1 fuel trim hits the lean limit only at higher engine load.", "gold": "P2191"}
+{"qid": "en-P0086", "lang": "en", "query": "A solenoid valve on the cylinder head controls oil flow for the variable valve control on the exhaust side of bank 2.", "gold": "P0086"}
+{"qid": "en-P0704", "lang": "en", "query": "Only on cars with a clutch pedal: the clutch switch tells the engine module that the clutch is depressed, used to cancel cruise control, smooth load changes when shifting and for stop-start.", "gold": "P0704"}
+{"qid": "en-P022F", "lang": "en", "query": "The charge air cooler bypass is a flap or valve that routes compressed air around the charge air cooler, so the engine and exhaust warm up faster after a cold start; when warm it closes or opens partly to control intake air temperature.", "gold": "P022F"}
+{"qid": "en-P0646", "lang": "en", "query": "The engine module switches the A/C compressor clutch relay through a low-side driver once the climate control requests cooling.", "gold": "P0646"}
+{"qid": "en-P0846", "lang": "en", "query": "Transmission fluid pressure sensor/switch A and B are inputs inside the automatic gearbox.", "gold": "P0846"}
+{"qid": "en-P0675", "lang": "en", "query": "Modern diesel glow systems switch each glow plug through its own power semiconductor (in a glow plug module or the engine module), so current and faults can be measured per plug; a faulty channel is switched off.", "gold": "P0675"}
+{"qid": "en-U0486", "lang": "en", "query": "A receiving module detected implausible data from the antenna control module (active antenna amplifier / diversity controller).", "gold": "U0486"}
+{"qid": "en-P0810", "lang": "en", "query": "reports a control error of an electronically or hydraulically operated clutch: commanded and actual position differ too much or for too long.", "gold": "P0810"}
+{"qid": "en-P2500", "lang": "en", "query": "The L-terminal feedback line from the alternator (charging warning lamp circuit) reads below the lower limit.", "gold": "P2500"}
+{"qid": "en-P0A2F", "lang": "en", "query": "Unlike its siblings, reports a real thermal problem: the sensor works, but motor A stays too hot.", "gold": "P0A2F"}
+{"qid": "en-P0577", "lang": "en", "query": "Cruise control buttons are almost always a resistor ladder on one or two signal lines, each button giving its own voltage; the module reading it (GM and Saab from about 2010: the body module; FCA: steering column module or PCM) sends the button state to the engine module over CAN.", "gold": "P0577"}
+{"qid": "en-P0744", "lang": "en", "query": "The torque converter clutch (lock-up) connects pump and turbine mechanically; a solenoid – on/off, pulse-width modulated or proportional – moves a control valve in the valve body.", "gold": "P0744"}
+{"qid": "en-U0231", "lang": "en", "query": "The wiper controller has lost the rain/light sensor module.", "gold": "U0231"}
+{"qid": "en-P0075", "lang": "en", "query": "A solenoid valve on the cylinder head controls oil flow for the variable valve control on the intake side of bank 1.", "gold": "P0075"}
+{"qid": "en-P0403", "lang": "en", "query": "Exhaust gas recirculation (EGR) routes part of the exhaust back into the intake to lower combustion temperature and NOx.", "gold": "P0403"}
+{"qid": "en-P0056", "lang": "en", "query": "The heated oxygen sensor on bank 2 is the downstream sensor 2 behind the (first) catalytic converter, used mainly to monitor the converter.", "gold": "P0056"}
+{"qid": "en-B0003", "lang": "en", "query": "The SRS module has detected that the resistance in the driver frontal airbag deployment loop is below the expected range, suggesting a short or partial short between the squib leads.", "gold": "B0003"}
+{"qid": "en-P2260", "lang": "en", "query": "AIR system control B drive line stuck high — short to B+.", "gold": "P2260"}
+{"qid": "en-P258B", "lang": "en", "query": "The vacuum pump control circuit is electrically intact, but the pump response does not match the model — pump runs longer than expected to reach setpoint, current draw rises (mechanically tight) or vacuum does not build at all.", "gold": "P258B"}
+{"qid": "en-P074B", "lang": "en", "query": "'Unable to engage' means the transmission does not reach the commanded gear – the opposite of 'stuck in gear', where a gear cannot be disengaged.", "gold": "P074B"}
+{"qid": "en-P0481", "lang": "en", "query": "The engine module switches the radiator fan either through a relay, whose coil it pulls to ground, or with a PWM signal to a fan control module.", "gold": "P0481"}
+{"qid": "en-P0688", "lang": "en", "query": "The engine module switches its main relay coil to ground (control circuit), reads the switched voltage back on a sense line and keeps the relay on briefly after ignition off to save learned values.", "gold": "P0688"}
+{"qid": "en-P0B18", "lang": "en", "query": "reports that pack voltage measurement B jumps or drops out briefly instead of failing steadily.", "gold": "P0B18"}
+{"qid": "en-P0673", "lang": "en", "query": "Modern diesel glow systems switch each glow plug through its own power semiconductor (in a glow plug module or the engine module), so current and faults can be measured per plug; a faulty channel is switched off.", "gold": "P0673"}
+{"qid": "en-U0298", "lang": "en", "query": "The vehicle bus reports loss of communication with DC/DC converter module A.", "gold": "U0298"}
+{"qid": "en-P20BE", "lang": "en", "query": "Reductant heater B is electrically OK but does not warm the line in time — partial winding fault or excessive heat loss.", "gold": "P20BE"}
+{"qid": "en-P0209", "lang": "en", "query": "reports an electrical fault, mainly an open circuit, in the injector circuit of cylinder 9.", "gold": "P0209"}
+{"qid": "en-P0A63", "lang": "en", "query": "concerns the current in phase W of drive motor A.", "gold": "P0A63"}
+{"qid": "en-P0410", "lang": "en", "query": "After a cold start the secondary air (AIR) pump blows fresh air behind the exhaust valves so that unburnt fuel burns off and the catalyst heats up faster; a shut-off valve opens the path and stops exhaust from flowing back.", "gold": "P0410"}
+{"qid": "en-P0599", "lang": "en", "query": "A map-controlled thermostat is a wax thermostat with a built-in heating resistor (Valeo: about 10 Ω).", "gold": "P0599"}
+{"qid": "en-P0B67", "lang": "en", "query": "SAE J2012 reserves for an unsteady signal on channel I, meaning readings that spike, drop and recover.", "gold": "P0B67"}
+{"qid": "en-P0788", "lang": "en", "query": "'Shift timing solenoid' means different parts: on GM's 4L60-E the 3-2 downshift solenoid that times the band apply on that downshift, on Aisin five-speeds (GM, Saab) the linear valve SLS that sets clutch pressure during the shift, and on the 2017–18 Genesis G80/G90 with shift-by-wire the on/off solenoids that engage drive (A) and reverse (B).", "gold": "P0788"}
+{"qid": "en-P0235", "lang": "en", "query": "Boost sensor A measures the absolute pressure between charge air cooler and throttle – GM calls it TIAP, Ford TIP – usually combined with an intake air temperature sensor; its voltage rises with pressure.", "gold": "P0235"}
+{"qid": "en-P0192", "lang": "en", "query": "The rail pressure sensor A measures the pressure in the high-pressure fuel rail of common-rail diesels and petrol direct-injection engines; it is either a three-wire sensor (5 V reference, ground, signal rising with pressure, about 0.5 V at 0 bar) or a digital SENT sensor with two measuring channels.", "gold": "P0192"}
+{"qid": "en-P228D", "lang": "en", "query": "this fault: the control module has detected this fault condition.", "gold": "P228D"}
+{"qid": "en-P2340", "lang": "en", "query": "The knock-sensor evaluation reports cylinder 5 above the knock threshold over a sustained window.", "gold": "P2340"}
+{"qid": "en-P0C5F", "lang": "en", "query": "The position sensor channel B of drive motor B reports a circuit fault.", "gold": "P0C5F"}
+{"qid": "en-P2673", "lang": "en", "query": "The injection pump timing learning routine did not complete successfully.", "gold": "P2673"}
+{"qid": "en-U0065", "lang": "en", "query": "Bus E error counters or message rate out of spec.", "gold": "U0065"}
+{"qid": "en-P0296", "lang": "en", "query": "comes from the cylinder balance control of common-rail diesels: the engine module measures the crankshaft acceleration of each cylinder's power stroke, compares it with the average and gives a deviating cylinder more or less fuel.", "gold": "P0296"}
+{"qid": "en-P0839", "lang": "en", "query": "The four-wheel-drive switch tells the engine module which transfer case range is engaged.", "gold": "P0839"}
+{"qid": "en-P257D", "lang": "en", "query": "The hood switch is electrically intact, but its state is implausible — for example reporting hood-open while vehicle speed is rising, or rapid toggles.", "gold": "P257D"}
+{"qid": "en-P083D", "lang": "en", "query": "Transmission fluid pressure sensor/switch G is one of up to eight pressure inputs (A to H) that SAE J2012 provides for automatic gearboxes.", "gold": "P083D"}
+{"qid": "en-P2584", "lang": "en", "query": "The fuel additive control module — typical for diesel cars with a separate Eolys/Cerine additive tank that aids DPF regeneration — has requested the ECM to illuminate the MIL because of an emissions-relevant fault on its side.", "gold": "P2584"}
+{"qid": "en-P2696", "lang": "en", "query": "Generic counterpart to the cylinder-specific incompatibility codes.", "gold": "P2696"}
+{"qid": "en-P2076", "lang": "en", "query": "IMT valve position sensor at bank 1 reads in range but plausibility check fails — value sticks or does not match commanded position.", "gold": "P2076"}
+{"qid": "en-P0C01", "lang": "en", "query": "is the overcurrent check of drive motor A, meant to protect the inverter's IGBTs.", "gold": "P0C01"}
+{"qid": "en-P20B6", "lang": "en", "query": "Metering unit heater is electrically OK but does not warm the block within the expected time — partial winding fault or excessive heat loss.", "gold": "P20B6"}
+{"qid": "en-P0868", "lang": "en", "query": "P0867 to P0869 cover the system or line pressure of the gearbox as a whole: a pressure sensor measures it and the control module compares it with the pressure it commands.", "gold": "P0868"}
+{"qid": "en-P0546", "lang": "en", "query": "The exhaust gas temperature sensor is a thermistor in a voltage divider with the module's pull-up resistor; the first one (sensor 1) sits before the turbocharger, the oxidation catalyst or after it depending on the maker.", "gold": "P0546"}
+{"qid": "en-P2223", "lang": "en", "query": "this fault: the signal voltage is below the expected range.", "gold": "P2223"}
+{"qid": "en-P0662", "lang": "en", "query": "The intake manifold tuning valve switches the manifold length or plenum connection with engine speed (more torque low, more power high); it is not the runner or swirl flap (IMRC, P2004 ff).", "gold": "P0662"}
+{"qid": "en-P0479", "lang": "en", "query": "The exhaust pressure control valve is a flap in the exhaust: on older Navistar/Ford diesels a warm-up flap that raises back pressure when cold, on Ram and others an exhaust brake, on VW's 2.0 TDI a flap that drives the low-pressure EGR, and on Audi and Bentley a sound flap.", "gold": "P0479"}
+{"qid": "en-P2063", "lang": "en", "query": "Reductant/regeneration supply control line stuck low — short to ground or stuck-low driver.", "gold": "P2063"}
+{"qid": "en-P0917", "lang": "en", "query": "Set when the gear shift position signal on circuit A of an automated manual gearbox stays above its highest valid value for longer than a calibrated time.", "gold": "P0917"}
+{"qid": "en-P015B", "lang": "en", "query": "The upstream oxygen sensor (sensor 1, before the catalytic converter) is the main control sensor for the air-fuel mixture.", "gold": "P015B"}
+{"qid": "en-U0194", "lang": "en", "query": "The infotainment bus has lost the voice assistant / personal assist module.", "gold": "U0194"}
+{"qid": "en-P0220", "lang": "en", "query": "With electronic throttle control the throttle body carries two position sensors, A and B, usually with opposite or offset signals, and the engine module compares them (correlation code P2135).", "gold": "P0220"}
+{"qid": "en-P0297", "lang": "en", "query": "is a condition code: the engine module detects that road speed – from the vehicle speed sensor or wheel and output shaft speed – exceeded the calibrated maximum.", "gold": "P0297"}
+{"qid": "en-P2146", "lang": "en", "query": "The ECU detects an open or missing supply voltage on injector group A.", "gold": "P2146"}
+{"qid": "en-P2582", "lang": "en", "query": "Turbo speed sensor A signal jumps or drops out — vibration, oil mist on the sensor tip, or chafed wiring near the hot turbo.", "gold": "P2582"}
+{"qid": "en-P20AB", "lang": "en", "query": "Reductant air-pressure control valve mechanically stuck closed — air supply blocked, dosing fails.", "gold": "P20AB"}
+{"qid": "en-P0259", "lang": "en", "query": "Fuel metering actuator B is a second electrically controlled metering valve on a diesel injection pump; A has the codes P0251–P0255.", "gold": "P0259"}
+{"qid": "en-P0057", "lang": "en", "query": "The heated oxygen sensor on bank 2 is the downstream sensor 2 behind the (first) catalytic converter, used mainly to monitor the converter.", "gold": "P0057"}
+{"qid": "en-P206C", "lang": "en", "query": "DEF quality sensor reads below lower plausibility — short to ground.", "gold": "P206C"}
+{"qid": "en-U059F", "lang": "en", "query": "A receiving module detected implausible data from NOx sensor B (smart sensor with own ECU).", "gold": "U059F"}
+{"qid": "en-U0309", "lang": "en", "query": "A module reports a software version mismatch with the alternative fuel (CNG/LPG/H2) control module — typically after replacing one of the modules without programming the new unit to match the rest of the network.", "gold": "U0309"}
+{"qid": "en-U0180", "lang": "en", "query": "The Automatic Lighting Control Module has stopped transmitting on the vehicle data bus, so other control units no longer receive its messages.", "gold": "U0180"}
+{"qid": "en-P2235", "lang": "en", "query": "The O2 sensor signal wire on bank 2 sensor 2 has shorted to the heater wire.", "gold": "P2235"}
+{"qid": "en-P2827", "lang": "en", "query": "Voltage on the pressure control solenoid J control line is above the expected window.", "gold": "P2827"}
+{"qid": "en-P0428", "lang": "en", "query": "Some engines – mainly diesels – measure the temperature at or in the catalyst with a thermistor in a voltage divider instead of only modelling it; most makers report exhaust temperature sensors under P0544 ff, P2031 ff or P2080 ff instead.", "gold": "P0428"}
+{"qid": "en-P0433", "lang": "en", "query": "An electrically heated catalyst has a heating disc ahead of a support catalyst so that it works soon after a cold start (Emitec EMICAT, 12–48 V); it was tried on Californian petrol cars in the 1990s and is used today mainly on diesels, for example Audi's 3.0 TDI from 2014 and 48-volt diesel vans.", "gold": "P0433"}
+{"qid": "en-P2464", "lang": "en", "query": "The differential pressure across the DPF exceeds the calibrated upper threshold during operation.", "gold": "P2464"}
+{"qid": "en-P0AA0", "lang": "en", "query": "The positive main contactor is a high-voltage relay that connects the positive pole of the traction battery to the propulsion bus.", "gold": "P0AA0"}
+{"qid": "en-U0420", "lang": "en", "query": "The Power Steering Control Module is present on the data bus but the values it reports are implausible — out of range, frozen, or failing the checksum or rolling-count check.", "gold": "U0420"}
+{"qid": "en-P0201", "lang": "en", "query": "reports an electrical fault, mainly an open circuit, in the injector circuit of cylinder 1.", "gold": "P0201"}
+{"qid": "en-P0127", "lang": "en", "query": "is not a circuit fault but a functional check of the air path: the measured intake air temperature is too high for the operating state.", "gold": "P0127"}
+{"qid": "en-U0481", "lang": "en", "query": "A receiving module detected implausible data from the automatic lighting (ambient light/rain sensor) control module.", "gold": "U0481"}
+{"qid": "en-P0C49", "lang": "en", "query": "The HV battery pack coolant pump A reports a control circuit high condition.", "gold": "P0C49"}
+{"qid": "en-P2105", "lang": "en", "query": "The TAC monitor commanded an engine shutdown because throttle authority can no longer be guaranteed safely.", "gold": "P2105"}
+{"qid": "en-P07AC", "lang": "en", "query": "Each friction element (clutch or brake) has three functional codes: slip while commanded locked (P079A ff), performance/stuck off – it does not apply or applies too weakly – and stuck on – it does not release.", "gold": "P07AC"}
+{"qid": "en-P06CA", "lang": "en", "query": "A glow plug has no identification; the control unit recognises its type only from its electrical behaviour – cold resistance at switch-on and how resistance rises during heating (R = U/I).", "gold": "P06CA"}
+{"qid": "en-P2539", "lang": "en", "query": "General electrical fault on the low-pressure fuel system sensor — typically the lift-pump or pre-supply pressure sensor that monitors the rail feeding the high-pressure pump.", "gold": "P2539"}
+{"qid": "en-P0B21", "lang": "en", "query": "means pack voltage measurement D reports more than its plausible maximum.", "gold": "P0B21"}
+{"qid": "en-P264A", "lang": "en", "query": "The position sensor that confirms the A rocker arm switching state on bank 1 returns no usable signal.", "gold": "P264A"}
+{"qid": "en-P0458", "lang": "en", "query": "The evaporative emission (EVAP) system stores fuel vapour from the tank in a charcoal canister; a purge valve lets the engine draw it off, and a vent valve opens the canister to fresh air.", "gold": "P0458"}
+{"qid": "en-P0C14", "lang": "en", "query": "is the motor B counterpart of P0C11: phase U of the second inverter has become too hot while its temperature sensor reads plausibly.", "gold": "P0C14"}
+{"qid": "en-P2526", "lang": "en", "query": "The vacuum reservoir pressure sensor is electrically intact, but the reading does not match the model — vacuum that does not build up after pump activation, does not bleed off when consumers draw, or stays at one value.", "gold": "P2526"}
+{"qid": "en-P02F6", "lang": "en", "query": "reports an electrically implausible response of the cylinder 9 injector – not an open or short circuit (those are P0209, P0285 and P0286), but a current or voltage pattern outside the expected range.", "gold": "P02F6"}
+{"qid": "en-P0066", "lang": "en", "query": "Air-assisted injectors have an air sleeve around the nozzle tip: air flowing past at high speed breaks the fuel spray into finer droplets, which improves combustion and cold starts and lowers hydrocarbon emissions.", "gold": "P0066"}
+{"qid": "en-P0286", "lang": "en", "query": "means the control wire of the cylinder 9 injector is shorted to voltage.", "gold": "P0286"}
+{"qid": "en-P042D", "lang": "en", "query": "Some engines – mainly diesels – measure the temperature at or in the catalyst with a thermistor in a voltage divider instead of only modelling it; most makers report exhaust temperature sensors under P0544 ff, P2031 ff or P2080 ff instead.", "gold": "P042D"}
+{"qid": "en-P0C59", "lang": "en", "query": "The position sensor channel A of drive motor B reports a circuit intermittent/erratic fault.", "gold": "P0C59"}
+{"qid": "en-P0600", "lang": "en", "query": "means a serial data link that the module relies on has failed.", "gold": "P0600"}
+{"qid": "en-U0212", "lang": "en", "query": "The vehicle network has lost the steering column / multifunction stalk module.", "gold": "U0212"}
+{"qid": "en-U0152", "lang": "en", "query": "The Side Restraints Control Module Left has stopped transmitting on the vehicle data bus, so other control units no longer receive its messages.", "gold": "U0152"}
+{"qid": "en-P2643", "lang": "en", "query": "The torque feedback signal B reads below its valid range.", "gold": "P2643"}
+{"qid": "en-U0024", "lang": "en", "query": "The low-speed CAN controller has gone bus-off after repeated error frames.", "gold": "U0024"}
+{"qid": "en-P3463", "lang": "en", "query": "The engine control module has detected a high-side voltage fault (short to power) on the cylinder 8 exhaust valve deactivation solenoid circuit.", "gold": "P3463"}
+{"qid": "en-U0291", "lang": "en", "query": "The vehicle bus reports loss of communication with gear shift control module B.", "gold": "U0291"}
+{"qid": "en-P0C82", "lang": "en", "query": "The HV battery temperature sensor H reports a range/performance fault.", "gold": "P0C82"}
+{"qid": "en-P07BE", "lang": "en", "query": "With electronic gear selection the park position sensor/switch reports the park request or position.", "gold": "P07BE"}
+{"qid": "en-U0230", "lang": "en", "query": "ECU lost communication with the rear gate (power tailgate) module.", "gold": "U0230"}
+{"qid": "en-P0850", "lang": "en", "query": "The park/neutral input tells the engine control module whether the automatic is in P or N, or a manual gearbox in neutral.", "gold": "P0850"}
+{"qid": "en-P0AAB", "lang": "en", "query": "covers an isolation sensor signal that jumps or drops out briefly instead of staying wrong.", "gold": "P0AAB"}
+{"qid": "en-P2147", "lang": "en", "query": "The supply voltage measured at injector group A is below the calibrated threshold.", "gold": "P2147"}
+{"qid": "en-P2518", "lang": "en", "query": "A/C refrigerant pressure sensor B signal voltage reads above the upper limit.", "gold": "P2518"}
+{"qid": "en-P024D", "lang": "en", "query": "The charge air cooler bypass is a flap or valve that routes compressed air around the charge air cooler, so the engine and exhaust warm up faster after a cold start; when warm it closes or opens partly to control intake air temperature.", "gold": "P024D"}
+{"qid": "en-U0302", "lang": "en", "query": "A control module has detected that its software/calibration is incompatible with the transmission control module.", "gold": "U0302"}
+{"qid": "en-P0A79", "lang": "en", "query": "is the drive motor B counterpart of P0A78: the inverter stage for motor B has detected a power-switch fault.", "gold": "P0A79"}
+{"qid": "en-P0108", "lang": "en", "query": "The manifold absolute pressure (MAP) sensor measures the pressure behind the throttle; on vehicles without a separate barometric sensor it also supplies the ambient pressure, read at key-on or wide-open throttle – hence 'MAP/BARO'.", "gold": "P0108"}
+{"qid": "en-P0B44", "lang": "en", "query": "is the J2012 slot for a cell voltage channel B whose reading jumps or drops out for short moments rather than failing permanently.", "gold": "P0B44"}
+{"qid": "en-P0A33", "lang": "en", "query": "is stored when the motor B temperature signal stays above its valid voltage range.", "gold": "P0A33"}
+{"qid": "en-P0BEC", "lang": "en", "query": "is set when the phase V current sensor of the motor A inverter reports a value above its valid range.", "gold": "P0BEC"}
+{"qid": "en-U0445", "lang": "en", "query": "A receiving module detected implausible data from body control module D.", "gold": "U0445"}
+{"qid": "en-U0526", "lang": "en", "query": "A receiving module detected implausible data from door window motor D.", "gold": "U0526"}
+{"qid": "en-P0B9A", "lang": "en", "query": "is the open-circuit code for sense T, the twentieth cell channel.", "gold": "P0B9A"}
+{"qid": "en-P273B", "lang": "en", "query": "The time required to apply friction element H is outside the expected window.", "gold": "P273B"}
+{"qid": "en-P0002", "lang": "en", "query": "The fuel volume regulator (also called metering unit or suction control valve) is a solenoid valve on the inlet side of the high-pressure pump, used mainly on common-rail diesel engines.", "gold": "P0002"}
+{"qid": "en-P033E", "lang": "en", "query": "The knock sensor is a piezoelectric structure-borne sound sensor bolted to the engine block; the module evaluates its signal per cylinder and retards ignition when it detects knock.", "gold": "P033E"}
+{"qid": "en-P20A0", "lang": "en", "query": "The reductant purge control valve A drive circuit is open — used to evacuate DEF lines back to the tank when the engine is shut down to prevent freezing damage.", "gold": "P20A0"}
+{"qid": "en-P065A", "lang": "en", "query": "Demand-controlled (smart) charging lets the module vary alternator voltage; the charging system is not an emission component, so these codes usually come without the check engine light.", "gold": "P065A"}
+{"qid": "en-P2442", "lang": "en", "query": "The switching/check valve in the secondary air injection plumbing on bank 2 is stuck in the open position.", "gold": "P2442"}
+{"qid": "en-U059B", "lang": "en", "query": "A receiving module detected implausible data from the high-voltage battery pack sensor module.", "gold": "U059B"}
+{"qid": "en-P0291", "lang": "en", "query": "means the control wire of the cylinder 11 injector – the side the engine module switches to ground – is shorted to ground.", "gold": "P0291"}
+{"qid": "en-P069A", "lang": "en", "query": "Modern diesel glow systems switch each glow plug through its own power semiconductor (in a glow plug module or the engine module), so current and faults can be measured per plug; a faulty channel is switched off.", "gold": "P069A"}
+{"qid": "en-P006D", "lang": "en", "query": "Without boost, for example with the engine stopped or at low load, the pressure sensor ahead of the turbocharger or supercharger must read about the same as the barometric pressure sensor.", "gold": "P006D"}
+{"qid": "en-U0539", "lang": "en", "query": "A receiving module detected implausible data from digital audio control module D (DSP / source matrix).", "gold": "U0539"}
+{"qid": "en-P2012", "lang": "en", "query": "The IMRC actuator drive line on bank 2 reads below the expected voltage threshold — typically a short to ground or a stuck-low driver inside the control module.", "gold": "P2012"}
+{"qid": "en-P00AC", "lang": "en", "query": "Intake air temperature sensor 1 for bank 2 measures the intake air temperature in the second intake path, typically near the air filter or in the air flow meter of that bank, on engines with two separate intake paths.", "gold": "P00AC"}
+{"qid": "en-P2753", "lang": "en", "query": "The controller cannot drive the transmission fluid cooler control valve or fan.", "gold": "P2753"}
+{"qid": "en-P2430", "lang": "en", "query": "A general circuit fault on the secondary air injection (AIR) system flow or pressure sensor on bank 1 - the sensor that verifies air pump flow during cold-start enrichment compensation.", "gold": "P2430"}
+{"qid": "en-P0427", "lang": "en", "query": "Some engines – mainly diesels – measure the temperature at or in the catalyst with a thermistor in a voltage divider instead of only modelling it; most makers report exhaust temperature sensors under P0544 ff, P2031 ff or P2080 ff instead.", "gold": "P0427"}
+{"qid": "en-P257A", "lang": "en", "query": "The control circuit that drives the vacuum reservoir control valve (or vacuum pump motor) is open.", "gold": "P257A"}
+{"qid": "en-P281B", "lang": "en", "query": "The TCM detects an open circuit in the control wiring of pressure control solenoid H.", "gold": "P281B"}
+{"qid": "en-P0968", "lang": "en", "query": "Open circuit in the driver of pressure control solenoid C.", "gold": "P0968"}
+{"qid": "en-P0B76", "lang": "en", "query": "closes the channel L group and covers an erratic signal: values that jump or vanish briefly while the circuit otherwise works.", "gold": "P0B76"}
+{"qid": "en-P2347", "lang": "en", "query": "The knock or combustion-vibration sensor monitors the structure-borne noise of each cylinder.", "gold": "P2347"}
+{"qid": "en-P0C0F", "lang": "en", "query": "means the supply of the motor B inverter is present but below its permitted range.", "gold": "P0C0F"}
+{"qid": "en-U011D", "lang": "en", "query": "ECU lost CAN communication with the AWD control module.", "gold": "U011D"}
+{"qid": "en-P0BC2", "lang": "en", "query": "Battery temperature sensor E is the fifth thermistor in the high-voltage pack; GM's Chevrolet Volt bulletin 18-NA-342 lists the E codes as temperature sensor 5 of nine.", "gold": "P0BC2"}
+{"qid": "en-U300F", "lang": "en", "query": "Fault on the ignition ACC (accessory) input.", "gold": "U300F"}
+{"qid": "en-P0128", "lang": "en", "query": "After a cold start the thermostat stays closed so the engine warms up quickly.", "gold": "P0128"}
+{"qid": "en-P0338", "lang": "en", "query": "By its J2012 name means the crankshaft position signal stays at a high level – signal wire shorted to supply, or an open signal output that the module's pull-up holds high on a Hall sensor.", "gold": "P0338"}
+{"qid": "en-P0A80", "lang": "en", "query": "The battery controller has concluded that the pack is at end of life.", "gold": "P0A80"}
+{"qid": "en-P2611", "lang": "en", "query": "The A/C refrigerant distribution valve A (used to switch refrigerant flow between front and rear evaporators or between cabin and battery cooling on EVs) cannot be driven by the controller.", "gold": "P2611"}
+{"qid": "en-P0BB1", "lang": "en", "query": "means the battery controller sees too much voltage on sense X.", "gold": "P0BB1"}
+{"qid": "en-P2002", "lang": "en", "query": "this fault: the control module has detected this fault condition.", "gold": "P2002"}
+{"qid": "en-P2699", "lang": "en", "query": "Voltage on the 7th injector control line is below the expected window.", "gold": "P2699"}
+{"qid": "en-P0938", "lang": "en", "query": "By J2012 wording the hydraulic oil temperature reading is electrically valid but implausible, for example frozen, rising too slowly after a cold start or disagreeing with other temperature values.", "gold": "P0938"}
+{"qid": "en-P0981", "lang": "en", "query": "Range/performance fault in the drive circuit of shift solenoid D.", "gold": "P0981"}
+{"qid": "en-P20C3", "lang": "en", "query": "Reductant heater C control line stuck low — short to ground.", "gold": "P20C3"}
+{"qid": "en-P0650", "lang": "en", "query": "The engine module switches the check engine light (MIL) through a low-side driver – or sends the command over CAN – and monitors the circuit: with the lamp off the line must carry supply voltage, with it on nearly 0 V.", "gold": "P0650"}
+{"qid": "en-P046C", "lang": "en", "query": "Exhaust gas recirculation (EGR) routes part of the exhaust back into the intake to lower combustion temperature and NOx.", "gold": "P046C"}
+{"qid": "en-P040C", "lang": "en", "query": "EGR temperature sensor A measures the gas temperature in the EGR path – for cooler monitoring, component protection and the EGR model.", "gold": "P040C"}
+{"qid": "en-B003A", "lang": "en", "query": "Fault on second-row right frontal airbag, stage 2 deployment (medium severity).", "gold": "B003A"}
+{"qid": "en-P0321", "lang": "en", "query": "belongs to the same signal as P0320 and P0322: the speed and reference input of the ignition, formerly the distributor's Hall pickup, today practically always the crankshaft position sensor.", "gold": "P0321"}
+{"qid": "en-P2030", "lang": "en", "query": "The fuel-fired auxiliary heater is operating but not delivering the expected heat output within the calibrated time — flame sensor reports weak combustion, exhaust temperature does not rise, or coolant heating rate is below threshold.", "gold": "P2030"}
+{"qid": "en-P049A", "lang": "en", "query": "Exhaust gas recirculation (EGR) routes part of the exhaust back into the intake to lower combustion temperature and NOx.", "gold": "P049A"}
+{"qid": "en-P2083", "lang": "en", "query": "The EGT sensor at bank 2 sensor 1 signal jumps or drops out intermittently — typically a connector or chafed wire near the exhaust manifold heat zone.", "gold": "P2083"}
+{"qid": "en-B0080", "lang": "en", "query": "Fault on the driver seat belt load limiter deployment circuit.", "gold": "B0080"}
+{"qid": "en-U0161", "lang": "en", "query": "The Compass Module has stopped transmitting on the vehicle data bus, so other control units no longer receive its messages.", "gold": "U0161"}
+{"qid": "en-U0436", "lang": "en", "query": "A receiving module detected implausible data from the front differential control module (electronic LSD or torque vectoring).", "gold": "U0436"}
+{"qid": "en-P273A", "lang": "en", "query": "The time required to apply friction element G is outside the expected window.", "gold": "P273A"}
+{"qid": "en-P0BBF", "lang": "en", "query": "Air-cooled hybrid packs draw cooling air through a 12 V blower that is fed through a fuse and often a relay; the controller watches the voltage reaching the fan, and Toyota even uses that measured supply voltage to correct the fan duty.", "gold": "P0BBF"}
+{"qid": "en-P0ACB", "lang": "en", "query": "With the controller judges battery temperature sensor C implausible: its value deviates too far from what the other pack sensors report.", "gold": "P0ACB"}
+{"qid": "en-P2477", "lang": "en", "query": "Same as P242E on bank 2 sensor 4.", "gold": "P2477"}
+{"qid": "en-P2525", "lang": "en", "query": "General electrical fault on the this fault.", "gold": "P2525"}
+{"qid": "es-P0300", "lang": "es", "query": "el motor falla en varios cilindros al azar y la luz de check engine parpadea", "gold": "P0300"}
+{"qid": "es-P0301", "lang": "es", "query": "falla de encendido en el cilindro 1, el auto vibra en ralentí", "gold": "P0301"}
+{"qid": "es-P0304", "lang": "es", "query": "detecta fallo de combustión en el cilindro cuatro", "gold": "P0304"}
+{"qid": "es-P0171", "lang": "es", "query": "mezcla pobre en el banco 1, el motor tiene poca fuerza y tironea", "gold": "P0171"}
+{"qid": "es-P0172", "lang": "es", "query": "mezcla demasiado rica en el banco 1, huele a nafta y consume mucho", "gold": "P0172"}
+{"qid": "es-P0420", "lang": "es", "query": "el catalizador del banco 1 no está funcionando bien, eficiencia baja", "gold": "P0420"}
+{"qid": "es-P0430", "lang": "es", "query": "eficiencia del catalizador por debajo del umbral en el banco 2", "gold": "P0430"}
+{"qid": "es-P0128", "lang": "es", "query": "el motor tarda mucho en calentar, el termostato se queda abierto", "gold": "P0128"}
+{"qid": "es-P0117", "lang": "es", "query": "el sensor de temperatura del refrigerante marca señal baja", "gold": "P0117"}
+{"qid": "es-P0118", "lang": "es", "query": "temperatura del refrigerante con entrada alta en el sensor", "gold": "P0118"}
+{"qid": "es-P0101", "lang": "es", "query": "el caudalímetro MAF da lecturas fuera de rango", "gold": "P0101"}
+{"qid": "es-P0102", "lang": "es", "query": "señal baja del sensor de flujo de masa de aire", "gold": "P0102"}
+{"qid": "es-P0113", "lang": "es", "query": "sensor de temperatura del aire de admisión con señal alta", "gold": "P0113"}
+{"qid": "es-P0122", "lang": "es", "query": "sensor de posición del acelerador (mariposa) con señal baja", "gold": "P0122"}
+{"qid": "es-P0130", "lang": "es", "query": "falla en el circuito de la sonda lambda delantera del banco 1", "gold": "P0130"}
+{"qid": "es-P0135", "lang": "es", "query": "el calefactor de la sonda de oxígeno banco 1 sensor 1 no funciona", "gold": "P0135"}
+{"qid": "es-P0141", "lang": "es", "query": "el calentador del sensor de oxígeno después del catalizador falla", "gold": "P0141"}
+{"qid": "es-P0335", "lang": "es", "query": "no hay señal del sensor de posición del cigüeñal y el auto no arranca", "gold": "P0335"}
+{"qid": "es-P0340", "lang": "es", "query": "falla del sensor del árbol de levas, cuesta arrancar", "gold": "P0340"}
+{"qid": "es-P0016", "lang": "es", "query": "la sincronización entre cigüeñal y árbol de levas no coincide, posible cadena estirada", "gold": "P0016"}
+{"qid": "es-P0011", "lang": "es", "query": "el variador de fase de la leva de admisión está demasiado adelantado", "gold": "P0011"}
+{"qid": "es-P0325", "lang": "es", "query": "sensor de detonación (picado) con falla en el circuito", "gold": "P0325"}
+{"qid": "es-P0400", "lang": "es", "query": "problema en el flujo de recirculación de gases de escape EGR", "gold": "P0400"}
+{"qid": "es-P0401", "lang": "es", "query": "flujo de EGR insuficiente", "gold": "P0401"}
+{"qid": "es-P0402", "lang": "es", "query": "la válvula EGR deja pasar demasiado flujo", "gold": "P0402"}
+{"qid": "es-P0440", "lang": "es", "query": "falla en el sistema de evaporación de combustible EVAP", "gold": "P0440"}
+{"qid": "es-P0442", "lang": "es", "query": "pérdida chica en el sistema EVAP, la tapa del tanque está floja", "gold": "P0442"}
+{"qid": "es-P0455", "lang": "es", "query": "fuga grande en el sistema de control de emisiones evaporativas", "gold": "P0455"}
+{"qid": "es-P0456", "lang": "es", "query": "fuga muy pequeña en el EVAP", "gold": "P0456"}
+{"qid": "es-P0505", "lang": "es", "query": "el control de ralentí no funciona y el motor se para en ralentí", "gold": "P0505"}
+{"qid": "es-P0506", "lang": "es", "query": "las revoluciones de ralentí están más bajas de lo esperado", "gold": "P0506"}
+{"qid": "es-P0507", "lang": "es", "query": "ralentí más alto de lo normal", "gold": "P0507"}
+{"qid": "es-P0562", "lang": "es", "query": "voltaje del sistema bajo, la batería o el alternador no cargan", "gold": "P0562"}
+{"qid": "es-P0563", "lang": "es", "query": "voltaje del sistema demasiado alto", "gold": "P0563"}
+{"qid": "es-P0500", "lang": "es", "query": "el sensor de velocidad del vehículo no manda señal y el velocímetro no anda", "gold": "P0500"}
+{"qid": "es-P0700", "lang": "es", "query": "la caja automática tiene una falla y el módulo de transmisión pidió encender la luz", "gold": "P0700"}
+{"qid": "es-P0715", "lang": "es", "query": "sensor de velocidad de entrada de la turbina de la caja con falla", "gold": "P0715"}
+{"qid": "es-P0730", "lang": "es", "query": "relación de marcha incorrecta en la transmisión", "gold": "P0730"}
+{"qid": "es-P0740", "lang": "es", "query": "falla en el circuito del embrague del convertidor de par", "gold": "P0740"}
+{"qid": "es-P0217", "lang": "es", "query": "el motor se recalentó, temperatura excesiva del refrigerante", "gold": "P0217"}
+{"qid": "es-P0234", "lang": "es", "query": "sobrealimentación del turbo, presión excesiva", "gold": "P0234"}
+{"qid": "es-P0299", "lang": "es", "query": "el turbo no da presión suficiente, baja potencia", "gold": "P0299"}
+{"qid": "es-P0087", "lang": "es", "query": "presión del riel de combustible demasiado baja", "gold": "P0087"}
+{"qid": "es-P0088", "lang": "es", "query": "presión del riel de combustible demasiado alta", "gold": "P0088"}
+{"qid": "es-P0190", "lang": "es", "query": "sensor de presión del riel de combustible con falla en el circuito", "gold": "P0190"}
+{"qid": "es-P0201", "lang": "es", "query": "falla en el circuito del inyector del cilindro 1", "gold": "P0201"}
+{"qid": "es-P0230", "lang": "es", "query": "circuito primario de la bomba de combustible con falla", "gold": "P0230"}
+{"qid": "es-P0351", "lang": "es", "query": "la bobina de encendido A tiene el circuito de control abierto", "gold": "P0351"}
+{"qid": "es-P0380", "lang": "es", "query": "falla en el circuito de las bujías de precalentamiento del diésel", "gold": "P0380"}
+{"qid": "es-P0480", "lang": "es", "query": "el electroventilador de refrigeración 1 no funciona", "gold": "P0480"}
+{"qid": "es-P0520", "lang": "es", "query": "sensor de presión de aceite del motor con falla", "gold": "P0520"}
+{"qid": "es-P0606", "lang": "es", "query": "falla interna del procesador de la computadora del motor", "gold": "P0606"}
+{"qid": "es-P0601", "lang": "es", "query": "error de memoria (checksum) en el módulo de control", "gold": "P0601"}
+{"qid": "es-U0100", "lang": "es", "query": "se perdió la comunicación con la computadora del motor ECM/PCM", "gold": "U0100"}
+{"qid": "es-U0101", "lang": "es", "query": "sin comunicación con el módulo de la transmisión TCM", "gold": "U0101"}
+{"qid": "es-U0121", "lang": "es", "query": "perdió comunicación con el módulo del ABS", "gold": "U0121"}
+{"qid": "es-U0140", "lang": "es", "query": "sin comunicación con el módulo de carrocería BCM", "gold": "U0140"}
+{"qid": "es-U0001", "lang": "es", "query": "el bus CAN de alta velocidad tiene falla de comunicación", "gold": "U0001"}
+{"qid": "es-P2135", "lang": "es", "query": "las señales de los dos sensores de posición del pedal/mariposa no coinciden", "gold": "P2135"}
+{"qid": "es-P2187", "lang": "es", "query": "sistema demasiado pobre en ralentí, banco 1", "gold": "P2187"}
+{"qid": "es-P2096", "lang": "es", "query": "corrección de combustible post-catalizador demasiado pobre, banco 1", "gold": "P2096"}
+{"qid": "es-P0463", "lang": "es", "query": "el sensor del nivel de combustible marca señal alta", "gold": "P0463"}
+{"qid": "es-P0068", "lang": "es", "query": "la presión del múltiple no coincide con la posición de la mariposa", "gold": "P0068"}
+{"qid": "es-P0106", "lang": "es", "query": "sensor MAP de presión absoluta del múltiple con lecturas fuera de rango", "gold": "P0106"}
+{"qid": "es-P2004", "lang": "es", "query": "las aletas del múltiple de admisión quedaron trabadas abiertas, banco 1", "gold": "P2004"}
+{"qid": "es-P0446", "lang": "es", "query": "falla en el circuito de la válvula de ventilación del sistema EVAP", "gold": "P0446"}
+{"qid": "es-P0491", "lang": "es", "query": "el sistema de aire secundario tiene flujo insuficiente, banco 1", "gold": "P0491"}
+{"qid": "es-P0597", "lang": "es", "query": "circuito del calefactor del termostato abierto", "gold": "P0597"}
+{"qid": "es-P0571", "lang": "es", "query": "falla en el interruptor del freno", "gold": "P0571"}
+{"qid": "es-C0035", "lang": "es", "query": "sensor de velocidad de la rueda delantera izquierda con falla", "gold": "C0035"}

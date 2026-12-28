@@ -1,0 +1,1437 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QVAC Fabric on one RTX 3090: retrieval and live speech, measured</title><meta name="claude:search" content="Benchmark report of QVAC Fabric against vLLM and SGLang on one RTX 3090: embeddings, rerankers and live speech to text. Compares models, engines and quantizations, with confidence intervals, limits and steps to reproduce."><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600&display=swap"><style>
+:root{color-scheme:light;--ink:#191919;--mute:#5c5c5c;--line:#dcdcdc;--acc:#1240e0;--zone:#eef2ff}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Inter,'Segoe UI',system-ui,sans-serif;overflow-x:clip}
+header{background:var(--acc);color:#fff}header>div,main{max-width:1080px;margin:auto;padding:28px 20px}
+h1{font:600 clamp(30px,5vw,44px)/1.08 'Space Grotesk',Inter,sans-serif;margin:0 0 12px;max-width:22ch}header p{margin:0;max-width:68ch}
+h2{font:600 26px/1.15 'Space Grotesk',Inter,sans-serif;margin:44px 0 10px;padding-top:16px;border-top:2px solid var(--acc)}h3{font-size:17px;margin:26px 0 6px}
+p,ul,ol{max-width:74ch}li{margin:5px 0}a{color:var(--acc)}code{font-size:.88em;background:var(--zone);padding:1px 4px;overflow-wrap:anywhere}
+pre{background:var(--zone);padding:14px;overflow-x:auto;font-size:13px}pre code{background:none;padding:0;overflow-wrap:normal}
+.scroll{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.35}
+p:has(+.scroll){margin-bottom:0}th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}th{font-weight:600;color:var(--mute);font-size:13px;vertical-align:bottom;border-bottom:1.5px solid var(--ink)}
+.n{text-align:end;font-variant-numeric:tabular-nums}td.n{white-space:nowrap}.wide table{font-size:13px}.wide .name{min-width:84px}figure{margin:18px 0;max-width:820px}svg{width:100%;height:auto;display:block}figcaption{font-size:14px;color:var(--mute);margin-top:4px}
+@media(max-width:700px){figure{overflow-x:auto}figure svg{min-width:560px}.wide table{min-width:900px}}
+@media print{@page{size:A4;margin:13mm 12mm}body{font-size:10pt}header{print-color-adjust:exact;-webkit-print-color-adjust:exact}header>div,main{padding:14px 12px;max-width:none}main{padding-inline:0}
+h2{font-size:16pt;margin-top:22px}h2,h3{break-after:avoid}tr,figure,.scroll{break-inside:avoid}p:has(+.scroll){break-after:avoid}table{font-size:8pt}.wide table{font-size:6.6pt}.wide th,.wide td{padding:3px 3px;font-size:6.6pt}.scroll{overflow:visible}figure{max-width:150mm}p,ul,ol{max-width:none}pre{white-space:pre-wrap;font-size:8pt}}
+</style></head><body><header><div><h1>QVAC Fabric on one RTX 3090: retrieval and live speech, measured</h1><p>We use QVAC Fabric as the engine of a car-diagnostics assistant, for its embeddings, reranker and live speech to text. This report compares models, engines and quantizations on the same machine, one change at a time. Measured from 22 to 27 December 2026.</p></div></header><main>
+<h2 id="results-in-one-page">Results in one page</h2>
+<ul><li><strong>Quality does not depend on the engine.</strong> With the same model at 16 bits, QVAC Fabric, vLLM and SGLang gave equivalent results in embeddings and reranking, and Fabric and vLLM in speech.</li><li><strong>Q8_0 costs nothing we could measure</strong> in the 4B embedding, the 4B and 8B rerankers, and Voxtral. It saves about 3 to 7 GB of VRAM per model.</li><li><strong>Fabric is fastest for single embedding queries and for the final text in live speech.</strong> One query to the 4B embedding takes 21 ms, against 26 in SGLang and 39 in vLLM. With Voxtral, the final text arrives in 0.20 s, against 0.91 s in vLLM. With two sessions at once it takes 0.15 s in Fabric Q8_0, against 5.6 s in vLLM at 16 bits on this machine.</li><li><strong>Voxtral can cut a phrase short, in Fabric and in vLLM.</strong> It happened with one of our 60 phrases, and more often with noise.</li><li><strong>vLLM is fastest at reranking.</strong> With the 4B, one request takes 369 ms against 532 in Fabric. With 8 clients, vLLM completes 1.6 times as many searches per second with the 4B, and twice as many with the 0.6B.</li><li><strong>The rerank instruction matters more than the engine or the quantization.</strong> Replacing the default one with ours raised NDCG@10 of the 4B from 0.588 to 0.705. <code>llama-server</code> has no option for this, so we had to rewrite the GGUF.</li></ul>
+<div class="scroll"><table><thead><tr><th class=name>Task</th><th>Now in production</th><th>Quality</th><th>Speed</th><th class=n>VRAM</th></tr></thead><tbody><tr><td class=name>Embeddings</td><td>Qwen3-Embedding-4B, Fabric, Q8_0</td><td>Recall@10 0.724; Spanish 0.786</td><td>18 ms per query</td><td class=n>5.8 GB</td></tr><tr><td class=name>Reranker</td><td>Qwen3-Reranker-4B, Fabric, Q8_0, Spanish instruction</td><td>NDCG@10 0.708; Spanish 0.881</td><td>517 ms for 16 passages</td><td class=n>5.8 GB</td></tr><tr><td class=name>Live speech</td><td>Voxtral Mini 4B Realtime, Fabric, Q8_0</td><td>WER 3.6 % clean, 4.1 % road noise</td><td>final text 0.14 s after the speaker stops</td><td class=n>8.2 GB</td></tr></tbody></table></div>
+<p>VRAM is for the service alone. Speed is the median with one client. The WER is from one run of 60 phrases with the production settings. Other runs of the same model gave up to 5.3% without noise and 5.6% with noise, for the reason explained under <em>Phrases that stop halfway</em>.</p>
+<h2 id="how-to-read-the-comparisons">How to read the comparisons</h2>
+<ul><li><strong>One change at a time.</strong> Each table names what stays fixed. The first row is the reference.</li><li><strong>Paired intervals.</strong> Every configuration saw the same questions or phrases. The difference comes with a 95% interval from 10,000 paired bootstrap resamples with a fixed seed.</li><li><strong>Verdicts.</strong> <em>Better</em> or <em>worse</em>: the whole interval is on one side of zero. <em>Equivalent</em>: the whole interval is inside ±0.02 of NDCG or recall, or ±1 point of WER. <em>Inconclusive</em>: neither, so this data does not settle it.</li><li><strong>Several comparisons.</strong> The intervals are not corrected for the number of comparisons. Treat a result that barely clears zero as a hint.</li><li><strong>VRAM.</strong> vLLM and SGLang reserve memory in advance, so their figure is what we configured, not what the model needs.</li></ul>
+<h2 id="embeddings">Embeddings</h2>
+<p>A larger model matters most in Spanish. Overall, this data does not separate the 4B from the 8B, and the 4B is faster and smaller.</p>
+<figure role="img" aria-label="Recall@10 of the three embedding sizes in QVAC Fabric F16, by language. The gain is in Spanish."><svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 518.4 165.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.7+dfsg1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figembeddinglanguagefigure_1">
+  <g id="figembeddinglanguagepatch_1">
+   <path d="M 0 165.6 
+L 518.4 165.6 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="figembeddinglanguageaxes_1">
+   <g id="figembeddinglanguagepatch_2">
+    <path d="M 37.207656 127.459375 
+L 263.074062 127.459375 
+L 263.074062 22.558594 
+L 37.207656 22.558594 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="figembeddinglanguagematplotlib.axis_1">
+    <g id="figembeddinglanguagextick_1">
+     <g id="figembeddinglanguageline2d_1">
+      <path d="M 37.207656 127.459375 
+L 37.207656 22.558594 
+" clip-path="url(#figembeddinglanguagepd32dc450c7)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figembeddinglanguageline2d_2">
+      <defs>
+       <path id="figembeddinglanguagembb29495691" d="M 0 0 
+L 0 3.5 
+" style="stroke: #666666; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#figembeddinglanguagembb29495691" x="37.207656" y="127.459375" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figembeddinglanguagetext_1">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="37.207656" y="141.297969" transform="rotate(-0 37.207656 141.297969)">0.00</text>
+     </g>
+    </g>
+    <g id="figembeddinglanguagextick_2">
+     <g id="figembeddinglanguageline2d_3">
+      <path d="M 87.624265 127.459375 
+L 87.624265 22.558594 
+" clip-path="url(#figembeddinglanguagepd32dc450c7)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figembeddinglanguageline2d_4">
+      <g>
+       <use xlink:href="#figembeddinglanguagembb29495691" x="87.624265" y="127.459375" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figembeddinglanguagetext_2">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="87.624265" y="141.297969" transform="rotate(-0 87.624265 141.297969)">0.25</text>
+     </g>
+    </g>
+    <g id="figembeddinglanguagextick_3">
+     <g id="figembeddinglanguageline2d_5">
+      <path d="M 138.040873 127.459375 
+L 138.040873 22.558594 
+" clip-path="url(#figembeddinglanguagepd32dc450c7)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figembeddinglanguageline2d_6">
+      <g>
+       <use xlink:href="#figembeddinglanguagembb29495691" x="138.040873" y="127.459375" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figembeddinglanguagetext_3">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="138.040873" y="141.297969" transform="rotate(-0 138.040873 141.297969)">0.50</text>
+     </g>
+    </g>
+    <g id="figembeddinglanguagextick_4">
+     <g id="figembeddinglanguageline2d_7">
+      <path d="M 188.457482 127.459375 
+L 188.457482 22.558594 
+" clip-path="url(#figembeddinglanguagepd32dc450c7)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figembeddinglanguageline2d_8">
+      <g>
+       <use xlink:href="#figembeddinglanguagembb29495691" x="188.457482" y="127.459375" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figembeddinglanguagetext_4">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="188.457482" y="141.297969" transform="rotate(-0 188.457482 141.297969)">0.75</text>
+     </g>
+    </g>
+    <g id="figembeddinglanguagextick_5">
+     <g id="figembeddinglanguageline2d_9">
+      <path d="M 238.87409 127.459375 
+L 238.87409 22.558594 
+" clip-path="url(#figembeddinglanguagepd32dc450c7)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figembeddinglanguageline2d_10">
+      <g>
+       <use xlink:href="#figembeddinglanguagembb29495691" x="238.87409" y="127.459375" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figembeddinglanguagetext_5">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="238.87409" y="141.297969" transform="rotate(-0 238.87409 141.297969)">1.00</text>
+     </g>
+    </g>
+    <g id="figembeddinglanguagetext_6">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="150.140859" y="154.008281" transform="rotate(-0 150.140859 154.008281)">Recall@10, line = 95% CI</text>
+    </g>
+   </g>
+   <g id="figembeddinglanguagematplotlib.axis_2">
+    <g id="figembeddinglanguageytick_1">
+     <g id="figembeddinglanguageline2d_11">
+      <defs>
+       <path id="figembeddinglanguagemd25b54000e" d="M 0 0 
+L -3.5 0 
+" style="stroke: #666666; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#figembeddinglanguagemd25b54000e" x="37.207656" y="36.863246" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figembeddinglanguagetext_7">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="30.207656" y="40.282543" transform="rotate(-0 30.207656 40.282543)">0.6B</text>
+     </g>
+    </g>
+    <g id="figembeddinglanguageytick_2">
+     <g id="figembeddinglanguageline2d_12">
+      <g>
+       <use xlink:href="#figembeddinglanguagemd25b54000e" x="37.207656" y="75.008984" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figembeddinglanguagetext_8">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="30.207656" y="78.428281" transform="rotate(-0 30.207656 78.428281)">4B</text>
+     </g>
+    </g>
+    <g id="figembeddinglanguageytick_3">
+     <g id="figembeddinglanguageline2d_13">
+      <g>
+       <use xlink:href="#figembeddinglanguagemd25b54000e" x="37.207656" y="113.154723" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figembeddinglanguagetext_9">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="30.207656" y="116.57402" transform="rotate(-0 30.207656 116.57402)">8B</text>
+     </g>
+    </g>
+   </g>
+   <g id="figembeddinglanguagepatch_3">
+    <path d="M 37.207656 27.326811 
+L 177.701939 27.326811 
+L 177.701939 46.39968 
+L 37.207656 46.39968 
+z
+" clip-path="url(#figembeddinglanguagepd32dc450c7)" style="fill: #257de0"/>
+   </g>
+   <g id="figembeddinglanguagepatch_4">
+    <path d="M 37.207656 65.47255 
+L 180.390824 65.47255 
+L 180.390824 84.545419 
+L 37.207656 84.545419 
+z
+" clip-path="url(#figembeddinglanguagepd32dc450c7)" style="fill: #257de0"/>
+   </g>
+   <g id="figembeddinglanguagepatch_5">
+    <path d="M 37.207656 103.618288 
+L 170.979724 103.618288 
+L 170.979724 122.691158 
+L 37.207656 122.691158 
+z
+" clip-path="url(#figembeddinglanguagepd32dc450c7)" style="fill: #257de0"/>
+   </g>
+   <g id="figembeddinglanguageline2d_14">
+    <path d="M 166.946396 36.863246 
+L 187.78526 36.863246 
+" clip-path="url(#figembeddinglanguagepd32dc450c7)" style="fill: none; stroke: #191919; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="figembeddinglanguageline2d_15">
+    <path d="M 170.307503 75.008984 
+L 190.474146 75.008984 
+" clip-path="url(#figembeddinglanguagepd32dc450c7)" style="fill: none; stroke: #191919; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="figembeddinglanguageline2d_16">
+    <path d="M 160.224181 113.154723 
+L 181.735267 113.154723 
+" clip-path="url(#figembeddinglanguagepd32dc450c7)" style="fill: none; stroke: #191919; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="figembeddinglanguagepatch_6">
+    <path d="M 37.207656 127.459375 
+L 37.207656 22.558594 
+" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="figembeddinglanguagepatch_7">
+    <path d="M 37.207656 127.459375 
+L 263.074062 127.459375 
+" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="figembeddinglanguagetext_10">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="193.78526" y="39.863246" transform="rotate(-0 193.78526 39.863246)">0.70</text>
+   </g>
+   <g id="figembeddinglanguagetext_11">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="196.474146" y="78.008984" transform="rotate(-0 196.474146 78.008984)">0.71</text>
+   </g>
+   <g id="figembeddinglanguagetext_12">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="187.735267" y="116.154723" transform="rotate(-0 187.735267 116.154723)">0.66</text>
+   </g>
+   <g id="figembeddinglanguagetext_13">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="37.207656" y="16.558594" transform="rotate(-0 37.207656 16.558594)">English, 300 questions</text>
+   </g>
+  </g>
+  <g id="figembeddinglanguageaxes_2">
+   <g id="figembeddinglanguagepatch_8">
+    <path d="M 282.813594 127.459375 
+L 508.68 127.459375 
+L 508.68 22.558594 
+L 282.813594 22.558594 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="figembeddinglanguagematplotlib.axis_3">
+    <g id="figembeddinglanguagextick_6">
+     <g id="figembeddinglanguageline2d_17">
+      <path d="M 282.813594 127.459375 
+L 282.813594 22.558594 
+" clip-path="url(#figembeddinglanguagep9296de3c77)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figembeddinglanguageline2d_18">
+      <g>
+       <use xlink:href="#figembeddinglanguagembb29495691" x="282.813594" y="127.459375" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figembeddinglanguagetext_14">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="282.813594" y="141.297969" transform="rotate(-0 282.813594 141.297969)">0.00</text>
+     </g>
+    </g>
+    <g id="figembeddinglanguagextick_7">
+     <g id="figembeddinglanguageline2d_19">
+      <path d="M 333.230202 127.459375 
+L 333.230202 22.558594 
+" clip-path="url(#figembeddinglanguagep9296de3c77)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figembeddinglanguageline2d_20">
+      <g>
+       <use xlink:href="#figembeddinglanguagembb29495691" x="333.230202" y="127.459375" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figembeddinglanguagetext_15">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="333.230202" y="141.297969" transform="rotate(-0 333.230202 141.297969)">0.25</text>
+     </g>
+    </g>
+    <g id="figembeddinglanguagextick_8">
+     <g id="figembeddinglanguageline2d_21">
+      <path d="M 383.646811 127.459375 
+L 383.646811 22.558594 
+" clip-path="url(#figembeddinglanguagep9296de3c77)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figembeddinglanguageline2d_22">
+      <g>
+       <use xlink:href="#figembeddinglanguagembb29495691" x="383.646811" y="127.459375" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figembeddinglanguagetext_16">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="383.646811" y="141.297969" transform="rotate(-0 383.646811 141.297969)">0.50</text>
+     </g>
+    </g>
+    <g id="figembeddinglanguagextick_9">
+     <g id="figembeddinglanguageline2d_23">
+      <path d="M 434.063419 127.459375 
+L 434.063419 22.558594 
+" clip-path="url(#figembeddinglanguagep9296de3c77)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figembeddinglanguageline2d_24">
+      <g>
+       <use xlink:href="#figembeddinglanguagembb29495691" x="434.063419" y="127.459375" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figembeddinglanguagetext_17">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="434.063419" y="141.297969" transform="rotate(-0 434.063419 141.297969)">0.75</text>
+     </g>
+    </g>
+    <g id="figembeddinglanguagextick_10">
+     <g id="figembeddinglanguageline2d_25">
+      <path d="M 484.480028 127.459375 
+L 484.480028 22.558594 
+" clip-path="url(#figembeddinglanguagep9296de3c77)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figembeddinglanguageline2d_26">
+      <g>
+       <use xlink:href="#figembeddinglanguagembb29495691" x="484.480028" y="127.459375" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figembeddinglanguagetext_18">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="484.480028" y="141.297969" transform="rotate(-0 484.480028 141.297969)">1.00</text>
+     </g>
+    </g>
+    <g id="figembeddinglanguagetext_19">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="395.746797" y="154.008281" transform="rotate(-0 395.746797 154.008281)">Recall@10, line = 95% CI</text>
+    </g>
+   </g>
+   <g id="figembeddinglanguagematplotlib.axis_4">
+    <g id="figembeddinglanguageytick_4">
+     <g id="figembeddinglanguageline2d_27">
+      <g>
+       <use xlink:href="#figembeddinglanguagemd25b54000e" x="282.813594" y="36.863246" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="figembeddinglanguageytick_5">
+     <g id="figembeddinglanguageline2d_28">
+      <g>
+       <use xlink:href="#figembeddinglanguagemd25b54000e" x="282.813594" y="75.008984" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="figembeddinglanguageytick_6">
+     <g id="figembeddinglanguageline2d_29">
+      <g>
+       <use xlink:href="#figembeddinglanguagemd25b54000e" x="282.813594" y="113.154723" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="figembeddinglanguagepatch_9">
+    <path d="M 282.813594 27.326811 
+L 377.884913 27.326811 
+L 377.884913 46.39968 
+L 282.813594 46.39968 
+z
+" clip-path="url(#figembeddinglanguagep9296de3c77)" style="fill: #257de0"/>
+   </g>
+   <g id="figembeddinglanguagepatch_10">
+    <path d="M 282.813594 65.47255 
+L 441.265792 65.47255 
+L 441.265792 84.545419 
+L 282.813594 84.545419 
+z
+" clip-path="url(#figembeddinglanguagep9296de3c77)" style="fill: #257de0"/>
+   </g>
+   <g id="figembeddinglanguagepatch_11">
+    <path d="M 282.813594 103.618288 
+L 467.194334 103.618288 
+L 467.194334 122.691158 
+L 282.813594 122.691158 
+z
+" clip-path="url(#figembeddinglanguagep9296de3c77)" style="fill: #257de0"/>
+   </g>
+   <g id="figembeddinglanguageline2d_30">
+    <path d="M 354.83732 36.863246 
+L 400.932505 36.863246 
+" clip-path="url(#figembeddinglanguagep9296de3c77)" style="fill: none; stroke: #191919; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="figembeddinglanguageline2d_31">
+    <path d="M 421.099149 75.008984 
+L 458.551486 75.008984 
+" clip-path="url(#figembeddinglanguagep9296de3c77)" style="fill: none; stroke: #191919; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="figembeddinglanguageline2d_32">
+    <path d="M 452.789588 113.154723 
+L 478.71813 113.154723 
+" clip-path="url(#figembeddinglanguagep9296de3c77)" style="fill: none; stroke: #191919; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="figembeddinglanguagepatch_12">
+    <path d="M 282.813594 127.459375 
+L 282.813594 22.558594 
+" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="figembeddinglanguagepatch_13">
+    <path d="M 282.813594 127.459375 
+L 508.68 127.459375 
+" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="figembeddinglanguagetext_20">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="406.932505" y="39.863246" transform="rotate(-0 406.932505 39.863246)">0.47</text>
+   </g>
+   <g id="figembeddinglanguagetext_21">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="464.551486" y="78.008984" transform="rotate(-0 464.551486 78.008984)">0.79</text>
+   </g>
+   <g id="figembeddinglanguagetext_22">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="484.71813" y="116.154723" transform="rotate(-0 484.71813 116.154723)">0.91</text>
+   </g>
+   <g id="figembeddinglanguagetext_23">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="282.813594" y="16.558594" transform="rotate(-0 282.813594 16.558594)">Spanish, 70 questions</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="figembeddinglanguagepd32dc450c7">
+   <rect x="37.207656" y="22.558594" width="225.866406" height="104.900781"/>
+  </clipPath>
+  <clipPath id="figembeddinglanguagep9296de3c77">
+   <rect x="282.813594" y="22.558594" width="225.866406" height="104.900781"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption>Recall@10 of the three embedding sizes in QVAC Fabric F16, by language. The gain is in Spanish.</figcaption></figure>
+<p><strong>Model.</strong> Fixed: QVAC Fabric 6193b2e, F16.</p>
+<div class="scroll wide"><table><thead><tr><th class=name></th><th class=n>Recall@10</th><th class=n>Spanish</th><th class=n>Difference [95% CI]</th><th>Verdict</th><th class=n>1 query p50 / p95 (ms)</th><th class=n>Docs/s</th><th class=n>VRAM (GB)</th></tr></thead><tbody><tr><td class=name>Qwen3-Embedding-0.6B (ref.)</td><td class=n>0.654</td><td class=n>0.471</td><td class=n></td><td></td><td class=n>7.9 / 9.7</td><td class=n>161</td><td class=n>6.1</td></tr><tr><td class=name>Qwen3-Embedding-4B</td><td class=n>0.724</td><td class=n>0.786</td><td class=n>+0.070 [+0.030, +0.111]</td><td>better</td><td class=n>20.9 / 24.0</td><td class=n>45</td><td class=n>10.4</td></tr><tr><td class=name>Qwen3-Embedding-8B</td><td class=n>0.711</td><td class=n>0.914</td><td class=n>+0.057 [+0.008, +0.105]</td><td>better</td><td class=n>32.2 / 37.7</td><td class=n>28</td><td class=n>17.2</td></tr></tbody></table></div>
+<p>Against the 4B, the 8B is inconclusive: −0.014 [−0.057, +0.030]. These rows used a 16k context. The 0.6B row was taken with the 0.6B reranker loaded on the same card, so its VRAM covers both; the 0.6B embedding service alone takes 2.5 GB.</p>
+<h3 id="engines">Engines</h3>
+<p>The three engines return the same vectors for practical purposes. Fabric answers a single query fastest at both sizes. In bulk indexing SGLang leads with the 0.6B, and the three are close with the 4B.</p>
+<p><strong>Engine.</strong> Fixed: Qwen3-Embedding-0.6B, 16-bit.</p>
+<div class="scroll wide"><table><thead><tr><th class=name></th><th class=n>Recall@10</th><th class=n>Spanish</th><th class=n>Difference [95% CI]</th><th>Verdict</th><th class=n>Cosine vs ref.</th><th class=n>1 query p50 / p95 (ms)</th><th class=n>Docs/s</th><th class=n>VRAM (GB)</th></tr></thead><tbody><tr><td class=name>vLLM 0.31.0 (ref.)</td><td class=n>0.659</td><td class=n>0.500</td><td class=n></td><td></td><td class=n>—</td><td class=n>29.0 / 31.3</td><td class=n>136</td><td class=n>5.7</td></tr><tr><td class=name>SGLang 999a6fa</td><td class=n>0.654</td><td class=n>0.471</td><td class=n>-0.005 [-0.016, +0.005]</td><td>equivalent</td><td class=n>0.9998</td><td class=n>20.4 / 36.4</td><td class=n>182</td><td class=n>7.9</td></tr><tr><td class=name>QVAC Fabric 6193b2e</td><td class=n>0.654</td><td class=n>0.471</td><td class=n>-0.005 [-0.016, +0.005]</td><td>equivalent</td><td class=n>0.9999</td><td class=n>7.9 / 9.7</td><td class=n>161</td><td class=n>6.1</td></tr></tbody></table></div>
+<p><strong>Engine.</strong> Fixed: Qwen3-Embedding-4B, 16-bit, 8k context.</p>
+<div class="scroll wide"><table><thead><tr><th class=name></th><th class=n>Recall@10</th><th class=n>Spanish</th><th class=n>Difference [95% CI]</th><th>Verdict</th><th class=n>Cosine vs ref.</th><th class=n>1 query p50 / p95 (ms)</th><th class=n>Docs/s</th><th class=n>VRAM (GB)</th></tr></thead><tbody><tr><td class=name>vLLM 0.31.0 (ref.)</td><td class=n>0.727</td><td class=n>0.800</td><td class=n></td><td></td><td class=n>—</td><td class=n>38.9 / 41.5</td><td class=n>42</td><td class=n>10.9</td></tr><tr><td class=name>SGLang 999a6fa</td><td class=n>0.727</td><td class=n>0.786</td><td class=n>+0.000 [-0.008, +0.008]</td><td>equivalent</td><td class=n>0.9998</td><td class=n>25.9 / 47.3</td><td class=n>45</td><td class=n>12.3</td></tr><tr><td class=name>QVAC Fabric 6193b2e</td><td class=n>0.724</td><td class=n>0.786</td><td class=n>-0.003 [-0.008, +0.000]</td><td>equivalent</td><td class=n>0.9999</td><td class=n>20.7 / 23.8</td><td class=n>45</td><td class=n>9.3</td></tr></tbody></table></div>
+<h3 id="quantization">Quantization</h3>
+<p>With the 4B, Q8_0 matches F16 and saves 3.5 GB. With the 0.6B, the small loss is inconclusive.</p>
+<p><strong>Quantization.</strong> Fixed: Qwen3-Embedding-4B, QVAC Fabric, 8k context.</p>
+<div class="scroll wide"><table><thead><tr><th class=name></th><th class=n>Recall@10</th><th class=n>Spanish</th><th class=n>Difference [95% CI]</th><th>Verdict</th><th class=n>Cosine vs ref.</th><th class=n>1 query p50 / p95 (ms)</th><th class=n>Docs/s</th><th class=n>VRAM (GB)</th></tr></thead><tbody><tr><td class=name>F16 (ref.)</td><td class=n>0.724</td><td class=n>0.786</td><td class=n></td><td></td><td class=n>—</td><td class=n>20.7 / 23.8</td><td class=n>45</td><td class=n>9.3</td></tr><tr><td class=name>Q8_0</td><td class=n>0.724</td><td class=n>0.786</td><td class=n>+0.000 [-0.008, +0.008]</td><td>equivalent</td><td class=n>0.9995</td><td class=n>18.0 / 21.8</td><td class=n>46</td><td class=n>5.8</td></tr></tbody></table></div>
+<p><strong>Quantization.</strong> Fixed: Qwen3-Embedding-0.6B, QVAC Fabric.</p>
+<div class="scroll wide"><table><thead><tr><th class=name></th><th class=n>Recall@10</th><th class=n>Spanish</th><th class=n>Difference [95% CI]</th><th>Verdict</th><th class=n>Cosine vs ref.</th><th class=n>1 query p50 / p95 (ms)</th><th class=n>Docs/s</th><th class=n>VRAM (GB)</th></tr></thead><tbody><tr><td class=name>F16 (ref.)</td><td class=n>0.654</td><td class=n>0.471</td><td class=n></td><td></td><td class=n>—</td><td class=n>7.9 / 9.7</td><td class=n>161</td><td class=n>6.1</td></tr><tr><td class=name>Q8_0</td><td class=n>0.641</td><td class=n>0.429</td><td class=n>-0.014 [-0.027, +0.000]</td><td>inconclusive</td><td class=n>0.9993</td><td class=n>8.8 / 10.4</td><td class=n>153</td><td class=n>5.6</td></tr></tbody></table></div>
+<h3 id="effect-on-the-whole-search">Effect on the whole search</h3>
+<p>This repeats the production search: BM25 and embeddings are merged with reciprocal rank fusion, and the best 16 passages go to the reranker. Changing the 0.6B embedding for the 4B raises NDCG@10 in Spanish by 0.23. In English the change is at most about 0.03.</p>
+<p><strong>NDCG@10.</strong></p>
+<div class="scroll wide"><table><thead><tr><th class=name>Reranker</th><th>Embedding</th><th class=n>All</th><th class=n>Spanish</th><th class=n>English</th><th>Δ all</th><th>Δ Spanish</th><th>Δ English</th></tr></thead><tbody><tr><td class=name>4B F16</td><td>0.6B F16 (ref.)</td><td class=n>0.545</td><td class=n>0.361</td><td class=n>0.588</td><td></td><td></td><td></td></tr><tr><td class=name>4B F16</td><td>4B F16</td><td class=n>0.596</td><td class=n>0.596</td><td class=n>0.596</td><td>+0.051 [+0.028, +0.075] better</td><td>+0.236 [+0.134, +0.339] better</td><td>+0.008 [-0.004, +0.021] inconclusive</td></tr><tr><td class=name>4B F16</td><td>8B F16</td><td class=n>0.608</td><td class=n>0.662</td><td class=n>0.595</td><td>+0.063 [+0.037, +0.089] better</td><td>+0.302 [+0.200, +0.404] better</td><td>+0.007 [-0.009, +0.024] inconclusive</td></tr><tr><td class=name>4B Q8_0</td><td>0.6B F16 (ref.)</td><td class=n>0.545</td><td class=n>0.361</td><td class=n>0.588</td><td></td><td></td><td></td></tr><tr><td class=name>4B Q8_0</td><td>4B F16</td><td class=n>0.598</td><td class=n>0.598</td><td class=n>0.598</td><td>+0.053 [+0.029, +0.077] better</td><td>+0.237 [+0.136, +0.342] better</td><td>+0.010 [-0.002, +0.023] inconclusive</td></tr><tr><td class=name>4B Q8_0</td><td>4B Q8_0</td><td class=n>0.599</td><td class=n>0.589</td><td class=n>0.601</td><td>+0.054 [+0.030, +0.078] better</td><td>+0.228 [+0.128, +0.332] better</td><td>+0.013 [+0.001, +0.027] better</td></tr></tbody></table></div>
+<h2 id="rerankers">Rerankers</h2>
+<figure role="img" aria-label="Reranker quality against latency in QVAC Fabric, with the VRAM of the embedding and reranker services together."><svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 518.4 280.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.7+dfsg1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figrerankqualitylatencyfigure_1">
+  <g id="figrerankqualitylatencypatch_1">
+   <path d="M 0 280.8 
+L 518.4 280.8 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="figrerankqualitylatencyaxes_1">
+   <g id="figrerankqualitylatencypatch_2">
+    <path d="M 49.469375 242.659375 
+L 508.68 242.659375 
+L 508.68 13.139297 
+L 49.469375 13.139297 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="figrerankqualitylatencymatplotlib.axis_1">
+    <g id="figrerankqualitylatencyxtick_1">
+     <g id="figrerankqualitylatencyline2d_1">
+      <path d="M 49.469375 242.659375 
+L 49.469375 13.139297 
+" clip-path="url(#figrerankqualitylatencype50d4176b3)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figrerankqualitylatencyline2d_2">
+      <defs>
+       <path id="figrerankqualitylatencymbb29495691" d="M 0 0 
+L 0 3.5 
+" style="stroke: #666666; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#figrerankqualitylatencymbb29495691" x="49.469375" y="242.659375" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figrerankqualitylatencytext_1">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="49.469375" y="256.497969" transform="rotate(-0 49.469375 256.497969)">0</text>
+     </g>
+    </g>
+    <g id="figrerankqualitylatencyxtick_2">
+     <g id="figrerankqualitylatencyline2d_3">
+      <path d="M 129.332092 242.659375 
+L 129.332092 13.139297 
+" clip-path="url(#figrerankqualitylatencype50d4176b3)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figrerankqualitylatencyline2d_4">
+      <g>
+       <use xlink:href="#figrerankqualitylatencymbb29495691" x="129.332092" y="242.659375" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figrerankqualitylatencytext_2">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="129.332092" y="256.497969" transform="rotate(-0 129.332092 256.497969)">200</text>
+     </g>
+    </g>
+    <g id="figrerankqualitylatencyxtick_3">
+     <g id="figrerankqualitylatencyline2d_5">
+      <path d="M 209.19481 242.659375 
+L 209.19481 13.139297 
+" clip-path="url(#figrerankqualitylatencype50d4176b3)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figrerankqualitylatencyline2d_6">
+      <g>
+       <use xlink:href="#figrerankqualitylatencymbb29495691" x="209.19481" y="242.659375" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figrerankqualitylatencytext_3">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="209.19481" y="256.497969" transform="rotate(-0 209.19481 256.497969)">400</text>
+     </g>
+    </g>
+    <g id="figrerankqualitylatencyxtick_4">
+     <g id="figrerankqualitylatencyline2d_7">
+      <path d="M 289.057527 242.659375 
+L 289.057527 13.139297 
+" clip-path="url(#figrerankqualitylatencype50d4176b3)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figrerankqualitylatencyline2d_8">
+      <g>
+       <use xlink:href="#figrerankqualitylatencymbb29495691" x="289.057527" y="242.659375" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figrerankqualitylatencytext_4">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="289.057527" y="256.497969" transform="rotate(-0 289.057527 256.497969)">600</text>
+     </g>
+    </g>
+    <g id="figrerankqualitylatencyxtick_5">
+     <g id="figrerankqualitylatencyline2d_9">
+      <path d="M 368.920245 242.659375 
+L 368.920245 13.139297 
+" clip-path="url(#figrerankqualitylatencype50d4176b3)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figrerankqualitylatencyline2d_10">
+      <g>
+       <use xlink:href="#figrerankqualitylatencymbb29495691" x="368.920245" y="242.659375" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figrerankqualitylatencytext_5">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="368.920245" y="256.497969" transform="rotate(-0 368.920245 256.497969)">800</text>
+     </g>
+    </g>
+    <g id="figrerankqualitylatencyxtick_6">
+     <g id="figrerankqualitylatencyline2d_11">
+      <path d="M 448.782962 242.659375 
+L 448.782962 13.139297 
+" clip-path="url(#figrerankqualitylatencype50d4176b3)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figrerankqualitylatencyline2d_12">
+      <g>
+       <use xlink:href="#figrerankqualitylatencymbb29495691" x="448.782962" y="242.659375" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figrerankqualitylatencytext_6">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="448.782962" y="256.497969" transform="rotate(-0 448.782962 256.497969)">1000</text>
+     </g>
+    </g>
+    <g id="figrerankqualitylatencytext_7">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="279.074687" y="269.208281" transform="rotate(-0 279.074687 269.208281)">Rerank of 16 passages, one request, median (ms)</text>
+    </g>
+   </g>
+   <g id="figrerankqualitylatencymatplotlib.axis_2">
+    <g id="figrerankqualitylatencyytick_1">
+     <g id="figrerankqualitylatencyline2d_13">
+      <path d="M 49.469375 229.158194 
+L 508.68 229.158194 
+" clip-path="url(#figrerankqualitylatencype50d4176b3)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figrerankqualitylatencyline2d_14">
+      <defs>
+       <path id="figrerankqualitylatencymd25b54000e" d="M 0 0 
+L -3.5 0 
+" style="stroke: #666666; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#figrerankqualitylatencymd25b54000e" x="49.469375" y="229.158194" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figrerankqualitylatencytext_8">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="42.469375" y="232.577491" transform="rotate(-0 42.469375 232.577491)">0.60</text>
+     </g>
+    </g>
+    <g id="figrerankqualitylatencyytick_2">
+     <g id="figrerankqualitylatencyline2d_15">
+      <path d="M 49.469375 202.155832 
+L 508.68 202.155832 
+" clip-path="url(#figrerankqualitylatencype50d4176b3)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figrerankqualitylatencyline2d_16">
+      <g>
+       <use xlink:href="#figrerankqualitylatencymd25b54000e" x="49.469375" y="202.155832" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figrerankqualitylatencytext_9">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="42.469375" y="205.575129" transform="rotate(-0 42.469375 205.575129)">0.62</text>
+     </g>
+    </g>
+    <g id="figrerankqualitylatencyytick_3">
+     <g id="figrerankqualitylatencyline2d_17">
+      <path d="M 49.469375 175.15347 
+L 508.68 175.15347 
+" clip-path="url(#figrerankqualitylatencype50d4176b3)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figrerankqualitylatencyline2d_18">
+      <g>
+       <use xlink:href="#figrerankqualitylatencymd25b54000e" x="49.469375" y="175.15347" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figrerankqualitylatencytext_10">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="42.469375" y="178.572767" transform="rotate(-0 42.469375 178.572767)">0.64</text>
+     </g>
+    </g>
+    <g id="figrerankqualitylatencyytick_4">
+     <g id="figrerankqualitylatencyline2d_19">
+      <path d="M 49.469375 148.151108 
+L 508.68 148.151108 
+" clip-path="url(#figrerankqualitylatencype50d4176b3)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figrerankqualitylatencyline2d_20">
+      <g>
+       <use xlink:href="#figrerankqualitylatencymd25b54000e" x="49.469375" y="148.151108" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figrerankqualitylatencytext_11">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="42.469375" y="151.570404" transform="rotate(-0 42.469375 151.570404)">0.66</text>
+     </g>
+    </g>
+    <g id="figrerankqualitylatencyytick_5">
+     <g id="figrerankqualitylatencyline2d_21">
+      <path d="M 49.469375 121.148745 
+L 508.68 121.148745 
+" clip-path="url(#figrerankqualitylatencype50d4176b3)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figrerankqualitylatencyline2d_22">
+      <g>
+       <use xlink:href="#figrerankqualitylatencymd25b54000e" x="49.469375" y="121.148745" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figrerankqualitylatencytext_12">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="42.469375" y="124.568042" transform="rotate(-0 42.469375 124.568042)">0.68</text>
+     </g>
+    </g>
+    <g id="figrerankqualitylatencyytick_6">
+     <g id="figrerankqualitylatencyline2d_23">
+      <path d="M 49.469375 94.146383 
+L 508.68 94.146383 
+" clip-path="url(#figrerankqualitylatencype50d4176b3)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figrerankqualitylatencyline2d_24">
+      <g>
+       <use xlink:href="#figrerankqualitylatencymd25b54000e" x="49.469375" y="94.146383" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figrerankqualitylatencytext_13">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="42.469375" y="97.56568" transform="rotate(-0 42.469375 97.56568)">0.70</text>
+     </g>
+    </g>
+    <g id="figrerankqualitylatencyytick_7">
+     <g id="figrerankqualitylatencyline2d_25">
+      <path d="M 49.469375 67.144021 
+L 508.68 67.144021 
+" clip-path="url(#figrerankqualitylatencype50d4176b3)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figrerankqualitylatencyline2d_26">
+      <g>
+       <use xlink:href="#figrerankqualitylatencymd25b54000e" x="49.469375" y="67.144021" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figrerankqualitylatencytext_14">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="42.469375" y="70.563318" transform="rotate(-0 42.469375 70.563318)">0.72</text>
+     </g>
+    </g>
+    <g id="figrerankqualitylatencyytick_8">
+     <g id="figrerankqualitylatencyline2d_27">
+      <path d="M 49.469375 40.141659 
+L 508.68 40.141659 
+" clip-path="url(#figrerankqualitylatencype50d4176b3)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figrerankqualitylatencyline2d_28">
+      <g>
+       <use xlink:href="#figrerankqualitylatencymd25b54000e" x="49.469375" y="40.141659" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figrerankqualitylatencytext_15">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="42.469375" y="43.560956" transform="rotate(-0 42.469375 43.560956)">0.74</text>
+     </g>
+    </g>
+    <g id="figrerankqualitylatencyytick_9">
+     <g id="figrerankqualitylatencyline2d_29">
+      <path d="M 49.469375 13.139297 
+L 508.68 13.139297 
+" clip-path="url(#figrerankqualitylatencype50d4176b3)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figrerankqualitylatencyline2d_30">
+      <g>
+       <use xlink:href="#figrerankqualitylatencymd25b54000e" x="49.469375" y="13.139297" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figrerankqualitylatencytext_16">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="42.469375" y="16.558594" transform="rotate(-0 42.469375 16.558594)">0.76</text>
+     </g>
+    </g>
+    <g id="figrerankqualitylatencytext_17">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="16.558594" y="127.899336" transform="rotate(-90 16.558594 127.899336)">NDCG@10</text>
+    </g>
+   </g>
+   <g id="figrerankqualitylatencyline2d_31">
+    <defs>
+     <path id="figrerankqualitylatencym42149e5aed" d="M 0 4 
+C 1.060812 4 2.078319 3.578535 2.828427 2.828427 
+C 3.578535 2.078319 4 1.060812 4 0 
+C 4 -1.060812 3.578535 -2.078319 2.828427 -2.828427 
+C 2.078319 -3.578535 1.060812 -4 0 -4 
+C -1.060812 -4 -2.078319 -3.578535 -2.828427 -2.828427 
+C -3.578535 -2.078319 -4 -1.060812 -4 0 
+C -4 1.060812 -3.578535 2.078319 -2.828427 2.828427 
+C -2.078319 3.578535 -1.060812 4 0 4 
+z
+" style="stroke: #ffffff; stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#figrerankqualitylatencype50d4176b3)">
+     <use xlink:href="#figrerankqualitylatencym42149e5aed" x="104.957116" y="198.434365" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="figrerankqualitylatencyline2d_32">
+    <g clip-path="url(#figrerankqualitylatencype50d4176b3)">
+     <use xlink:href="#figrerankqualitylatencym42149e5aed" x="84.361204" y="186.876445" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="figrerankqualitylatencyline2d_33">
+    <g clip-path="url(#figrerankqualitylatencype50d4176b3)">
+     <use xlink:href="#figrerankqualitylatencym42149e5aed" x="261.724876" y="87.464819" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="figrerankqualitylatencyline2d_34">
+    <g clip-path="url(#figrerankqualitylatencype50d4176b3)">
+     <use xlink:href="#figrerankqualitylatencym42149e5aed" x="388.681921" y="41.585018" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="figrerankqualitylatencyline2d_35">
+    <g clip-path="url(#figrerankqualitylatencype50d4176b3)">
+     <use xlink:href="#figrerankqualitylatencym42149e5aed" x="255.985913" y="83.174729" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="figrerankqualitylatencyline2d_36">
+    <g clip-path="url(#figrerankqualitylatencype50d4176b3)">
+     <use xlink:href="#figrerankqualitylatencym42149e5aed" x="272.971439" y="88.060533" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="figrerankqualitylatencyline2d_37">
+    <g clip-path="url(#figrerankqualitylatencype50d4176b3)">
+     <use xlink:href="#figrerankqualitylatencym42149e5aed" x="397.179766" y="45.15757" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="figrerankqualitylatencyline2d_38">
+    <g clip-path="url(#figrerankqualitylatencype50d4176b3)">
+     <use xlink:href="#figrerankqualitylatencym42149e5aed" x="430.373286" y="57.516323" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="figrerankqualitylatencypatch_3">
+    <path d="M 49.469375 242.659375 
+L 49.469375 13.139297 
+" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="figrerankqualitylatencypatch_4">
+    <path d="M 49.469375 242.659375 
+L 508.68 242.659375 
+" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="figrerankqualitylatencytext_18">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="113.957116" y="201.434365" transform="rotate(-0 113.957116 201.434365)">0.6B F16 · 6.7 GB</text>
+   </g>
+   <g id="figrerankqualitylatencytext_19">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="93.361204" y="189.876445" transform="rotate(-0 93.361204 189.876445)">bge-v2-m3 F16 · 4.3 GB</text>
+   </g>
+   <g id="figrerankqualitylatencytext_20">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #191919" x="261.724876" y="102.464819" transform="rotate(-0 261.724876 102.464819)">4B F16 · 13.8 GB</text>
+   </g>
+   <g id="figrerankqualitylatencytext_21">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #191919" x="388.681921" y="32.585018" transform="rotate(-0 388.681921 32.585018)">8B F16 · 20.5 GB</text>
+   </g>
+   <g id="figrerankqualitylatencytext_22">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #191919" x="255.985913" y="74.174729" transform="rotate(-0 255.985913 74.174729)">4B Q8_0 · 10.3 GB</text>
+   </g>
+   <g id="figrerankqualitylatencytext_23">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="281.971439" y="91.060533" transform="rotate(-0 281.971439 91.060533)">4B Q4_K_M · 8.6 GB</text>
+   </g>
+   <g id="figrerankqualitylatencytext_24">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="406.179766" y="48.15757" transform="rotate(-0 406.179766 48.15757)">8B Q8_0 · 13.9 GB</text>
+   </g>
+   <g id="figrerankqualitylatencytext_25">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #191919" x="430.373286" y="72.516323" transform="rotate(-0 430.373286 72.516323)">8B Q4_K_M · 10.8 GB</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="figrerankqualitylatencype50d4176b3">
+   <rect x="49.469375" y="13.139297" width="459.210625" height="229.520078"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption>Reranker quality against latency in QVAC Fabric, with the VRAM of the embedding and reranker services together.</figcaption></figure>
+<p>The 4B is clearly better than the 0.6B. The 8B adds 0.034 [+0.010, +0.058] over the 4B overall and takes 1.6 times as long. In Spanish alone the difference is inconclusive.</p>
+<p><strong>Model.</strong> Fixed: QVAC Fabric 6193b2e, F16.</p>
+<div class="scroll wide"><table><thead><tr><th class=name></th><th class=n>NDCG@10</th><th class=n>Spanish</th><th class=n>Difference [95% CI]</th><th>Verdict</th><th class=n>Spanish difference</th><th class=n>Pearson vs ref.</th><th class=n>1 request p50 / p95 (ms)</th><th class=n>2 clients p95 (s)</th><th class=n>8 clients p95 (s)</th><th class=n>Searches/s (8)</th><th class=n>Searches/Wh (8)</th><th class=n>VRAM, both services (GB)</th></tr></thead><tbody><tr><td class=name>Qwen3-Reranker-0.6B (ref.)</td><td class=n>0.623</td><td class=n>0.760</td><td class=n></td><td></td><td class=n></td><td class=n>—</td><td class=n>139 / 158</td><td class=n>0.28</td><td class=n>1.09</td><td class=n>7.53</td><td class=n>96</td><td class=n>6.7</td></tr><tr><td class=name>bge-reranker-v2-m3</td><td class=n>0.631</td><td class=n>0.644</td><td class=n>+0.009 [-0.022, +0.040]</td><td>inconclusive</td><td class=n>-0.116 [-0.194, -0.037]</td><td class=n>0.6165</td><td class=n>87 / 103</td><td class=n>0.18</td><td class=n>0.73</td><td class=n>11.46</td><td class=n>157</td><td class=n>4.3</td></tr><tr><td class=name>Qwen3-Reranker-4B</td><td class=n>0.705</td><td class=n>0.864</td><td class=n>+0.082 [+0.052, +0.113]</td><td>better</td><td class=n>+0.104 [+0.035, +0.174]</td><td class=n>0.6732</td><td class=n>532 / 598</td><td class=n>1.15</td><td class=n>4.40</td><td class=n>1.88</td><td class=n>24</td><td class=n>13.8</td></tr><tr><td class=name>Qwen3-Reranker-8B</td><td class=n>0.739</td><td class=n>0.840</td><td class=n>+0.116 [+0.088, +0.145]</td><td>better</td><td class=n>+0.079 [+0.003, +0.155]</td><td class=n>0.7072</td><td class=n>849 / 963</td><td class=n>1.84</td><td class=n>7.00</td><td class=n>1.18</td><td class=n>15</td><td class=n>20.5</td></tr></tbody></table></div>
+<h3 id="engines">Engines</h3>
+<p>Ranking quality is equivalent in the three engines. Fabric is the slowest of the three, with one client and with several.</p>
+<figure role="img" aria-label="Rerank latency (p95) as clients are added, by engine. Lower is better."><svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 518.4 230.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.7+dfsg1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figrerankconcurrencyfigure_1">
+  <g id="figrerankconcurrencypatch_1">
+   <path d="M 0 230.4 
+L 518.4 230.4 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="figrerankconcurrencyaxes_1">
+   <g id="figrerankconcurrencypatch_2">
+    <path d="M 43.743125 192.259375 
+L 264.988437 192.259375 
+L 264.988437 22.558594 
+L 43.743125 22.558594 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="figrerankconcurrencymatplotlib.axis_1">
+    <g id="figrerankconcurrencyxtick_1">
+     <g id="figrerankconcurrencyline2d_1">
+      <defs>
+       <path id="figrerankconcurrencymbb29495691" d="M 0 0 
+L 0 3.5 
+" style="stroke: #666666; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#figrerankconcurrencymbb29495691" x="55.542875" y="192.259375" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figrerankconcurrencytext_1">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="55.542875" y="206.097969" transform="rotate(-0 55.542875 206.097969)">1</text>
+     </g>
+    </g>
+    <g id="figrerankconcurrencyxtick_2">
+     <g id="figrerankconcurrencyline2d_2">
+      <g>
+       <use xlink:href="#figrerankconcurrencymbb29495691" x="114.541625" y="192.259375" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figrerankconcurrencytext_2">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="114.541625" y="206.097969" transform="rotate(-0 114.541625 206.097969)">2</text>
+     </g>
+    </g>
+    <g id="figrerankconcurrencyxtick_3">
+     <g id="figrerankconcurrencyline2d_3">
+      <g>
+       <use xlink:href="#figrerankconcurrencymbb29495691" x="173.540375" y="192.259375" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figrerankconcurrencytext_3">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="173.540375" y="206.097969" transform="rotate(-0 173.540375 206.097969)">4</text>
+     </g>
+    </g>
+    <g id="figrerankconcurrencyxtick_4">
+     <g id="figrerankconcurrencyline2d_4">
+      <g>
+       <use xlink:href="#figrerankconcurrencymbb29495691" x="232.539125" y="192.259375" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figrerankconcurrencytext_4">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="232.539125" y="206.097969" transform="rotate(-0 232.539125 206.097969)">8</text>
+     </g>
+    </g>
+    <g id="figrerankconcurrencytext_5">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="154.365781" y="218.808281" transform="rotate(-0 154.365781 218.808281)">Clients at the same time</text>
+    </g>
+   </g>
+   <g id="figrerankconcurrencymatplotlib.axis_2">
+    <g id="figrerankconcurrencyytick_1">
+     <g id="figrerankconcurrencyline2d_5">
+      <path d="M 43.743125 192.259375 
+L 264.988437 192.259375 
+" clip-path="url(#figrerankconcurrencyp2ebaf077b0)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figrerankconcurrencyline2d_6">
+      <defs>
+       <path id="figrerankconcurrencymd25b54000e" d="M 0 0 
+L -3.5 0 
+" style="stroke: #666666; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#figrerankconcurrencymd25b54000e" x="43.743125" y="192.259375" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figrerankconcurrencytext_6">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="36.743125" y="195.678672" transform="rotate(-0 36.743125 195.678672)">0.0</text>
+     </g>
+    </g>
+    <g id="figrerankconcurrencyytick_2">
+     <g id="figrerankconcurrencyline2d_7">
+      <path d="M 43.743125 162.588438 
+L 264.988437 162.588438 
+" clip-path="url(#figrerankconcurrencyp2ebaf077b0)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figrerankconcurrencyline2d_8">
+      <g>
+       <use xlink:href="#figrerankconcurrencymd25b54000e" x="43.743125" y="162.588438" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figrerankconcurrencytext_7">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="36.743125" y="166.007735" transform="rotate(-0 36.743125 166.007735)">0.2</text>
+     </g>
+    </g>
+    <g id="figrerankconcurrencyytick_3">
+     <g id="figrerankconcurrencyline2d_9">
+      <path d="M 43.743125 132.917501 
+L 264.988437 132.917501 
+" clip-path="url(#figrerankconcurrencyp2ebaf077b0)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figrerankconcurrencyline2d_10">
+      <g>
+       <use xlink:href="#figrerankconcurrencymd25b54000e" x="43.743125" y="132.917501" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figrerankconcurrencytext_8">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="36.743125" y="136.336798" transform="rotate(-0 36.743125 136.336798)">0.4</text>
+     </g>
+    </g>
+    <g id="figrerankconcurrencyytick_4">
+     <g id="figrerankconcurrencyline2d_11">
+      <path d="M 43.743125 103.246564 
+L 264.988437 103.246564 
+" clip-path="url(#figrerankconcurrencyp2ebaf077b0)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figrerankconcurrencyline2d_12">
+      <g>
+       <use xlink:href="#figrerankconcurrencymd25b54000e" x="43.743125" y="103.246564" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figrerankconcurrencytext_9">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="36.743125" y="106.665861" transform="rotate(-0 36.743125 106.665861)">0.6</text>
+     </g>
+    </g>
+    <g id="figrerankconcurrencyytick_5">
+     <g id="figrerankconcurrencyline2d_13">
+      <path d="M 43.743125 73.575627 
+L 264.988437 73.575627 
+" clip-path="url(#figrerankconcurrencyp2ebaf077b0)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figrerankconcurrencyline2d_14">
+      <g>
+       <use xlink:href="#figrerankconcurrencymd25b54000e" x="43.743125" y="73.575627" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figrerankconcurrencytext_10">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="36.743125" y="76.994924" transform="rotate(-0 36.743125 76.994924)">0.8</text>
+     </g>
+    </g>
+    <g id="figrerankconcurrencyytick_6">
+     <g id="figrerankconcurrencyline2d_15">
+      <path d="M 43.743125 43.90469 
+L 264.988437 43.90469 
+" clip-path="url(#figrerankconcurrencyp2ebaf077b0)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figrerankconcurrencyline2d_16">
+      <g>
+       <use xlink:href="#figrerankconcurrencymd25b54000e" x="43.743125" y="43.90469" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figrerankconcurrencytext_11">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="36.743125" y="47.323987" transform="rotate(-0 36.743125 47.323987)">1.0</text>
+     </g>
+    </g>
+    <g id="figrerankconcurrencytext_12">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="16.558594" y="107.408984" transform="rotate(-90 16.558594 107.408984)">Rerank latency, p95 (s)</text>
+    </g>
+   </g>
+   <g id="figrerankconcurrencyline2d_17">
+    <path d="M 55.542875 174.946738 
+L 114.541625 169.233316 
+L 173.540375 152.607357 
+L 232.539125 114.958277 
+" clip-path="url(#figrerankconcurrencyp2ebaf077b0)" style="fill: none; stroke: #f47230; stroke-width: 2; stroke-linecap: square"/>
+    <defs>
+     <path id="figrerankconcurrencymcbdaef5a64" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #ffffff"/>
+    </defs>
+    <g clip-path="url(#figrerankconcurrencyp2ebaf077b0)">
+     <use xlink:href="#figrerankconcurrencymcbdaef5a64" x="55.542875" y="174.946738" style="fill: #f47230; stroke: #ffffff"/>
+     <use xlink:href="#figrerankconcurrencymcbdaef5a64" x="114.541625" y="169.233316" style="fill: #f47230; stroke: #ffffff"/>
+     <use xlink:href="#figrerankconcurrencymcbdaef5a64" x="173.540375" y="152.607357" style="fill: #f47230; stroke: #ffffff"/>
+     <use xlink:href="#figrerankconcurrencymcbdaef5a64" x="232.539125" y="114.958277" style="fill: #f47230; stroke: #ffffff"/>
+    </g>
+   </g>
+   <g id="figrerankconcurrencyline2d_18">
+    <path d="M 55.542875 173.050937 
+L 114.541625 166.889656 
+L 173.540375 135.506471 
+L 232.539125 77.450917 
+" clip-path="url(#figrerankconcurrencyp2ebaf077b0)" style="fill: none; stroke: #00b894; stroke-width: 2; stroke-linecap: square"/>
+    <defs>
+     <path id="figrerankconcurrencymc7a7baef0a" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #ffffff"/>
+    </defs>
+    <g clip-path="url(#figrerankconcurrencyp2ebaf077b0)">
+     <use xlink:href="#figrerankconcurrencymc7a7baef0a" x="55.542875" y="173.050937" style="fill: #00b894; stroke: #ffffff"/>
+     <use xlink:href="#figrerankconcurrencymc7a7baef0a" x="114.541625" y="166.889656" style="fill: #00b894; stroke: #ffffff"/>
+     <use xlink:href="#figrerankconcurrencymc7a7baef0a" x="173.540375" y="135.506471" style="fill: #00b894; stroke: #ffffff"/>
+     <use xlink:href="#figrerankconcurrencymc7a7baef0a" x="232.539125" y="77.450917" style="fill: #00b894; stroke: #ffffff"/>
+    </g>
+   </g>
+   <g id="figrerankconcurrencyline2d_19">
+    <path d="M 55.542875 168.886287 
+L 114.541625 151.301026 
+L 173.540375 111.033436 
+L 232.539125 29.815172 
+" clip-path="url(#figrerankconcurrencyp2ebaf077b0)" style="fill: none; stroke: #257de0; stroke-width: 2; stroke-linecap: square"/>
+    <defs>
+     <path id="figrerankconcurrencymc076f8ffce" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #ffffff"/>
+    </defs>
+    <g clip-path="url(#figrerankconcurrencyp2ebaf077b0)">
+     <use xlink:href="#figrerankconcurrencymc076f8ffce" x="55.542875" y="168.886287" style="fill: #257de0; stroke: #ffffff"/>
+     <use xlink:href="#figrerankconcurrencymc076f8ffce" x="114.541625" y="151.301026" style="fill: #257de0; stroke: #ffffff"/>
+     <use xlink:href="#figrerankconcurrencymc076f8ffce" x="173.540375" y="111.033436" style="fill: #257de0; stroke: #ffffff"/>
+     <use xlink:href="#figrerankconcurrencymc076f8ffce" x="232.539125" y="29.815172" style="fill: #257de0; stroke: #ffffff"/>
+    </g>
+   </g>
+   <g id="figrerankconcurrencypatch_3">
+    <path d="M 43.743125 192.259375 
+L 43.743125 22.558594 
+" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="figrerankconcurrencypatch_4">
+    <path d="M 43.743125 192.259375 
+L 264.988437 192.259375 
+" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="figrerankconcurrencytext_13">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="239.539125" y="117.958277" transform="rotate(-0 239.539125 117.958277)">0.52</text>
+   </g>
+   <g id="figrerankconcurrencytext_14">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="239.539125" y="80.450917" transform="rotate(-0 239.539125 80.450917)">0.77</text>
+   </g>
+   <g id="figrerankconcurrencytext_15">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="239.539125" y="32.815172" transform="rotate(-0 239.539125 32.815172)">1.09</text>
+   </g>
+   <g id="figrerankconcurrencytext_16">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="43.743125" y="16.558594" transform="rotate(-0 43.743125 16.558594)">Qwen3-Reranker-0.6B</text>
+   </g>
+   <g id="figrerankconcurrencylegend_1">
+    <g id="figrerankconcurrencyline2d_20">
+     <path d="M 50.943125 33.037344 
+L 58.943125 33.037344 
+L 66.943125 33.037344 
+" style="fill: none; stroke: #f47230; stroke-width: 2; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#figrerankconcurrencymcbdaef5a64" x="58.943125" y="33.037344" style="fill: #f47230; stroke: #ffffff"/>
+     </g>
+    </g>
+    <g id="figrerankconcurrencytext_17">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="73.343125" y="35.837344" transform="rotate(-0 73.343125 35.837344)">vLLM</text>
+    </g>
+    <g id="figrerankconcurrencyline2d_21">
+     <path d="M 50.943125 44.779844 
+L 58.943125 44.779844 
+L 66.943125 44.779844 
+" style="fill: none; stroke: #00b894; stroke-width: 2; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#figrerankconcurrencymc7a7baef0a" x="58.943125" y="44.779844" style="fill: #00b894; stroke: #ffffff"/>
+     </g>
+    </g>
+    <g id="figrerankconcurrencytext_18">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="73.343125" y="47.579844" transform="rotate(-0 73.343125 47.579844)">SGLang</text>
+    </g>
+    <g id="figrerankconcurrencyline2d_22">
+     <path d="M 50.943125 56.522344 
+L 58.943125 56.522344 
+L 66.943125 56.522344 
+" style="fill: none; stroke: #257de0; stroke-width: 2; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#figrerankconcurrencymc076f8ffce" x="58.943125" y="56.522344" style="fill: #257de0; stroke: #ffffff"/>
+     </g>
+    </g>
+    <g id="figrerankconcurrencytext_19">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="73.343125" y="59.322344" transform="rotate(-0 73.343125 59.322344)">QVAC Fabric</text>
+    </g>
+   </g>
+  </g>
+  <g id="figrerankconcurrencyaxes_2">
+   <g id="figrerankconcurrencypatch_5">
+    <path d="M 287.434687 192.259375 
+L 508.68 192.259375 
+L 508.68 22.558594 
+L 287.434687 22.558594 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="figrerankconcurrencymatplotlib.axis_3">
+    <g id="figrerankconcurrencyxtick_5">
+     <g id="figrerankconcurrencyline2d_23">
+      <g>
+       <use xlink:href="#figrerankconcurrencymbb29495691" x="299.234437" y="192.259375" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figrerankconcurrencytext_20">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="299.234437" y="206.097969" transform="rotate(-0 299.234437 206.097969)">1</text>
+     </g>
+    </g>
+    <g id="figrerankconcurrencyxtick_6">
+     <g id="figrerankconcurrencyline2d_24">
+      <g>
+       <use xlink:href="#figrerankconcurrencymbb29495691" x="358.233187" y="192.259375" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figrerankconcurrencytext_21">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="358.233187" y="206.097969" transform="rotate(-0 358.233187 206.097969)">2</text>
+     </g>
+    </g>
+    <g id="figrerankconcurrencyxtick_7">
+     <g id="figrerankconcurrencyline2d_25">
+      <g>
+       <use xlink:href="#figrerankconcurrencymbb29495691" x="417.231937" y="192.259375" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figrerankconcurrencytext_22">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="417.231937" y="206.097969" transform="rotate(-0 417.231937 206.097969)">4</text>
+     </g>
+    </g>
+    <g id="figrerankconcurrencyxtick_8">
+     <g id="figrerankconcurrencyline2d_26">
+      <g>
+       <use xlink:href="#figrerankconcurrencymbb29495691" x="476.230687" y="192.259375" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figrerankconcurrencytext_23">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="476.230687" y="206.097969" transform="rotate(-0 476.230687 206.097969)">8</text>
+     </g>
+    </g>
+    <g id="figrerankconcurrencytext_24">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="398.057344" y="218.808281" transform="rotate(-0 398.057344 218.808281)">Clients at the same time</text>
+    </g>
+   </g>
+   <g id="figrerankconcurrencymatplotlib.axis_4">
+    <g id="figrerankconcurrencyytick_7">
+     <g id="figrerankconcurrencyline2d_27">
+      <path d="M 287.434687 192.259375 
+L 508.68 192.259375 
+" clip-path="url(#figrerankconcurrencyp7732b98592)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figrerankconcurrencyline2d_28">
+      <g>
+       <use xlink:href="#figrerankconcurrencymd25b54000e" x="287.434687" y="192.259375" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figrerankconcurrencytext_25">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="280.434687" y="195.678672" transform="rotate(-0 280.434687 195.678672)">0</text>
+     </g>
+    </g>
+    <g id="figrerankconcurrencyytick_8">
+     <g id="figrerankconcurrencyline2d_29">
+      <path d="M 287.434687 155.384092 
+L 508.68 155.384092 
+" clip-path="url(#figrerankconcurrencyp7732b98592)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figrerankconcurrencyline2d_30">
+      <g>
+       <use xlink:href="#figrerankconcurrencymd25b54000e" x="287.434687" y="155.384092" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figrerankconcurrencytext_26">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="280.434687" y="158.803389" transform="rotate(-0 280.434687 158.803389)">1</text>
+     </g>
+    </g>
+    <g id="figrerankconcurrencyytick_9">
+     <g id="figrerankconcurrencyline2d_31">
+      <path d="M 287.434687 118.508809 
+L 508.68 118.508809 
+" clip-path="url(#figrerankconcurrencyp7732b98592)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figrerankconcurrencyline2d_32">
+      <g>
+       <use xlink:href="#figrerankconcurrencymd25b54000e" x="287.434687" y="118.508809" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figrerankconcurrencytext_27">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="280.434687" y="121.928105" transform="rotate(-0 280.434687 121.928105)">2</text>
+     </g>
+    </g>
+    <g id="figrerankconcurrencyytick_10">
+     <g id="figrerankconcurrencyline2d_33">
+      <path d="M 287.434687 81.633525 
+L 508.68 81.633525 
+" clip-path="url(#figrerankconcurrencyp7732b98592)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figrerankconcurrencyline2d_34">
+      <g>
+       <use xlink:href="#figrerankconcurrencymd25b54000e" x="287.434687" y="81.633525" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figrerankconcurrencytext_28">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="280.434687" y="85.052822" transform="rotate(-0 280.434687 85.052822)">3</text>
+     </g>
+    </g>
+    <g id="figrerankconcurrencyytick_11">
+     <g id="figrerankconcurrencyline2d_35">
+      <path d="M 287.434687 44.758242 
+L 508.68 44.758242 
+" clip-path="url(#figrerankconcurrencyp7732b98592)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="figrerankconcurrencyline2d_36">
+      <g>
+       <use xlink:href="#figrerankconcurrencymd25b54000e" x="287.434687" y="44.758242" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="figrerankconcurrencytext_29">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="280.434687" y="48.177539" transform="rotate(-0 280.434687 48.177539)">4</text>
+     </g>
+    </g>
+   </g>
+   <g id="figrerankconcurrencyline2d_37">
+    <path d="M 299.234437 176.566967 
+L 358.233187 166.004009 
+L 417.231937 136.247745 
+L 476.230687 88.567259 
+" clip-path="url(#figrerankconcurrencyp7732b98592)" style="fill: none; stroke: #f47230; stroke-width: 2; stroke-linecap: square"/>
+    <g clip-path="url(#figrerankconcurrencyp7732b98592)">
+     <use xlink:href="#figrerankconcurrencymcbdaef5a64" x="299.234437" y="176.566967" style="fill: #f47230; stroke: #ffffff"/>
+     <use xlink:href="#figrerankconcurrencymcbdaef5a64" x="358.233187" y="166.004009" style="fill: #f47230; stroke: #ffffff"/>
+     <use xlink:href="#figrerankconcurrencymcbdaef5a64" x="417.231937" y="136.247745" style="fill: #f47230; stroke: #ffffff"/>
+     <use xlink:href="#figrerankconcurrencymcbdaef5a64" x="476.230687" y="88.567259" style="fill: #f47230; stroke: #ffffff"/>
+    </g>
+   </g>
+   <g id="figrerankconcurrencyline2d_38">
+    <path d="M 299.234437 173.700115 
+L 358.233187 159.507471 
+L 417.231937 126.811952 
+L 476.230687 65.089366 
+" clip-path="url(#figrerankconcurrencyp7732b98592)" style="fill: none; stroke: #00b894; stroke-width: 2; stroke-linecap: square"/>
+    <g clip-path="url(#figrerankconcurrencyp7732b98592)">
+     <use xlink:href="#figrerankconcurrencymc7a7baef0a" x="299.234437" y="173.700115" style="fill: #00b894; stroke: #ffffff"/>
+     <use xlink:href="#figrerankconcurrencymc7a7baef0a" x="358.233187" y="159.507471" style="fill: #00b894; stroke: #ffffff"/>
+     <use xlink:href="#figrerankconcurrencymc7a7baef0a" x="417.231937" y="126.811952" style="fill: #00b894; stroke: #ffffff"/>
+     <use xlink:href="#figrerankconcurrencymc7a7baef0a" x="476.230687" y="65.089366" style="fill: #00b894; stroke: #ffffff"/>
+    </g>
+   </g>
+   <g id="figrerankconcurrencyline2d_39">
+    <path d="M 299.234437 170.220408 
+L 358.233187 149.965406 
+L 417.231937 109.19772 
+L 476.230687 29.892326 
+" clip-path="url(#figrerankconcurrencyp7732b98592)" style="fill: none; stroke: #257de0; stroke-width: 2; stroke-linecap: square"/>
+    <g clip-path="url(#figrerankconcurrencyp7732b98592)">
+     <use xlink:href="#figrerankconcurrencymc076f8ffce" x="299.234437" y="170.220408" style="fill: #257de0; stroke: #ffffff"/>
+     <use xlink:href="#figrerankconcurrencymc076f8ffce" x="358.233187" y="149.965406" style="fill: #257de0; stroke: #ffffff"/>
+     <use xlink:href="#figrerankconcurrencymc076f8ffce" x="417.231937" y="109.19772" style="fill: #257de0; stroke: #ffffff"/>
+     <use xlink:href="#figrerankconcurrencymc076f8ffce" x="476.230687" y="29.892326" style="fill: #257de0; stroke: #ffffff"/>
+    </g>
+   </g>
+   <g id="figrerankconcurrencypatch_6">
+    <path d="M 287.434687 192.259375 
+L 287.434687 22.558594 
+" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="figrerankconcurrencypatch_7">
+    <path d="M 287.434687 192.259375 
+L 508.68 192.259375 
+" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="figrerankconcurrencytext_30">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="483.230687" y="91.567259" transform="rotate(-0 483.230687 91.567259)">2.81</text>
+   </g>
+   <g id="figrerankconcurrencytext_31">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="483.230687" y="68.089366" transform="rotate(-0 483.230687 68.089366)">3.45</text>
+   </g>
+   <g id="figrerankconcurrencytext_32">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="483.230687" y="32.892326" transform="rotate(-0 483.230687 32.892326)">4.40</text>
+   </g>
+   <g id="figrerankconcurrencytext_33">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="287.434687" y="16.558594" transform="rotate(-0 287.434687 16.558594)">Qwen3-Reranker-4B</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="figrerankconcurrencyp2ebaf077b0">
+   <rect x="43.743125" y="22.558594" width="221.245312" height="169.700781"/>
+  </clipPath>
+  <clipPath id="figrerankconcurrencyp7732b98592">
+   <rect x="287.434687" y="22.558594" width="221.245312" height="169.700781"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption>Rerank latency (p95) as clients are added, by engine. Lower is better.</figcaption></figure>
+<p><strong>Engine.</strong> Fixed: Qwen3-Reranker-0.6B, 16-bit.</p>
+<div class="scroll wide"><table><thead><tr><th class=name></th><th class=n>NDCG@10</th><th class=n>Spanish</th><th class=n>Difference [95% CI]</th><th>Verdict</th><th class=n>Spanish difference</th><th class=n>Pearson vs ref.</th><th class=n>1 request p50 / p95 (ms)</th><th class=n>2 clients p95 (s)</th><th class=n>8 clients p95 (s)</th><th class=n>Searches/s (8)</th><th class=n>Searches/Wh (8)</th><th class=n>VRAM, both services (GB)</th></tr></thead><tbody><tr><td class=name>vLLM 0.31.0 (ref.)</td><td class=n>0.625</td><td class=n>0.757</td><td class=n></td><td></td><td class=n></td><td class=n>—</td><td class=n>110 / 115</td><td class=n>0.16</td><td class=n>0.52</td><td class=n>15.24</td><td class=n>194</td><td class=n>5.7</td></tr><tr><td class=name>SGLang 999a6fa</td><td class=n>0.625</td><td class=n>0.772</td><td class=n>+0.000 [-0.008, +0.008]</td><td>equivalent</td><td class=n>+0.015 [-0.007, +0.039]</td><td class=n>0.9996</td><td class=n>116 / 126</td><td class=n>0.17</td><td class=n>0.77</td><td class=n>10.27</td><td class=n>138</td><td class=n>7.9</td></tr><tr><td class=name>QVAC Fabric 6193b2e</td><td class=n>0.623</td><td class=n>0.760</td><td class=n>-0.002 [-0.008, +0.004]</td><td>equivalent</td><td class=n>+0.003 [-0.017, +0.024]</td><td class=n>0.9996</td><td class=n>139 / 158</td><td class=n>0.28</td><td class=n>1.09</td><td class=n>7.53</td><td class=n>96</td><td class=n>6.7</td></tr></tbody></table></div>
+<p><strong>Engine.</strong> Fixed: Qwen3-Reranker-4B, 16-bit.</p>
+<div class="scroll wide"><table><thead><tr><th class=name></th><th class=n>NDCG@10</th><th class=n>Spanish</th><th class=n>Difference [95% CI]</th><th>Verdict</th><th class=n>Spanish difference</th><th class=n>Pearson vs ref.</th><th class=n>1 request p50 / p95 (ms)</th><th class=n>2 clients p95 (s)</th><th class=n>8 clients p95 (s)</th><th class=n>Searches/s (8)</th><th class=n>Searches/Wh (8)</th><th class=n>VRAM, both services (GB)</th></tr></thead><tbody><tr><td class=name>vLLM 0.31.0 (ref.)</td><td class=n>0.702</td><td class=n>0.865</td><td class=n></td><td></td><td class=n></td><td class=n>—</td><td class=n>369 / 428</td><td class=n>0.71</td><td class=n>2.81</td><td class=n>2.97</td><td class=n>37</td><td class=n>14.0</td></tr><tr><td class=name>SGLang 999a6fa</td><td class=n>0.703</td><td class=n>0.869</td><td class=n>+0.001 [-0.006, +0.009]</td><td>equivalent</td><td class=n>+0.003 [-0.006, +0.016]</td><td class=n>0.9995</td><td class=n>426 / 522</td><td class=n>0.89</td><td class=n>3.45</td><td class=n>2.41</td><td class=n>30</td><td class=n>14.8</td></tr><tr><td class=name>QVAC Fabric 6193b2e</td><td class=n>0.705</td><td class=n>0.864</td><td class=n>+0.003 [-0.002, +0.009]</td><td>equivalent</td><td class=n>-0.001 [-0.016, +0.015]</td><td class=n>0.9997</td><td class=n>532 / 598</td><td class=n>1.15</td><td class=n>4.40</td><td class=n>1.88</td><td class=n>24</td><td class=n>13.8</td></tr></tbody></table></div>
+<p>Raising <code>-np</code> did not close the gap: with the 0.6B Q8_0, going from 4 to 16 slots took searches per second with 8 clients from 7.4 to 8.0. We did not tune any engine beyond the options listed below.</p>
+<h3 id="quantization">Quantization</h3>
+<p>Q8_0 gives the F16 quality with 3.5 GB less for the 4B and 6.6 GB less for the 8B. Q4_K_M saves more memory, but it is not faster on this card.</p>
+<p><strong>Quantization.</strong> Fixed: Qwen3-Reranker-4B, QVAC Fabric.</p>
+<div class="scroll wide"><table><thead><tr><th class=name></th><th class=n>NDCG@10</th><th class=n>Spanish</th><th class=n>Difference [95% CI]</th><th>Verdict</th><th class=n>Spanish difference</th><th class=n>Pearson vs ref.</th><th class=n>1 request p50 / p95 (ms)</th><th class=n>2 clients p95 (s)</th><th class=n>8 clients p95 (s)</th><th class=n>Searches/s (8)</th><th class=n>Searches/Wh (8)</th><th class=n>VRAM, both services (GB)</th></tr></thead><tbody><tr><td class=name>F16 (ref.)</td><td class=n>0.705</td><td class=n>0.864</td><td class=n></td><td></td><td class=n></td><td class=n>—</td><td class=n>532 / 598</td><td class=n>1.15</td><td class=n>4.40</td><td class=n>1.88</td><td class=n>24</td><td class=n>13.8</td></tr><tr><td class=name>Q8_0</td><td class=n>0.708</td><td class=n>0.881</td><td class=n>+0.003 [-0.005, +0.011]</td><td>equivalent</td><td class=n>+0.017 [+0.001, +0.037]</td><td class=n>0.9991</td><td class=n>517 / 584</td><td class=n>1.12</td><td class=n>4.30</td><td class=n>1.93</td><td class=n>24</td><td class=n>10.3</td></tr><tr><td class=name>Q4_K_M</td><td class=n>0.705</td><td class=n>0.854</td><td class=n>-0.000 [-0.017, +0.016]</td><td>equivalent</td><td class=n>-0.010 [-0.039, +0.019]</td><td class=n>0.9699</td><td class=n>560 / 632</td><td class=n>1.21</td><td class=n>4.64</td><td class=n>1.79</td><td class=n>23</td><td class=n>8.6</td></tr></tbody></table></div>
+<p><strong>Quantization.</strong> Fixed: Qwen3-Reranker-8B, QVAC Fabric.</p>
+<div class="scroll wide"><table><thead><tr><th class=name></th><th class=n>NDCG@10</th><th class=n>Spanish</th><th class=n>Difference [95% CI]</th><th>Verdict</th><th class=n>Spanish difference</th><th class=n>Pearson vs ref.</th><th class=n>1 request p50 / p95 (ms)</th><th class=n>2 clients p95 (s)</th><th class=n>8 clients p95 (s)</th><th class=n>Searches/s (8)</th><th class=n>Searches/Wh (8)</th><th class=n>VRAM, both services (GB)</th></tr></thead><tbody><tr><td class=name>F16 (ref.)</td><td class=n>0.739</td><td class=n>0.840</td><td class=n></td><td></td><td class=n></td><td class=n>—</td><td class=n>849 / 963</td><td class=n>1.84</td><td class=n>7.00</td><td class=n>1.18</td><td class=n>15</td><td class=n>20.5</td></tr><tr><td class=name>Q8_0</td><td class=n>0.736</td><td class=n>0.838</td><td class=n>-0.003 [-0.008, +0.002]</td><td>equivalent</td><td class=n>-0.002 [-0.007, +0.004]</td><td class=n>0.9993</td><td class=n>871 / 973</td><td class=n>1.88</td><td class=n>7.27</td><td class=n>1.14</td><td class=n>14</td><td class=n>13.9</td></tr><tr><td class=name>Q4_K_M</td><td class=n>0.727</td><td class=n>0.847</td><td class=n>-0.012 [-0.024, +0.001]</td><td>inconclusive</td><td class=n>+0.007 [-0.021, +0.036]</td><td class=n>0.9425</td><td class=n>954 / 1053</td><td class=n>2.05</td><td class=n>7.88</td><td class=n>1.05</td><td class=n>13</td><td class=n>10.8</td></tr></tbody></table></div>
+<h3 id="the-instruction-inside-the-template">The instruction inside the template</h3>
+<p>Qwen3 rerankers take a task instruction. <code>llama-server</code> reads it from the GGUF template, so we wrote a copy of the file with an instruction for our task, in Spanish.</p>
+<p><strong>Instruction.</strong> Fixed: Qwen3-Reranker-0.6B Q8_0, QVAC Fabric.</p>
+<div class="scroll wide"><table><thead><tr><th class=name></th><th class=n>NDCG@10</th><th class=n>Spanish</th><th class=n>Difference [95% CI]</th><th>Verdict</th><th class=n>Spanish difference</th><th class=n>Pearson vs ref.</th><th class=n>1 request p50 / p95 (ms)</th></tr></thead><tbody><tr><td class=name>GGUF default (English) (ref.)</td><td class=n>0.598</td><td class=n>0.694</td><td class=n></td><td></td><td class=n></td><td class=n>—</td><td class=n>136 / 151</td></tr><tr><td class=name>task instruction (Spanish)</td><td class=n>0.625</td><td class=n>0.753</td><td class=n>+0.027 [+0.001, +0.053]</td><td>better</td><td class=n>+0.058 [-0.009, +0.123]</td><td class=n>0.7721</td><td class=n>141 / 154</td></tr></tbody></table></div>
+<p><strong>Instruction.</strong> Fixed: Qwen3-Reranker-4B F16, QVAC Fabric.</p>
+<div class="scroll wide"><table><thead><tr><th class=name></th><th class=n>NDCG@10</th><th class=n>Spanish</th><th class=n>Difference [95% CI]</th><th>Verdict</th><th class=n>Spanish difference</th><th class=n>Pearson vs ref.</th><th class=n>1 request p50 / p95 (ms)</th></tr></thead><tbody><tr><td class=name>GGUF default (English) (ref.)</td><td class=n>0.588</td><td class=n>0.843</td><td class=n></td><td></td><td class=n></td><td class=n>—</td><td class=n>501 / 567</td></tr><tr><td class=name>task instruction (Spanish)</td><td class=n>0.705</td><td class=n>0.864</td><td class=n>+0.117 [+0.087, +0.147]</td><td>better</td><td class=n>+0.021 [-0.040, +0.083]</td><td class=n>0.6906</td><td class=n>532 / 598</td></tr></tbody></table></div>
+<p>This is the largest effect we measured that does not come from a bigger model. With the 4B, most of the gain is in the English questions; in Spanish alone it is inconclusive. We compared two whole instructions, so we cannot separate the effect of the language from the effect of naming the task.</p>
+<h2 id="live-speech-to-text">Live speech to text</h2>
+<p>Audio is sent at the pace of real speech through the same WebSocket proxy that the app uses. <em>Final text</em> is the time from the end of the audio to the final transcript. <em>Words rewritten</em> counts words already on screen that later change or disappear.</p>
+<p>No model is clearly more accurate than the others with 60 phrases. They differ in how the text behaves on screen: Voxtral never rewrites a word, but its first word appears 0.8 s later than with Qwen3-ASR.</p>
+<p><strong>System, clean.</strong> Fixed: each model in the engine we could run it in.</p>
+<div class="scroll wide"><table><thead><tr><th class=name></th><th class=n>WER %</th><th class=n>Difference, points [95% CI]</th><th>Verdict</th><th class=n>First text p50 (s)</th><th class=n>Final text p50 / p95 (s)</th><th class=n>Words rewritten per phrase</th><th class=n>Failed</th><th class=n>VRAM (GB)</th><th class=n>W mean</th></tr></thead><tbody><tr><td class=name>Qwen3-ASR 1.7B, vLLM (ref.)</td><td class=n>4.3</td><td class=n></td><td></td><td class=n>1.70</td><td class=n>0.31 / 0.42</td><td class=n>1.7</td><td class=n>0/60</td><td class=n>7.6</td><td class=n>139</td></tr><tr><td class=name>Whisper large-v3-turbo F16, @qvac/asr-ggml</td><td class=n>3.4</td><td class=n>-0.8 [-2.2, +0.3]</td><td>inconclusive</td><td class=n>1.83</td><td class=n>0.29 / 0.50</td><td class=n>6.4</td><td class=n>0/60</td><td class=n>4.0</td><td class=n>186</td></tr><tr><td class=name>Voxtral 4B, vLLM</td><td class=n>3.4</td><td class=n>-0.8 [-2.2, +0.4]</td><td>inconclusive</td><td class=n>2.36</td><td class=n>0.91 / 0.92</td><td class=n>0.0</td><td class=n>0/60</td><td class=n>16.1</td><td class=n>150</td></tr><tr><td class=name>Voxtral 4B Q8_0, QVAC Fabric b9257</td><td class=n>3.7</td><td class=n>-0.6 [-2.1, +0.9]</td><td>inconclusive</td><td class=n>2.52</td><td class=n>0.14 / 0.18</td><td class=n>0.0</td><td class=n>0/60</td><td class=n>9.8</td><td class=n>143</td></tr><tr><td class=name>Voxtral 4B Q8_0, QVAC Fabric 6193b2e, -np 2 (production)</td><td class=n>3.6</td><td class=n>-0.6 [-2.0, +0.7]</td><td>inconclusive</td><td class=n>2.52</td><td class=n>0.14 / 0.16</td><td class=n>0.0</td><td class=n>0/60</td><td class=n>8.2</td><td class=n>142</td></tr></tbody></table></div>
+<p><strong>System, road noise.</strong> Fixed: each model in the engine we could run it in.</p>
+<div class="scroll wide"><table><thead><tr><th class=name></th><th class=n>WER %</th><th class=n>Difference, points [95% CI]</th><th>Verdict</th><th class=n>First text p50 (s)</th><th class=n>Final text p50 / p95 (s)</th><th class=n>Words rewritten per phrase</th><th class=n>Failed</th><th class=n>VRAM (GB)</th><th class=n>W mean</th></tr></thead><tbody><tr><td class=name>Qwen3-ASR 1.7B, vLLM (ref.)</td><td class=n>3.9</td><td class=n></td><td></td><td class=n>1.69</td><td class=n>0.31 / 0.41</td><td class=n>1.6</td><td class=n>0/60</td><td class=n>7.6</td><td class=n>139</td></tr><tr><td class=name>Whisper large-v3-turbo F16, @qvac/asr-ggml</td><td class=n>3.6</td><td class=n>-0.3 [-1.4, +0.7]</td><td>inconclusive</td><td class=n>1.83</td><td class=n>0.29 / 0.50</td><td class=n>8.2</td><td class=n>0/60</td><td class=n>4.0</td><td class=n>185</td></tr><tr><td class=name>Voxtral 4B, vLLM</td><td class=n>5.5</td><td class=n>+1.6 [-0.4, +4.7]</td><td>inconclusive</td><td class=n>2.36</td><td class=n>0.91 / 0.93</td><td class=n>0.0</td><td class=n>0/60</td><td class=n>16.1</td><td class=n>149</td></tr><tr><td class=name>Voxtral 4B Q8_0, QVAC Fabric b9257</td><td class=n>5.5</td><td class=n>+1.6 [-0.4, +4.7]</td><td>inconclusive</td><td class=n>2.52</td><td class=n>0.14 / 0.15</td><td class=n>0.0</td><td class=n>0/60</td><td class=n>9.8</td><td class=n>143</td></tr><tr><td class=name>Voxtral 4B Q8_0, QVAC Fabric 6193b2e, -np 2 (production)</td><td class=n>4.1</td><td class=n>+0.3 [-0.7, +1.3]</td><td>inconclusive</td><td class=n>2.52</td><td class=n>0.14 / 0.15</td><td class=n>0.0</td><td class=n>0/60</td><td class=n>8.2</td><td class=n>143</td></tr></tbody></table></div>
+<p>Whisper was accurate, but it rewrites six to eight words per phrase while the person speaks. Its engine calls it again on a growing buffer; it is not a streaming model.</p>
+<p>The two Voxtral rows in Fabric differ by 1.4 points with noise. That is not an improvement of the build: it comes from a single phrase, explained below, and the interval of that comparison is inconclusive.</p>
+<h3 id="voxtral-fabric-against-vllm">Voxtral: Fabric against vLLM</h3>
+<p>Both at temperature 0 and 16 bits. The transcripts are equivalent. Fabric delivers the final text sooner, and vLLM shows the first text 0.16 s earlier.</p>
+<p><strong>Engine, clean.</strong> Fixed: Voxtral Mini 4B Realtime, 16-bit, temperature 0.</p>
+<div class="scroll wide"><table><thead><tr><th class=name></th><th class=n>WER %</th><th class=n>Difference, points [95% CI]</th><th>Verdict</th><th class=n>First text p50 (s)</th><th class=n>Final text p50 / p95 (s)</th><th class=n>Words rewritten per phrase</th><th class=n>Failed</th><th class=n>VRAM (GB)</th><th class=n>W mean</th></tr></thead><tbody><tr><td class=name>vLLM 0.31.0 (ref.)</td><td class=n>3.4</td><td class=n></td><td></td><td class=n>2.36</td><td class=n>0.91 / 0.92</td><td class=n>0.0</td><td class=n>0/60</td><td class=n>16.1</td><td class=n>150</td></tr><tr><td class=name>QVAC Fabric b9257</td><td class=n>3.7</td><td class=n>+0.3 [+0.0, +0.7]</td><td>equivalent</td><td class=n>2.52</td><td class=n>0.20 / 0.24</td><td class=n>0.0</td><td class=n>0/60</td><td class=n>12.8</td><td class=n>150</td></tr></tbody></table></div>
+<p><strong>Engine, road noise.</strong> Fixed: Voxtral Mini 4B Realtime, 16-bit, temperature 0.</p>
+<div class="scroll wide"><table><thead><tr><th class=name></th><th class=n>WER %</th><th class=n>Difference, points [95% CI]</th><th>Verdict</th><th class=n>First text p50 (s)</th><th class=n>Final text p50 / p95 (s)</th><th class=n>Words rewritten per phrase</th><th class=n>Failed</th><th class=n>VRAM (GB)</th><th class=n>W mean</th></tr></thead><tbody><tr><td class=name>vLLM 0.31.0 (ref.)</td><td class=n>5.5</td><td class=n></td><td></td><td class=n>2.36</td><td class=n>0.91 / 0.93</td><td class=n>0.0</td><td class=n>0/60</td><td class=n>16.1</td><td class=n>149</td></tr><tr><td class=name>QVAC Fabric b9257</td><td class=n>5.6</td><td class=n>+0.1 [-0.1, +0.4]</td><td>equivalent</td><td class=n>2.52</td><td class=n>0.20 / 0.22</td><td class=n>0.0</td><td class=n>0/60</td><td class=n>12.8</td><td class=n>150</td></tr></tbody></table></div>
+<p>With two sessions at once the gap grows. Fabric stays the same and vLLM falls behind real time.</p>
+<div class="scroll"><table><thead><tr><th class=name>Voxtral, two sessions</th><th class=n>First text p50 (s)</th><th class=n>Final text p50 / p95 (s)</th><th class=n>VRAM (GB)</th></tr></thead><tbody><tr><td class=name>vLLM 0.31.0, 4 CPU cores</td><td class=n>3.04</td><td class=n>5.59 / 7.65</td><td class=n>16.1</td></tr><tr><td class=name>vLLM 0.31.0, 6 CPU cores</td><td class=n>3.05</td><td class=n>5.72 / 7.66</td><td class=n>16.1</td></tr><tr><td class=name>Fabric b9257, F16, temperature 0.8</td><td class=n>2.53</td><td class=n>0.23 / 0.28</td><td class=n>13.1</td></tr><tr><td class=name>Fabric b9257, Q8_0, temperature 0</td><td class=n>2.53</td><td class=n>0.15 / 0.19</td><td class=n>10.1</td></tr><tr><td class=name>Fabric 6193b2e, Q8_0, <code>-np 2</code> (production)</td><td class=n>2.52</td><td class=n>0.15 / 0.18</td><td class=n>8.4</td></tr></tbody></table></div>
+<p>We checked whether our CPU limit caused this. It did not: the container was never throttled during the phase, and 6 cores gave the same result as 4. vLLM used about one full core throughout, so a single thread may be the limit. A newer CPU than our 2016 Xeon could narrow the gap.</p>
+<h3 id="phrases-that-stop-halfway">Phrases that stop halfway</h3>
+<p>Voxtral can stop writing in the middle of a phrase. In our 20 runs it happened with one of the 60 phrases, always the same one, 25 words long. With road noise it was cut in 4 of 6 runs, including the vLLM run, so this looks like the model and not the engine. That phrase explains most of the gap in the noise table: without it, Voxtral on vLLM is at 4.1% against 3.7% for Qwen3-ASR. To get a rate, we repeated that phrase on the production configuration:</p>
+<div class="scroll"><table><thead><tr><th class=name>Temperature</th><th class=n>Cut without noise</th><th class=n>Cut with road noise</th></tr></thead><tbody><tr><td class=name>0.8 (server default)</td><td class=n>9 of 30</td><td class=n>14 of 30</td></tr><tr><td class=name>0</td><td class=n>0 of 6</td><td class=n>6 of 6</td></tr></tbody></table></div>
+<p>Temperature 0 makes the result repeatable, but it does not cure the problem: with noise, this phrase is always cut. We do not know the cause.</p>
+<h2 id="a-regression-catalog-in-the-style-of-your-test-suite">A regression catalog in the style of your test suite</h2>
+<p>We wrote a small declarative catalog that follows the format of the QVAC test suite: <code>testId</code>, <code>params</code>, <code>steps</code>, <code>expectation</code>, <code>metadata</code> and suites. We added three kinds of step: measure, sample the GPU, and compare with a stored baseline. A test the runner cannot execute is reported as <em>incomplete</em>, never as a pass.</p>
+<p>The three production services ran together on the laboratory card, all in Fabric 6193b2e.</p>
+<div class="scroll"><table><thead><tr><th class=name>Test</th><th>Suite</th><th>What it checks</th><th class=n>Measured</th><th>Limit</th><th>Result</th></tr></thead><tbody><tr><td class=name><code>embed-dims</code></td><td>smoke</td><td>vectors have 2,560 dimensions</td><td class=n>2,560</td><td>2,560</td><td>pass</td></tr><tr><td class=name><code>embed-robust-*</code> (4 tests)</td><td>smoke</td><td>empty, emoji, Chinese and long input return a valid vector</td><td class=n>4 of 4</td><td>4 of 4</td><td>pass</td></tr><tr><td class=name><code>embed-query-latency</code></td><td>smoke</td><td>one query, p95</td><td class=n>22 ms</td><td>200 ms</td><td>pass</td></tr><tr><td class=name><code>rerank-instruction</code></td><td>smoke</td><td>scores match the reference file (Pearson)</td><td class=n>0.9999</td><td>0.98 or more</td><td>pass</td></tr><tr><td class=name><code>rerank-instruction</code>, wrong GGUF on purpose</td><td>control</td><td>the test detects the default instruction</td><td class=n>0.892</td><td>0.98 or more</td><td>fails, as it should</td></tr><tr><td class=name><code>stt-no-rewrite</code></td><td>smoke</td><td>words rewritten per phrase</td><td class=n>0</td><td>0</td><td>pass</td></tr><tr><td class=name><code>stt-final-latency</code></td><td>smoke</td><td>final text, slowest of 3 phrases</td><td class=n>143 ms</td><td>500 ms</td><td>pass</td></tr><tr><td class=name><code>stt-silence</code></td><td>smoke</td><td>words invented in 6 silent or noise-only clips</td><td class=n>0</td><td>0</td><td>pass</td></tr><tr><td class=name><code>rerank-2clients</code></td><td>load</td><td>rerank of 16, two clients, p95</td><td class=n>1.12 s</td><td>1.5 s</td><td>pass</td></tr><tr><td class=name><code>stt-conc2</code></td><td>load</td><td>final text, two sessions, p95</td><td class=n>190 ms</td><td>500 ms</td><td>pass</td></tr><tr><td class=name><code>embed-quality-obdex</code></td><td>quality</td><td>Recall@10 against the baseline</td><td class=n>0.724</td><td>0.704 or more</td><td>pass</td></tr><tr><td class=name><code>embed-quant-swap</code></td><td>quality</td><td>cosine of Q8_0 against F16</td><td class=n>0.9995</td><td>0.99 or more</td><td>pass</td></tr><tr><td class=name><code>rerank-ndcg-16</code></td><td>quality</td><td>NDCG@10 against the baseline</td><td class=n>0.707</td><td>0.688 or more</td><td>pass</td></tr><tr><td class=name><code>stt-wer-clean</code></td><td>quality</td><td>WER on 60 clean phrases</td><td class=n>4.9%</td><td>4.6% or less</td><td><strong>fails</strong></td></tr></tbody></table></div>
+<p><code>stt-wer-clean</code> compares with our own production run (3.6%), and we left the failure as it came out. One halved phrase adds about 1.3 points of WER, so at temperature 0.8 this test can fail by chance. That fits the numbers, but this run did not store its transcripts, so we cannot confirm which phrase it was. The runner now stores them.</p>
+<p>The catalog also defines <code>stt-wer-road5</code>. We did not run it here; the same condition is in the speech tables above. The three services together took 19.4 GB of the card.</p>
+<h2 id="what-we-would-ask-of-qvac-fabric">What we would ask of QVAC Fabric</h2>
+<ol><li><strong>An option for the rerank instruction.</strong> A server flag or a request field would avoid rewriting the GGUF.</li><li><strong>Temperature 0 by default for transcription.</strong> The realtime endpoint samples at 0.8, the general <code>llama-server</code> default, so the same audio can give different text: in our tests, one phrase was cut short in 9 of 30 attempts on identical audio. vLLM uses 0 for its realtime endpoint.</li><li><strong>Realtime sessions that end early.</strong> The model can finish a phrase before the client sends <code>commit</code>. Fabric then sends <code>completed</code> and closes. A client that waits for the answer to its <code>commit</code> reads this as a dropped connection. Documenting it, or keeping the session open, would help.</li><li><strong>Reranker speed.</strong> This is the one place where Fabric is clearly behind: 2.97 searches per second in vLLM against 1.88 with the 4B, and 15.2 against 7.5 with the 0.6B, with 8 clients.</li><li><strong>Converter requirements.</strong> With torch 2.11.0, Qwen3 rerankers need <code>--no-lazy</code>; without it we got <code>Artifact of type=precompile already registered in mega-cache artifact factory</code>. <code>protobuf&lt;6</code> conflicts with transformers 5.10.0 for models with a <code>sentencepiece</code> tokenizer, such as bge-reranker-v2-m3.</li><li><strong>Keep-alive.</strong> <code>llama-server</code> closes idle connections after 5 seconds. A client that reuses one at that moment gets <code>Server disconnected</code>. A <code>Keep-Alive: timeout=5</code> header or a line in the documentation would help.</li><li><strong>Linux build with CUDA.</strong> When we started, the release we found (b7349) had no Linux CUDA binary, so we compiled 6193b2e, which took 34 min 42 s with 2 cores. Release b9257 (22 December) does include one, and it worked for speech without changes. In a container without a driver, the source build must link against the CUDA stubs, and <code>llama-server</code> does not build with <code>-DLLAMA_MTMD=OFF</code>.</li></ol>
+<p>What worked well: Fabric starts in about 6 seconds, uses 0.07% of a CPU core per idle server, and its vectors match those of vLLM (mean cosine 0.9999).</p>
+<h2 id="how-we-measured">How we measured</h2>
+<h3 id="machine">Machine</h3>
+<p>One NVIDIA RTX 3090 (24 GB, driver 595.112.07, 290 W limit) for all laboratory runs, in a workstation with an Intel Xeon E5-1620 v4 and Ubuntu 26.04. Two other cards in the machine kept serving production. Search servers had 2 CPU cores each and speech servers had 4, unless a table says otherwise.</p>
+<h3 id="engines">Engines</h3>
+<div class="scroll"><table><thead><tr><th class=name>Engine</th><th>Version</th><th>License</th><th>Options</th></tr></thead><tbody><tr><td class=name>QVAC Fabric, search</td><td><code>llama-server</code> 6193b2e (18 December), built with CUDA 13.0 for sm_86</td><td>MIT</td><td><code>-ngl 99 -np 4 -kvu -c 16384 -b 4096 -ub 2048 -t 2</code> (<code>-c 8192</code> where stated)</td></tr><tr><td class=name>QVAC Fabric, speech</td><td>official release b9257, and 6193b2e for the production row</td><td>MIT</td><td><code>-np 4 -c 32768 -t 4</code>; production <code>-np 2 -c 16384 -t 4</code></td></tr><tr><td class=name>vLLM</td><td>0.31.0</td><td>Apache-2.0</td><td><code>--enforce-eager --max-num-seqs=16</code> for search; <code>--max-num-seqs=4</code> for speech</td></tr><tr><td class=name>SGLang</td><td>1.0.1, 999a6fa</td><td>Apache-2.0</td><td><code>--max-running-requests 16 --sleep-on-idle</code></td></tr><tr><td class=name>@qvac/asr-ggml</td><td>0.20.0</td><td>Apache-2.0</td><td>Whisper called every 0.5 s</td></tr></tbody></table></div>
+<h3 id="models">Models</h3>
+<div class="scroll"><table><thead><tr><th class=name>Model</th><th>Source and revision</th><th>License</th></tr></thead><tbody><tr><td class=name>Qwen3-Embedding-0.6B</td><td><code>Qwen/Qwen3-Embedding-0.6B-GGUF</code> 370f27d</td><td>Apache-2.0</td></tr><tr><td class=name>Qwen3-Embedding-4B</td><td><code>Qwen/Qwen3-Embedding-4B-GGUF</code> f460253; for vLLM and SGLang, <code>Qwen/Qwen3-Embedding-4B</code> 5cf2132</td><td>Apache-2.0</td></tr><tr><td class=name>Qwen3-Embedding-8B</td><td><code>Qwen/Qwen3-Embedding-8B-GGUF</code> 69d0e58</td><td>Apache-2.0</td></tr><tr><td class=name>Qwen3-Reranker-0.6B, 4B, 8B</td><td><code>Qwen/Qwen3-Reranker-*</code> e61197e, 22e6836, 77d193c, converted with Fabric; 0.6B Q8_0 from <code>ggml-org</code> a02f48b</td><td>Apache-2.0</td></tr><tr><td class=name>bge-reranker-v2-m3</td><td><code>BAAI/bge-reranker-v2-m3</code> 953dc6f, converted</td><td>Apache-2.0</td></tr><tr><td class=name>Voxtral Mini 4B Realtime 2602</td><td>Mistral AI weights, converted with Fabric 6193b2e</td><td>Apache-2.0</td></tr><tr><td class=name>Qwen3-ASR 1.7B</td><td>Qwen weights, vLLM</td><td>Apache-2.0</td></tr><tr><td class=name>Whisper large-v3-turbo</td><td><code>ggerganov/whisper.cpp</code> 5359861</td><td>MIT</td></tr></tbody></table></div>
+<p>SHA-256 of the files now in production:</p>
+<div class="scroll"><table><thead><tr><th class=name>File</th><th>SHA-256</th></tr></thead><tbody><tr><td class=name>Qwen3-Embedding-4B Q8_0</td><td><code>b60ae5ce2dd6a0b77f82cadf21def1f310a3e10cde380ad0081b07a9d416949d</code></td></tr><tr><td class=name>Qwen3-Reranker-4B Q8_0, Spanish instruction</td><td><code>b3b113b71e3f652125b0c3d892b32e8c3f6a31c1b32bf937cf34d81f79db129d</code></td></tr><tr><td class=name>Voxtral Realtime Q8_0</td><td><code>41bbdbf1f16beca4f27cec9f4a70c110c4b9f3e5dbdb7133f5f3b7049e151708</code></td></tr><tr><td class=name>Voxtral Realtime audio encoder, F16</td><td><code>7b5561f395969b579b769361fcb525804ee643a10dc1d586a987c4f9b42e0480</code></td></tr></tbody></table></div>
+<h3 id="data">Data</h3>
+<p>No user text, query or voice was used.</p>
+<ul><li><strong>Search:</strong> OBDex (CC0), 9,340 trouble codes, one short document each. 370 questions with one correct document each: 300 in English, generated from the descriptions without code or title, and 70 in Spanish, written for this test.</li><li><strong>Rerank candidates:</strong> 16 per question, from BM25 merged with the vLLM embedding. The correct document is always among them, so the reranker tables measure ordering only.</li><li><strong>Speech:</strong> 60 read phrases in Latin American Spanish from FLEURS (<code>es_419</code>, test split, CC BY 4.0), 5 to 24 seconds long. <em>Road noise</em> adds synthetic road and engine noise at 5 dB SNR. Six silent or noise-only clips check for invented words; no engine produced any.</li></ul>
+<h3 id="timing">Timing</h3>
+<ul><li>Servers were warmed up before timing, and phases ran separately. Search timings are three repetitions pooled; speech latency comes from the 60 phrases.</li><li>In 3 of 180 sessions of the production run, the model closed the phrase before the end of the audio. Their text counts for WER, and they have no latency.</li><li>Clients in the concurrency test repeat one embedding query plus one rerank of 16 passages.</li><li>Power and VRAM were sampled every 0.25 s and matched to each phase. Searches per Wh count the power of the card only.</li><li>WER ignores case, punctuation and accents.</li></ul>
+<h2 id="limits">Limits</h2>
+<ul><li>70 Spanish questions are few. Differences below about 0.05 are usually inside the noise.</li><li>One correct document per question undercounts useful results. The candidates came from vLLM embeddings; every reranker got the same ones.</li><li>FLEURS is read speech and the noise is synthetic. We have not measured recordings from inside a car.</li><li>One card model, one workload with short passages, and default-like settings. A tuned vLLM, SGLang or Fabric could give other throughput figures.</li><li>Speech compares models in different engines, because not every model runs in every engine.</li></ul>
+<h3 id="runs-we-discarded-or-repeated">Runs we discarded or repeated</h3>
+<ul><li>A safety script stops the laboratory when the CPU reaches 90 °C. It stopped runs on 22, 26 and 27 December, mostly while SGLang or vLLM were starting. Except for Whisper, below, those phases were repeated, and no partial result is used.</li><li>Whisper with two sessions was cut that way (54 of 60 sessions lost) and is left out.</li><li>Two early Voxtral runs on vLLM failed for the same reason, before we limited the CPU of the container, and were repeated.</li><li>One vLLM configuration of Qwen3-ASR showed 17.4 GB of VRAM for a reason we did not find. That figure is left out.</li></ul>
+<h2 id="reproduce">Reproduce</h2>
+<p>Search servers in Fabric, as measured:</p>
+<pre><code>llama-server -m Qwen3-Embedding-4B-Q8_0.gguf --embedding --pooling last \
+  -ngl 99 -np 4 -kvu -c 8192 -b 4096 -ub 2048 -t 2
+llama-server -m qwen3-reranker-4b-q8_0-instr-es.gguf --reranking \
+  -ngl 99 -np 4 -kvu -c 8192 -b 4096 -ub 2048 -t 2</code></pre>
+<p>Speech server, production settings:</p>
+<pre><code>llama-server -m voxtral-rt-4b-q8_0.gguf --mmproj mmproj-voxtral-rt-4b-f16.gguf \
+  -ngl 99 -np 2 -c 16384 -t 4</code></pre>
+<p>Conversion and quantization, with the tools of Fabric 6193b2e:</p>
+<pre><code>python convert_hf_to_gguf.py &lt;model&gt; --outtype f16 --no-lazy
+llama-quantize &lt;f16.gguf&gt; &lt;q8_0.gguf&gt; Q8_0</code></pre>
+<p>Every comparison table with a reference row is generated from the per-question and per-phrase result files. The summary, two-session, repeated-phrase and test tables were copied from those results. The results and the scripts are in this repository, except for the regression catalog.</p>
+</main></body></html>
