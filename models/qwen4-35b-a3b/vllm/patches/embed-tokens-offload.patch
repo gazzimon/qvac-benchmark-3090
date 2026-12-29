@@ -1,0 +1,12 @@
+--- a/vllm/models/qwen4_exp/nvidia/model.py
++++ b/vllm/models/qwen4_exp/nvidia/model.py
+@@ -403,6 +403,9 @@
+             )
+         )
+         self.embed_tokens = VocabParallelEmbedding(self.vocab_size, config.hidden_size)
++        # lab: let --cpu-offload-params reach the word embedding table too (the offloader only walks the layers)
++        from vllm.model_executor.offloader import get_offloader
++        get_offloader().wrap_modules(iter([self.embed_tokens]), prefix="model.embed_tokens")
+ 
+         def get_layer(prefix: str) -> Qwen4ExpDecoderLayer:
+             layer_idx = extract_layer_index(prefix)

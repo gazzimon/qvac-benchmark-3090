@@ -1,0 +1,56 @@
+# Qwen4-35B-A3B in vLLM on one RTX 3090, text only
+#
+#   Model:    chwar102145/Qwen4-35B-A3B-W4A16-G128-AutoRound-FP8PLE @ f4322b8 (45.6 GB): experts INT4, dense layers BF16
+#   Engine:   vLLM 0.31.0 with the two patches in patches/
+#   Drafter:  none
+#   Context:  82,830 tokens in the pool, up to 65,536 per conversation
+#   Host RAM: 19 GB of FP8 n-gram table and 0.95 GB of word embeddings
+#   Status:   lab. Speed and quality measured with this configuration
+#
+# Before the first start:
+#   1. in the model's config.json, change model_type from qwen4_moe to qwen4_exp
+#   2. ./apply-patches.sh
+#   GPU=<uuid> MODEL_DIR=... docker compose up -d
+services:
+  vllm:
+    image: vllm/vllm-openai@sha256:c1c9f6fd5c109ba7f0546a59f5b2f15fb87f64c77782e90a27b648b42a8e67c3 # v0.31.0
+    network_mode: host
+    ipc: host
+    cpus: 4
+    mem_limit: 64g
+    memswap_limit: 64g
+    ulimits: {memlock: -1}
+    deploy: {resources: {reservations: {devices: [{driver: nvidia, device_ids: ["${GPU:-0}"], capabilities: [gpu]}]}}}
+    environment:
+      - HF_HUB_OFFLINE=1
+      - VLLM_NO_USAGE_STATS=1
+      - VLLM_SPARSE_INDEXER_MAX_LOGITS_MB=64
+      - OMP_NUM_THREADS=2
+    volumes:
+      - ${MODEL_DIR:?}/qwen4-w4a16-exp:/m:ro
+      - ./cache:/root/.cache
+      - ./patched/model.py:/usr/local/lib/python3.12/dist-packages/vllm/models/qwen4_exp/nvidia/model.py:ro
+      - ./patched/ngram_embedding.py:/usr/local/lib/python3.12/dist-packages/vllm/models/qwen4_exp/common/ngram_embedding.py:ro
+    command:
+      - /m
+      - --served-model-name=qwen4
+      - --host=127.0.0.1
+      - --port=18005
+      - --language-model-only
+      - '--engram-config={"cpu_offload":true}'
+      - --enable-prefix-caching
+      - --enable-auto-tool-choice
+      - --tool-call-parser=qwen3_coder
+      - --reasoning-parser=qwen3
+      - --max-model-len=65536
+      - --max-num-seqs=4
+      - --max-num-batched-tokens=2112
+      - --gpu-memory-utilization=0.975
+      - --cudagraph-capture-sizes
+      - "1"
+      - "2"
+      - "4"
+      # 12 is a ceiling: only the word embeddings (0.95 GB) match the filter
+      - --cpu-offload-gb=12
+      - --cpu-offload-params
+      - embed_tokens

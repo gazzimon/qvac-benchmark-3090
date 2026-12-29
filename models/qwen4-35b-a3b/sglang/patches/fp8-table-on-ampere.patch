@@ -1,0 +1,46 @@
+--- a/sglang/srt/models/qwen4_exp.py
++++ b/sglang/srt/models/qwen4_exp.py
+@@ -947,17 +947,17 @@
+     offsets = tl.arange(0, BLOCK_D)
+     mask = offsets < embedding_dim
+     if is_fp8:
+-        weight_ptr = weight_ptr.to(tl.int64).to(tl.pointer_type(tl.float8e4nv))
++        weight_ptr = weight_ptr.to(tl.int64).to(tl.pointer_type(tl.int8))
+     else:
+         weight_ptr = weight_ptr.to(tl.int64).to(tl.pointer_type(tl.bfloat16))
+     values = tl.load(
+         weight_ptr + local_idx * embedding_dim + offsets,
+         mask=mask,
+-        other=0.0,
+-    ).to(tl.bfloat16)
++        other=0,
++    )
+     tl.store(
+         output_ptr + row_id * embedding_dim + offsets,
+-        tl.where(in_range, values, 0.0),
++        tl.where(in_range, values, 0),
+         mask=mask,
+     )
+ 
+@@ -1099,16 +1099,20 @@
+                 self._file_prefetcher.enqueue(
+                     flat_ids, vocab_start=vocab_start, vocab_end=vocab_end
+                 )
++            table_fp8 = self.weight.dtype == torch.float8_e4m3fn
++            raw = torch.empty(output.shape, dtype=torch.int8, device=output.device) if table_fp8 else output
+             _gather_ple_embedding_from_pinned_kernel[(flat_ids.numel(),)](
+                 table.data_ptr(),
+                 ids,
+-                output,
++                raw,
+                 embedding_dim=self.embedding_dim,
+                 tp_vocab_start=vocab_start,
+                 tp_vocab_end=vocab_end,
+                 is_fp8=self.weight.dtype == torch.float8_e4m3fn,
+                 BLOCK_D=self._block_d,
+             )
++            if table_fp8:
++                output.copy_(raw.view(torch.float8_e4m3fn))
+         return output
+ 
+     def _gathers_on_host(self, flat_ids: torch.Tensor) -> bool:

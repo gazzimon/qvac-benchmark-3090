@@ -1,0 +1,23 @@
+--- a/vllm/models/qwen4_exp/common/ngram_embedding.py
++++ b/vllm/models/qwen4_exp/common/ngram_embedding.py
+@@ -373,7 +373,7 @@
+     values = tl.load(
+         weight_ptr + local_idx * embedding_dim + offsets,
+         mask=load_mask,
+-        other=0.0,
++        other=0,
+     )
+     tl.store(
+         output_ptr + row_id * embedding_dim + offsets,
+@@ -466,9 +466,9 @@
+         flat_ids = input_ids.reshape(-1).long()
+         if flat_ids.numel():
+             _lookup_ple_embedding_from_pinned_kernel[(flat_ids.numel(),)](
+-                self._uva_weight,
++                self._uva_weight.view(torch.int8) if self.weight.dtype == torch.float8_e4m3fn else self._uva_weight,
+                 flat_ids,
+-                output,
++                output.view(torch.int8) if self.weight.dtype == torch.float8_e4m3fn else output,
+                 self.embedding_dim,
+                 self.shard_indices.org_vocab_start_index,
+                 self.shard_indices.org_vocab_end_index,

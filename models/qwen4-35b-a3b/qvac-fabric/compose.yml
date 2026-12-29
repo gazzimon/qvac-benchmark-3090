@@ -1,0 +1,66 @@
+# Qwen4-35B-A3B in QVAC Fabric on one RTX 3090
+#
+#   Model:    unsloth/Qwen4-35B-A3B-GGUF @ 3260a77, UD-IQ4_XS (32.0 GB in 2 files)
+#   Engine:   QVAC Fabric b9257, release binaries for CUDA 13.0, inside a plain CUDA base image
+#   Drafter:  none. MTP and DFlash2 were slower with 4 conversations, see LAB-NOTES.md
+#   Context:  98,304 tokens shared by 4 conversations, KV in Q8_0
+#   Vision:   projector on the card. On the CPU (-mmdev none) one photo took our CPU to 90 °C
+#   Reading:  blocks of 2,048 tokens (-ub), 39 % faster than the default 512 with a 16,384-token prompt
+#   VRAM:     23,232 MiB. All layers and experts are on the card
+#   Host RAM: 31.2 GB counted by Docker at start (page cache of the files included)
+#   Status:   lab. Speed and quality measured, see LAB-NOTES.md, section 9. The 10-minute load ran with blocks of 512
+#
+# Files: put the release and its CUDA runtime in $FABRIC_DIR, the .gguf files in $MODEL_DIR.
+#   GPU=<uuid> MODEL_DIR=... FABRIC_DIR=... docker compose up -d
+services:
+  fabric:
+    image: nvidia/cuda@sha256:e778509d37d66475120929671500377524f7278478ba08131b07ef3ffcc0dce0 # 12.8.0-base-ubuntu24.04
+    network_mode: host
+    cpus: 4
+    mem_limit: 50g
+    memswap_limit: 50g
+    ulimits: {memlock: -1}
+    deploy: {resources: {reservations: {devices: [{driver: nvidia, device_ids: ["${GPU:-0}"], capabilities: [gpu]}]}}}
+    environment:
+      - LD_LIBRARY_PATH=/fabric/llama-b9257:/fabric/cudart-llama-b9257-bin-ubuntu-cuda-13.0-x64
+    volumes:
+      - ${FABRIC_DIR:?}:/fabric:ro
+      - ${MODEL_DIR:?}:/m:ro
+    entrypoint: ["/fabric/llama-b9257/llama-server"]
+    command:
+      - --model=/m/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf
+      - --mmproj=/m/mmproj-BF16.gguf
+      - --alias=qwen4
+      - --host=127.0.0.1
+      - --port=18005
+      - --jinja
+      - --metrics
+      - -fit
+      - "on"
+      - -np
+      - "4"
+      - -kvu
+      - -c
+      - "98304"
+      # read prompts in blocks of 2,048 tokens; the default is 512
+      - -b
+      - "2048"
+      - -ub
+      - "2048"
+      - -t
+      - "2"
+      # leave only 300 MB of the card free, so the vision projector fits too
+      - -fitt
+      - "300"
+      # flash attention and an 8-bit KV cache
+      - -fa
+      - "on"
+      - -ctk
+      - q8_0
+      - -ctv
+      - q8_0
+      # pick the next token on the card instead of sending 248,320 scores to the CPU
+      - --backend-sampling
+      # keep the 11.5 GB n-gram table in RAM; by default Fabric reads its rows from disk on demand
+      - --lazy-mode
+      - "off"

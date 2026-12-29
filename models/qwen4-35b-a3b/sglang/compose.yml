@@ -1,0 +1,62 @@
+# Qwen4-35B-A3B in SGLang on one RTX 3090, text only
+#
+#   Model:    chwar102145/Qwen4-35B-A3B-W4A16-G128-AutoRound-FP8PLE @ f4322b8 (45.6 GB), the same weights as vLLM
+#   Engine:   SGLang 1.0.1 with patches/fp8-table-on-ampere.patch
+#   Drafter:  none
+#   Context:  20,000 tokens on the card, up to 32,768 per conversation; 24,000 ran out of memory
+#   Host RAM: 19 GB of FP8 n-gram table and 2 GB of HiCache
+#   Status:   lab, NOT reproducible from this folder alone. We ran a private image (SGLANG_IMAGE) and
+#             FlashAttention 2.8.3.post2 compiled from source with C++20 (FLASH_ATTN_DIR), because the
+#             CuTe kernel failed here.
+#
+# Before the first start:
+#   1. in the model's config.json, set model_type to qwen4_exp and language_model_only to true
+#   2. patch sglang/srt/models/qwen4_exp.py from your image into patched/qwen4_exp.py
+#   3. start once with little context: Triton tunes its kernels then, and with FLA_CACHE_RESULTS=1 keeps the result
+services:
+  sglang:
+    image: ${SGLANG_IMAGE:?}
+    network_mode: host
+    ipc: host
+    cpus: 4
+    mem_limit: 64g
+    memswap_limit: 64g
+    ulimits: {memlock: -1}
+    deploy: {resources: {reservations: {devices: [{driver: nvidia, device_ids: ["${GPU:-0}"], capabilities: [gpu]}]}}}
+    environment:
+      - PYTHONPATH=/fa2
+      - HF_HUB_OFFLINE=1
+      - OMP_NUM_THREADS=2
+      - TRITON_CACHE_DIR=/root/.cache/triton
+      - FLA_CACHE_RESULTS=1
+      - PYTORCH_ALLOC_CONF=expandable_segments:True,per_process_memory_fraction:0.97
+      # internal SGLang options, not documented as stable
+      - SGLANG_OPT_MAMBA_SKIP_DECODE_LOCK=1
+      - SGLANG_OPT_MAMBA_HOST_ONLY_CHECKPOINT=1
+    volumes:
+      - ${MODEL_DIR:?}/qwen4-w4a16-sgl:/m:ro
+      - ./cache:/root/.cache
+      - ${FLASH_ATTN_DIR:?}:/fa2:ro
+      - ./patched/qwen4_exp.py:${SGLANG_SITE:-/opt/venv/lib/python3.12/site-packages}/sglang/srt/models/qwen4_exp.py:ro
+    entrypoint: ["python3", "-m", "sglang.launch_server"]
+    command:
+      - --model-path=/m
+      - --served-model-name=qwen4
+      - --host=127.0.0.1
+      - --port=18005
+      - --ple-offload-embedding
+      - --ple-offload-backend=pinned
+      - --reasoning-parser=qwen3
+      - --tool-call-parser=qwen3_coder
+      - --mamba-ssm-dtype=bfloat16
+      - --max-running-requests=4
+      - --context-length=32768
+      - --max-total-tokens=20000
+      - --enable-hierarchical-cache
+      - --hicache-size=2
+      - --max-mamba-cache-size=8
+      - --chunked-prefill-size=256
+      - --mem-fraction-static=0.98
+      - --cuda-graph-backend-prefill=disabled
+      - --cuda-graph-bs-decode=4
+      - --disable-overlap-schedule

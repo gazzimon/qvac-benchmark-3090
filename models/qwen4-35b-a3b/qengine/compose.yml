@@ -1,0 +1,37 @@
+# Qwen4-35B-A3B in QEngine on one RTX 3090. This is the reference for the other three engines.
+#
+#   Model:    bpx03/Qwen4-35B-A3B-INT4-DenseINT8-QEngine @ 4e16578 (45.9 GB): experts INT4, dense layers INT8
+#   Drafter:  DFlash2, 5 drafts per step (RadixArk/Qwen4-35B-A3B-Dflash2 @ cb9d9b2)
+#   Engine:   QEngine 1.7.3 (MIT)
+#   Context:  262,144 tokens in the pool, 4 conversations
+#   Host RAM: 20.8 GB of n-gram table and 1.3 GB of experts, both pinned, plus 4 GB of conversation archive
+#   Load:     50 s with the files in memory; 139 to 328 s from our SATA SSD
+#
+#   GPU=<uuid> MODEL_DIR=... docker compose up -d
+services:
+  qengine:
+    image: ghcr.io/bpx03/qengine@sha256:b8ac5743a33e24479c40f9ce981256e4484afca8cf6e9c7263d0ef6a0a2fa5ae
+    entrypoint: ["/usr/local/bin/qengine-entrypoint"]
+    ports: ["127.0.0.1:18005:8000"]
+    cpus: 4
+    shm_size: 16g
+    mem_limit: 50g
+    memswap_limit: 50g
+    ulimits: {memlock: -1}
+    deploy: {resources: {reservations: {devices: [{driver: nvidia, device_ids: ["${GPU:-0}"], capabilities: [gpu]}]}}}
+    environment:
+      - QE_GPUS=0
+      - QE_PORT=8000
+      - QE_MODEL=/app/models/Qwen4-35B-A3B-QE
+      # past conversations kept in host RAM. 4 GB gave 521 tok/s in our 10-minute load, against 208 with 0.
+      # Without this line QEngine reserves most of the free RAM
+      - FLASH_KV_ARCHIVE_GB=4
+      - FLASH_PREFIX_GB=2
+      - FLASH_MAX_SEQS=4
+      - QE_REASONING_EFFORT=high
+      - QE_EXTRA_ARGS=--served-name qwen4 --think 1 --vision 1 --host 0.0.0.0 --metrics-host 127.0.0.1
+    volumes:
+      # QEngine opens every .safetensors file in the model folder: keep nothing else there
+      - ${MODEL_DIR:?}/qwen4-35b-a3b-qengine-int4-denseint8:/app/models/Qwen4-35B-A3B-QE:ro
+      - ${MODEL_DIR:?}/qwen4-35b-a3b-dflash2:/app/models/Qwen4-35B-A3B-DFlash2:ro
+      - ./cache:/root/.cache/qengine
