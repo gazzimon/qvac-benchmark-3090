@@ -50,6 +50,9 @@ A fork of llama.cpp with its own kernels for this card. We measured its speed on
 | Our prompt, four conversations, in total | 188 | 221–228 |
 | Four for 10 minutes, in total | 151 | 207 |
 
+Both ran with four CPU cores. In a 3-minute load with its table in RAM, llamAmpere wrote 154 tokens/s with four cores
+and 202 with eight, so the processor holds it back with several conversations. We did not run Fabric with eight.
+
 ## Weights
 
 | Repository | Revision | License |

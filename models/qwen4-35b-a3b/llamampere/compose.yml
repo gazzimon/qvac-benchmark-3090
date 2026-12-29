@@ -6,6 +6,7 @@
 #   Drafter:  the MTP layer inside the model, on by default
 #   Context:  32,768 tokens for one conversation. For four: SLOTS=4 CONTEXT=65536
 #   VRAM:     20,342 MiB with one conversation, 21,404 MiB with four
+#   CPU:      with four conversations, eight cores gave 202 tokens/s and four gave 154
 #   Status:   lab. Speed measured once; quality not measured
 #
 # Build it first, in an image with CUDA 13 and CMake (it took us several hours with 1.5 cores):
