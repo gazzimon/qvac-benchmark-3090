@@ -2,6 +2,8 @@
 
 Recipes to run the same model in five engines, with the settings we measured, and in llamAmpere as a reference for speed.
 
+**[Read the report](report/report.md)** · [PDF](report/report.pdf)
+
 | Engine | Recipe | Weights | Context pool | Vision | Drafter |
 |---|---|---|---|---|---|
 | QVAC Fabric b9257 | [compose](qvac-fabric/compose.yml) · [lab notes](qvac-fabric/LAB-NOTES.md) | UD-IQ4_XS, 32.0 GB | 98,304 | yes | none |
