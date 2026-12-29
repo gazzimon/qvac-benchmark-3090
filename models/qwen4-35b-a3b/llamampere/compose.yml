@@ -1,0 +1,46 @@
+# Qwen4-35B-A3B in llamAmpere on one RTX 3090, text only. A reference for speed, not a recommendation
+#
+#   Model:    jakeatx/Qwen4-35B-A3B-ATX-24GB-4.6bpw-GGUF @ 2d760a8 (20.5 GB)
+#             and qwen4_ple_q8_0.gguf from jakeatx/Qwen4-35B-A3B-ATX-Companions-GGUF @ e6c8d60 (21.8 GB)
+#   Engine:   llamAmpere 0.9.5.1, commit 01469375, compiled for sm86. We did not unlock the card
+#   Drafter:  the MTP layer inside the model, on by default
+#   Context:  32,768 tokens for one conversation. For four: SLOTS=4 CONTEXT=65536
+#   VRAM:     20,342 MiB with one conversation, 21,404 MiB with four
+#   Status:   lab. Speed measured once; quality not measured
+#
+# Build it first, in an image with CUDA 13 and CMake (it took us several hours with 1.5 cores):
+#   cmake -G Ninja -S <source> -B $BUILD_DIR -DCMAKE_BUILD_TYPE=Release -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=86 \
+#     -DGGML_CUDA_NCCL=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_APP=OFF \
+#     -DLLAMA_USE_PREBUILT_UI=OFF -DLLAMA_OPENSSL=OFF
+#   ninja -C $BUILD_DIR llama-server      # the last step needs the driver's libcuda.so.1: run it with the GPU visible
+services:
+  llamampere:
+    image: ${LLAMAMPERE_IMAGE:?} # the image you compiled it in
+    network_mode: host
+    cpus: 4
+    mem_limit: 50g
+    memswap_limit: 50g
+    ulimits: {memlock: -1}
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    deploy: {resources: {reservations: {devices: [{driver: nvidia, device_ids: ["${GPU:-0}"], capabilities: [gpu]}]}}}
+    environment:
+      - LD_LIBRARY_PATH=/build/bin
+    volumes:
+      - ${BUILD_DIR:?}:/build:ro
+      - ${MODEL_DIR:?}:/m:ro
+    entrypoint: ["/build/bin/llama-server"]
+    command:
+      - --model=/m/Qwen4-35B-A3B-ATX-24GB-4.6bpw.gguf
+      - --ple=/m/qwen4_ple_q8_0.gguf
+      - --alias=qwen4
+      - --host=127.0.0.1
+      - --port=18005
+      - --jinja
+      - --metrics
+      - -np
+      - "${SLOTS:-1}"
+      - -c
+      - "${CONTEXT:-32768}"
+      - -fa
+      - "on"

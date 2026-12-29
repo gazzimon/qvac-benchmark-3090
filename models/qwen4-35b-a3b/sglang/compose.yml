@@ -10,7 +10,7 @@
 #             CuTe kernel failed here.
 #
 # Before the first start:
-#   1. in the model's config.json, set model_type to qwen4_exp and language_model_only to true
+#   1. make a copy of the model with ../qvac-grid/prepare_model.py, in $MODEL_DIR/qwen4-w4a16-sgl
 #   2. patch sglang/srt/models/qwen4_exp.py from your image into patched/qwen4_exp.py
 #   3. start once with little context: Triton tunes its kernels then, and with FLA_CACHE_RESULTS=1 keeps the result
 services:

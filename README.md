@@ -21,6 +21,7 @@ One card and one workload do not make a general ranking of engines. The report h
 |---|---|
 | [`report/`](report/report.md) | the report |
 | [`results/`](results/README.md) | the measurements |
+| [`models/`](models/qwen4-35b-a3b/README.md) | recipes and results for the chat model Qwen4-35B-A3B in five engines |
 | `data/` | the search texts and questions, and the list of speech clips |
 | [`scripts/`](scripts/README.md) | how to check the numbers and measure again |
 

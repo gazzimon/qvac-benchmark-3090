@@ -1,0 +1,16 @@
+diff --git a/src/managers/scheduler_loop.cpp b/src/managers/scheduler_loop.cpp
+index e8eaec3..13fa105 100644
+--- a/src/managers/scheduler_loop.cpp
++++ b/src/managers/scheduler_loop.cpp
+@@ -4343,8 +4343,10 @@ public:
+       finish_ride();
+     // Riders ride ordinary decode steps and whole EAGLE rounds (as zombie
+     // rows); a step-based speculative batch releases them.
++    // A decode that reads the launched prefill's device tokens carries only the
++    // planned rows (prefill_decode_input), so its riders leave first as well.
+     const bool ride =
+-        !riders_.empty() &&
++        !riders_.empty() && !decode_input &&
+         (!plan.batch_to_run ||
+          (plan.batch_to_run->forward_mode == ForwardMode::DECODE &&
+           (rounds_ || !is_speculative(*plan.batch_to_run))));

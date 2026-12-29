@@ -1,0 +1,63 @@
+# Qwen4-35B-A3B in QVAC Grid on one RTX 3090, text only
+#
+#   Model:    chwar102145/Qwen4-35B-A3B-W4A16-G128-AutoRound-FP8PLE @ f4322b8 (45.6 GB), the same weights as vLLM
+#   Engine:   QVAC Grid 8189666 with patches/qwen4-35b-a3b-sm86.patch; Grid does not support this card by itself
+#   Drafter:  none. DFlash2 left room for only 512 tokens of context
+#   Context:  30,600 tokens on the card for all conversations, up to 19,900 per conversation
+#   Host RAM: 19 GB of FP8 n-gram table, the word embeddings and 4 GB of prompt prefixes
+#   Status:   lab. Speed measured with these options; quality measured before adding the last two (see README.md)
+#
+# Before the first start:
+#   1. GRID_DIR=... ./build.sh
+#   2. ./prepare_model.py <downloaded model> $MODEL_DIR/qwen4-w4a16-sgl
+#   GPU=<uuid> GRID_DIR=... MODEL_DIR=... docker compose up -d
+services:
+  grid:
+    image: qvac-grid-build-sm86
+    network_mode: host
+    ipc: host
+    cpus: 4
+    mem_limit: 64g
+    memswap_limit: 64g
+    ulimits: {memlock: -1}
+    user: "${UID:-1000}:${GID:-1000}"
+    working_dir: /tmp
+    deploy: {resources: {reservations: {devices: [{driver: nvidia, device_ids: ["${GPU:-0}"], capabilities: [gpu]}]}}}
+    environment:
+      - HOME=/tmp
+      - XDG_CACHE_HOME=/cache
+      # word embeddings in RAM: this option comes from our patch
+      - QVAC_GRID_EMBED_OFFLOAD=1
+      - QVAC_GRID_KERNEL_SPECS_DIR=/src/kernels/specs
+    volumes:
+      - ${GRID_DIR:?}/repo:/src:ro
+      - ${GRID_DIR:?}/build:/build:ro
+      - ${MODEL_DIR:?}/qwen4-w4a16-sgl:/m:ro
+      # create this folder first, so that it belongs to your user
+      - ./cache:/cache
+    entrypoint: ["/build/qvac_grid_server"]
+    command:
+      - --model=/m
+      - --artifacts=/build/artifacts/sm86
+      - --host=127.0.0.1
+      - --port=18005
+      - --served-model-name=qwen4
+      - --tp-size=1
+      - --ep-size=1
+      - --language-model-only
+      - --enable-split-k-qsa-decode
+      - --reasoning-parser=qwen3
+      - --triton-compile-cache-dir=/cache/triton
+      - --max-running-requests=4
+      - --context-length=19900
+      - --max-mamba-cache-size=20
+      - --mem-fraction-static=0.97
+      # 2,048 was slower and 4,096 failed
+      - --chunked-prefill-size=1024
+      - --skip-server-warmup
+      - --disable-prefill-cuda-graph
+      # all the memory Grid finds for its pool, and prefixes that leave the card stay in RAM.
+      # Use both: with a pool of 20,000 tokens, prefixes in RAM made the load slower
+      - --max-total-tokens=30600
+      - --enable-hicache
+      - --hicache-size=4

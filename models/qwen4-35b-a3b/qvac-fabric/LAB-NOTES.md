@@ -9,7 +9,7 @@ Fabric b9257, one RTX 3090. "tok/s with 4" is the total for 4 conversations with
 |---|---|---|---|
 | KV cache in Q8_0, `-fitt 300` | option | everything fits on the card, photos included: 22,624 MiB | yes |
 | `--backend-sampling` | option | 200 → 220 tok/s with 4 | yes |
-| MTP drafts | option | 202 → 162 tok/s with 4 | no |
+| MTP drafts | option | 202 → 162 tok/s with 4; 121 → 155 with 1 and short prompts, see section 12 | no |
 | DFlash2 drafts | converter fix | 202 → 142 tok/s with 4 | no |
 | `-b 2048 -ub 2048` | option | 39 % faster reading of a 16,384-token prompt | yes |
 | `--lazy-mode off` | option | 213 → 233 tok/s with 4, no disk reads | yes |
@@ -198,3 +198,19 @@ mixer, not the mean of the four streams. Without `--backend-sampling`, one or tw
 
 Two drafts helped a little with one conversation. With four, no variant beat running without a drafter, so the recipe has none.
 The lab build is not published here.
+
+## 12. MTP drafts with short prompts (29 December 2026)
+
+We repeated the test of [cpuchip/qwen4-3090](https://github.com/cpuchip/qwen4-3090): four short prompts, two seeds, one
+conversation, up to 1,024 tokens. Medians in tok/s:
+
+| Options | no drafter | MTP, 1 draft | MTP, 2 drafts | DFlash2, 4 drafts |
+|---|---|---|---|---|
+| defaults | 114 | 130 | 143 |  |
+| `--lazy-mode off -t 2 --backend-sampling` | 121 | 140 | **155** | 149 |
+
+For short prompts and one conversation, add
+`-md mtp-Qwen4-35B-A3B-Q8_0.gguf --spec-type draft-mtp --spec-draft-n-max 2`.
+
+With our application's prompt of 9,100 tokens the gain almost disappears: 114 without drafts and 117 to 119 with two.
+The recipe serves four conversations, so it still has no drafter.
